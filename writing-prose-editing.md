@@ -9,6 +9,7 @@
 - Stet: "Let it stand": undo a marked change.
 - Tightening: Cutting words without losing meaning.
 - Nominalization: A verb turned into a noun ("make a decision" for "decide").
+- Passive voice: The subject receives the action ("mistakes were made"), often hiding the actor.
 - Hedge: A word that softens a claim, like "somewhat" or "arguably".
 - Intensifier: A word that props up another, like "very" or "really".
 - Weasel word: A vague word that dodges commitment, like "some say".

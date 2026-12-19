@@ -2,6 +2,7 @@
 - Confirmation bias: Favoring evidence that supports what you already believe.
 - Anchoring: Leaning too hard on the first number or idea you encounter.
 - Availability heuristic: Judging how likely something is by how easily examples come to mind.
+- Representativeness heuristic: Judging likelihood by how much something resembles a typical case.
 - Sunk cost fallacy: Sticking with something because of what's already been spent on it.
 - Survivorship bias: Drawing conclusions only from the winners who are still visible.
 - Hindsight bias: Believing after the fact that the outcome was predictable.
@@ -10,12 +11,12 @@
 - Dunning-Kruger effect: People with low skill overrating how skilled they are.
 - Framing effect: Choosing differently depending on how the same facts are worded.
 - Loss aversion: Losses feel worse than equal gains feel good.
-- Status quo bias: Preferring that things stay as they are.
+- Status quo bias: Preferring the current state or default even when a change would serve you better.
 - Base rate neglect: Ignoring how common something is in favor of vivid specifics.
 - Selection bias: Drawing conclusions from a sample that doesn't represent the whole.
 - Motivated reasoning: Reasoning toward the conclusion you want to reach.
 - Halo effect: One good trait coloring your judgment of everything else about someone.
-- Fundamental attribution error: Blaming others' actions on character rather than circumstance.
+- Fundamental attribution error: Explaining others' behavior by character, underweighting the situation.
 - Self-serving bias: Crediting yourself for success and circumstances for failure.
 - Recency bias: Giving the latest events more weight than they deserve.
 - Bandwagon effect: Adopting a belief because many others hold it.

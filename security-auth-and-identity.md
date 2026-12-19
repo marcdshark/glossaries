@@ -3,27 +3,31 @@
 - Authorization: Deciding what an authenticated identity is allowed to do.
 - Principal: The identity a request acts as: a user, service or device.
 - Multi-factor authentication (MFA): Login needs two or more kinds of proof, like password and phone.
-- TOTP: Six-digit codes from an app that change every 30 seconds.
+- TOTP: One-time codes derived from a shared secret and the clock, usually every 30 seconds.
 - WebAuthn: Browser standard for logging in with public-key credentials, not passwords.
-- Passkey: A phishing-resistant WebAuthn credential that syncs across a user's devices.
+- Passkey: A phishing-resistant WebAuthn credential that replaces the password; often synced.
 - Phishing-resistant MFA: MFA bound to the real site, so a fake site cannot replay it.
 - Single sign-on (SSO): One login at a central provider gives access to many apps.
 - Identity provider (IdP): The service that logs users in and vouches for them to other apps.
-- Service provider (SP): The app that trusts an IdP's login instead of checking itself.
+- Service provider (SP): The app that trusts an IdP's login; called relying party (RP) in OIDC.
 - Federation: Trusting identities issued by another organization's identity provider.
 - OAuth 2.0: Framework for granting an app limited access to an API without sharing a password.
 - OpenID Connect (OIDC): Login layer on OAuth 2.0 that tells the app who the user is.
 - SAML: Older XML-based SSO standard, common in enterprise logins.
 - Authorization code flow: OAuth flow where the app swaps a short-lived code for tokens server-side.
 - PKCE: Per-login secret that stops a stolen OAuth code being swapped for tokens.
+- Redirect URI: Pre-registered callback that receives the OAuth code; must match exactly.
+- State parameter: Random OAuth value checked on return, tying the callback to this login.
 - Client credentials flow: OAuth flow where a service gets a token as itself, with no user.
+- Device authorization flow: OAuth flow for CLIs and TVs: the user approves a code on another device.
+- Implicit flow: Deprecated OAuth flow returning tokens in the URL; use code flow with PKCE.
 - Access token: Short-lived credential an API accepts as proof of granted access.
 - Refresh token: Long-lived credential used only to get new access tokens.
 - Refresh token rotation: Each use of a refresh token issues a new one and kills the old.
 - ID token: OIDC token describing the logged-in user, meant for the app, not APIs.
 - Bearer token: A token that works for whoever holds it, so it must not leak.
 - Scope: A named permission an OAuth token is limited to, like "read:email".
-- JWT: A signed, base64 JSON token carrying claims that anyone can read.
+- JWT: A signed, base64url JSON token whose claims anyone holding it can read.
 - Claims: The statements inside a token, like user ID, issuer and expiry.
 - Audience (aud): The claim naming which service a token is meant for; must be checked.
 - JWKS: A published set of public keys used to verify an issuer's token signatures.
@@ -37,6 +41,7 @@
 - ReBAC: Access decided by relationships, like "owner of this folder's parent".
 - Step-up authentication: Asking for stronger proof right before a sensitive action.
 - Credential stuffing: Trying leaked username and password pairs from other sites.
+- Password spraying: Trying a few common passwords across many accounts to dodge lockouts.
 - Account enumeration: Learning which accounts exist from differing login or reset responses.
 - SCIM: Standard API for creating and removing user accounts from a central directory.
 - Just-in-time provisioning: Creating a user's account automatically at their first SSO login.

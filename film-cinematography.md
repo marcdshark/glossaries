@@ -1,9 +1,13 @@
 # Cinematography
 - Coverage: All the angles shot of one scene, so the editor has choices.
+- Wide shot: Frame showing the whole subject and its surroundings.
+- Medium shot: Frame cutting the subject around the waist.
+- Close-up: Frame filled by a face or object; extreme close-up isolates one detail.
 - Master shot: One take that covers a whole scene, usually wide.
 - Establishing shot: Wide shot that opens a scene and shows where it takes place.
 - Insert: Close shot of a detail, like a hand or a note, cut into a scene.
 - Over-the-shoulder: Shot past one person's shoulder onto the person they face.
+- Shot-reverse-shot: Cutting between two people facing each other, usually in dialogue.
 - Two-shot: Shot that frames two people together.
 - POV shot: Shot that shows what a character sees, from their eyes.
 - Push in: Camera moves slowly toward the subject to build intensity.
@@ -16,12 +20,13 @@
 - Handheld: Camera held by the operator, giving a loose, slightly shaky feel.
 - Steadicam: Body-worn stabilizer for smooth moving shots on foot.
 - Gimbal: Motorized mount that keeps the camera steady and level as it moves.
-- Dolly zoom: Camera dollies one way while zooming the other, so the background warps.
+- Dolly zoom: Dolly and zoom in opposite directions; subject holds size, background stretches.
 - Long take: Unbroken shot held far longer than usual, often with camera movement.
 - Rack focus: Shifting focus from one subject to another during the shot.
 - Depth of field: Range of distance in the image that looks sharp.
-- Focal length: Lens setting in mm; short is wide-angle, long is telephoto.
-- Lens compression: Long-lens look where the background seems pulled close behind the subject.
+- Focal length: Lens length in mm that sets angle of view; short is wide, long is telephoto.
+- T-stop: Aperture measured by light actually transmitted; cinema lenses are marked in it.
+- Lens compression: Flattened depth from a long lens far away; background looms behind subject.
 - Anamorphic: Lens that squeezes a wide image onto the sensor; gives oval bokeh and streak flares.
 - Bokeh: Look of the out-of-focus areas, especially blurred points of light.
 - Aspect ratio: Width-to-height shape of the frame, like 16:9 or 2.39:1.
@@ -37,4 +42,5 @@
 - Blocking: Planning where actors and camera move during a shot.
 - Parallax: Near objects slide past faster than far ones as the camera moves.
 - Shutter angle: Exposure time per frame, as part of 360°; 180° gives natural motion blur.
+- Frame rate: Frames captured per second; 24 fps is the cinema standard.
 - Overcranking: Shooting at a high frame rate so playback is slow motion.

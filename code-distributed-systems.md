@@ -9,19 +9,21 @@
 - Replication: Keeping copies of the same data on several nodes.
 - Strong consistency: Every read sees the latest write.
 - Eventual consistency: Replicas end up with the same value once writes stop.
+- Read-your-writes: A client always sees its own earlier writes, even on another replica.
 - Linearizability: Each operation seems to happen at one instant, in real-time order.
 - Idempotency: Repeating an operation has the same effect as doing it once.
 - At-least-once delivery: Messages may arrive more than once but are never lost.
 - Exactly-once processing: Each message takes effect once, usually through deduplication.
 - Split brain: Two nodes both believe they are the leader.
 - Fencing token: A rising number that lets storage reject writes from a stale leader.
+- Lease: A time-limited right, like leadership or a lock, that lapses unless renewed.
 - Heartbeat: A periodic message showing a node is still alive.
 - Clock skew: Clocks on different machines disagree.
 - Lamport clock: A counter that orders events consistently without real clocks.
 - Vector clock: Per-node counters that track which events could have caused which.
 - Two-phase commit: A coordinator asks all nodes to prepare, then to commit together.
 - Saga: A long transaction split into steps, each with an undo step.
-- Outbox pattern: Save events in the same database transaction, then publish them.
+- Outbox pattern: Write events in the same transaction as the data change, then publish them.
 - Timeout: A limit on how long to wait for a response.
 - Retry with backoff: Retrying with longer and longer waits between tries.
 - Jitter: Randomness added to retry timing so clients don't retry in sync.

@@ -27,7 +27,8 @@
 - MCP server: A program that offers tools, resources and prompts to agents over MCP.
 - Resource: In MCP, data the server exposes for reading, like a file, addressed by URI.
 - Tool search: Loading tool definitions on demand instead of putting all of them in context.
-- Tool poisoning: Hidden instructions planted in a tool's description or output.
+- Tool poisoning: Hidden instructions in a tool's description, read by the model, unseen by users.
+- Lethal trifecta: Private data, untrusted content and a way to send data out, in one agent.
 - Parallel tool use: The model asking for several independent tool calls in one turn.
 - Code execution tool: A tool that lets the model write and run code to do its work.
 - Computer use: Tools that let the model see a screen and click and type like a person.

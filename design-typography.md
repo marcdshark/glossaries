@@ -18,7 +18,7 @@
 - Cap height: Height of capital letters above the baseline.
 - Ascender: Part of a lowercase letter that rises above the x-height, as in h or d.
 - Descender: Part of a letter that drops below the baseline, as in g or p.
-- Tabular figures: Digits all the same width, so numbers line up in columns.
+- Tabular figures: Digits all the same width, so numbers align; tabular-nums in CSS.
 - Proportional figures: Digits with natural widths, for numbers inside running text.
 - Oldstyle figures: Digits that rise and drop like lowercase letters, to blend into text.
 - Rag: The uneven edge of left- or right-aligned text.
@@ -26,6 +26,7 @@
 - Rivers: White gaps that line up down a block of justified text.
 - Widow: A paragraph's last line left alone at the top of a new column or page.
 - Orphan: A paragraph's first line left alone at the bottom of a column or page.
+- text-wrap: The CSS property whose balance and pretty values even out line lengths.
 - Runt: A single short word left alone on a paragraph's last line.
 - Hanging punctuation: Quotes and bullets set outside the text edge so letters align.
 - Smart quotes: Curly quotation marks and apostrophes instead of straight ones.
@@ -39,4 +40,5 @@
 - Variable font: One font file holding a smooth range of weights, widths or other axes.
 - Font stack: A list of fonts tried in order until one is available.
 - FOUT: Flash of fallback text before a web font loads and swaps in.
+- font-display: The CSS setting for what shows while a web font loads, like swap.
 - Em: A unit equal to the current font size.

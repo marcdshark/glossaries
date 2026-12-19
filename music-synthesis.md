@@ -2,9 +2,10 @@
 - Oscillator: Source that repeats a waveform; the raw tone of a synth.
 - Waveform: Shape of one cycle of a tone: sine, sawtooth, square or triangle.
 - Filter: Removes part of the frequency range to make a sound darker or thinner.
-- Cutoff: Frequency where the filter starts removing sound.
+- Cutoff: Frequency where the filter starts cutting, usually its -3 dB point.
 - Resonance: Boost right at the cutoff that makes the filter ring or whistle.
 - Low-pass filter: Lets low frequencies through and removes the highs.
+- Slope: How steeply a filter cuts past cutoff, like 12 or 24 dB per octave (2- or 4-pole).
 - Envelope: Shape of how a setting changes over the life of one note.
 - ADSR: The four envelope stages: attack, decay, sustain and release.
 - Attack: Time a note takes to rise to full level after the key goes down.
@@ -12,6 +13,7 @@
 - Sustain: Level held for as long as the key stays down.
 - Release: Time the sound takes to fade out after the key is let go.
 - LFO: Slow oscillator that wobbles another setting, like pitch or cutoff.
+- Sample and hold: Grabs a value, often from noise, and holds it until the next clock tick.
 - Modulation: One signal moving a setting over time.
 - Mod matrix: Table that routes modulation sources to destinations, with an amount each.
 - VCA: Amplifier whose loudness is set by a control signal, usually an envelope.
@@ -27,12 +29,14 @@
 - Legato mode: Overlapping notes change pitch without restarting the envelopes.
 - Velocity: How hard a key is struck, often mapped to loudness or brightness.
 - Aftertouch: Pressure on a key after it is down, used to modulate the sound.
+- MPE: MIDI Polyphonic Expression; each note gets its own pitch bend, pressure and slide.
 - Key tracking: A setting, like cutoff, follows the note played so tone stays even.
-- Pulse width: How long a square wave stays high per cycle; changes it from hollow to nasal.
+- Pulse width: Share of each cycle a pulse wave stays high; 50% is square, narrow is nasal.
 - PWM: Pulse width moved over time, for a shifting, chorus-like tone.
 - Hard sync: One oscillator forced to restart with another's cycle, for a tearing tone.
 - Ring modulation: Multiplying two signals, which gives metallic, bell-like tones.
-- FM synthesis: One oscillator wobbling another's pitch very fast to make rich harmonics.
+- Wavefolding: Folding a waveform back on itself past a limit, adding bright harmonics.
+- FM synthesis: One oscillator modulating another's frequency at audio rate, adding sidebands.
 - Operator: In FM, one sine oscillator with its own envelope.
 - Algorithm: In FM, the layout of which operators modulate which.
 - Wavetable synthesis: Sweeping through a series of stored waveforms to morph the tone.
@@ -42,4 +46,4 @@
 - Arpeggiator: Plays the notes of a held chord one at a time in a pattern.
 - CV and gate: Modular voltages: CV sets values like pitch, gate says when a note is on.
 - Patch: Saved set of settings that makes one sound.
-- Aliasing: Harsh false tones when a digital signal has frequencies above half the sample rate.
+- Aliasing: False tones from frequencies above half the sample rate folding back down.

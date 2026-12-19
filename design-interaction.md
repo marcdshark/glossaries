@@ -1,10 +1,10 @@
 # Interaction
-- Affordance: What an object's look suggests you can do with it.
+- Affordance: An action an object makes possible; signifiers make it visible.
 - Signifier: A visible cue that shows where or how to act, like an underline on a link.
 - Feedback: The response the interface gives right after an action.
 - State: How an element looks in each condition, like hover, pressed or disabled.
 - Hover state: How an element looks when the pointer is over it.
-- Focus state: How an element looks when the keyboard is on it.
+- Focus state: How an element looks with keyboard focus, usually styled via :focus-visible.
 - Pressed state: How an element looks while being clicked or tapped.
 - Disabled state: How an element looks when it cannot be used right now.
 - Empty state: What a screen shows when there is no content yet.
@@ -37,4 +37,5 @@
 - Breadcrumb: A trail of links showing where you are in a hierarchy.
 - Mode: A state where the same input does something different, like caps lock.
 - Debounce: Waiting until input pauses before acting on it, like search as you type.
+- Response time limits: 0.1 s feels instant, 1 s keeps flow, 10 s keeps attention.
 - Doherty threshold: Responses under about 400 ms keep people engaged and in flow.

@@ -21,6 +21,7 @@
 - Enter and exit: The animations as an element appears and disappears.
 - Fade: Animating opacity in or out.
 - Crossfade: One element fading out while another fades in, in the same place.
+- View transition: The browser API that animates between two DOM states or pages.
 - Shared element transition: One element moving and morphing to link two screens.
 - Morph: One shape smoothly changing into another.
 - Choreography: Ordering several animations so they read as one clear sequence.
@@ -32,6 +33,6 @@
 - Reduced motion: An OS setting asking apps to cut or soften movement.
 - Jank: Stutter from dropped frames when an animation cannot keep up.
 - Frame rate: How many frames are drawn per second, usually 60 or 120.
-- Compositing: Animating only transform and opacity, so the GPU moves it smoothly.
+- Compositor-only animation: Animating just transform and opacity, so no layout or paint runs.
 - FLIP: Measure first and last positions, then animate the difference with transforms.
 - Loop: An animation that repeats, either restarting or playing back and forth.

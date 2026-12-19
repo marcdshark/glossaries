@@ -14,21 +14,23 @@
 - Query understanding: Working out intent, entities and spelling before retrieval.
 - Faceted search: Filtering results by attributes like brand or price, with counts per value.
 - Vector search: Finding items whose embeddings lie closest to the query's embedding.
+- Cosine similarity: Similarity of two vectors by the angle between them, common in vector search.
 - Approximate nearest neighbor: Fast vector search that trades a little accuracy for speed.
 - HNSW: Layered graph index widely used for approximate nearest neighbor search.
 - Hybrid search: Combining keyword and vector search results in one ranking.
-- Reciprocal rank fusion: Merging ranked lists by summing one over each item's rank.
+- Reciprocal rank fusion: Merging ranked lists by summing 1/(k + rank) per item, k usually 60.
 - Chunking: Splitting long documents into passages before indexing.
-- Candidate generation: Fast first stage that pulls a few hundred plausible items.
+- Candidate generation: Fast first stage that pulls hundreds or thousands of plausible items.
 - Re-ranking: Slower, more accurate model re-scoring a short candidate list.
-- Bi-encoder: Model that embeds query and document separately, so documents are precomputed.
+- Bi-encoder: Two-tower model embedding query and document separately, so documents are precomputed.
 - Cross-encoder: Model that reads query and document together to score relevance precisely.
 - Learning to rank: Training a model to order results from relevance labels or clicks.
 - Pairwise ranking: Training on which of two results should rank higher.
 - Precision@k: Share of the top k results that are relevant.
 - Recall@k: Share of all relevant documents that appear in the top k.
-- NDCG: Ranking score that rewards relevant results more the higher they appear.
+- NDCG: Graded relevance discounted by position, normalized against the ideal ordering.
 - MRR: Average of one over the rank of the first relevant result.
+- MAP: Mean over queries of average precision, rewarding every relevant result ranked early.
 - Relevance judgment: Human label rating how well a document answers a query.
 - Implicit feedback: User behavior like clicks and dwell time used as relevance signals.
 - Position bias: Higher results get more clicks regardless of how relevant they are.

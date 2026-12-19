@@ -1,16 +1,16 @@
 # Cryptography
 - Symmetric encryption: One shared secret key both encrypts and decrypts.
-- Asymmetric encryption: A public key encrypts or verifies; only the private key decrypts or signs.
+- Public-key cryptography: Key pairs: the public key encrypts or verifies, the private decrypts or signs.
 - AEAD: Encryption that also detects any tampering with the data, like AES-GCM.
 - AES-GCM: The standard fast authenticated cipher; breaks badly if a nonce repeats.
 - ChaCha20-Poly1305: Authenticated cipher that is fast in software without AES hardware.
 - Nonce: A number used once per encryption with a key; must never repeat for that key.
 - Initialization vector (IV): Starting value that makes equal plaintexts encrypt differently.
 - ECB mode: Block mode that encrypts equal blocks identically, leaking patterns; never use it.
-- Hash function: Turns any data into a fixed-size fingerprint that cannot be reversed.
+- Cryptographic hash: Maps any data to a fixed-size digest that can't be reversed, like SHA-256.
 - Collision resistance: Infeasible to find two different inputs with the same hash.
-- HMAC: A hash mixed with a secret key, proving a message came from a key holder unchanged.
 - MAC: A short tag that proves a message was not altered by anyone without the key.
+- HMAC: A MAC built from a hash and a secret key, like HMAC-SHA256.
 - Digital signature: Proof made with a private key that anyone can check with the public key.
 - Ed25519: A modern, fast, hard-to-misuse elliptic-curve signature scheme.
 - Password hashing: Slow, salted hashing built to resist guessing, like Argon2id or bcrypt.
@@ -21,17 +21,20 @@
 - CSPRNG: A random number generator safe for keys and tokens, unlike Math.random.
 - Entropy: How much real unpredictability a secret holds, measured in bits.
 - Key exchange: Two parties agree on a shared secret over an open channel.
-- Diffie-Hellman (ECDH): The standard key exchange; ECDH is its elliptic-curve form.
+- ECDH: Elliptic-curve Diffie-Hellman, the standard key exchange, like X25519 in TLS 1.3.
+- Hybrid encryption: Public-key crypto wraps a random symmetric key that encrypts the data.
 - Forward secrecy: Stealing a long-term key later cannot decrypt past sessions.
 - TLS: The protocol that encrypts and authenticates connections, as in HTTPS.
 - Mutual TLS (mTLS): TLS where the client also proves its identity with a certificate.
-- Certificate: A signed document binding a public key to a name, issued by a CA.
+- Certificate: A signed document binding a public key to a name, usually issued by a CA.
 - Certificate authority (CA): A trusted party that signs certificates after checking identity.
 - PKI: The system of CAs, certificates and trust chains that makes public keys trustworthy.
 - Certificate pinning: An app only accepts a specific certificate or key for a server.
+- Encryption at rest: Data encrypted where it is stored, so stolen disks or backups are unreadable.
+- End-to-end encryption (E2EE): Only the endpoints hold the keys; the server relays ciphertext.
 - Envelope encryption: Data is encrypted with a data key, which is itself encrypted by a master key.
 - KMS: A managed service that stores master keys and encrypts with them for you.
-- HSM: Tamper-resistant hardware that holds keys and never lets them out.
+- HSM: Tamper-resistant hardware that holds keys and never exposes them in plaintext.
 - Key rotation: Replacing keys on a schedule or after exposure, re-encrypting as needed.
 - Constant-time comparison: Comparing secrets in a way that takes equal time, hiding where they differ.
 - Timing attack: Learning a secret from how long an operation takes.

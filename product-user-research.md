@@ -17,6 +17,7 @@
 - Affinity mapping: Grouping notes by similarity to find themes.
 - Persona: A profile of a typical user type, based on research.
 - Journey map: A user's steps, actions and feelings across an experience, end to end.
+- Mental model: What users believe about how a system works, which shapes how they use it.
 - Card sorting: Users group topics into categories, to shape a menu or structure.
 - Tree testing: Users find items in a text-only menu, to test the structure.
 - First-click test: Checking whether users' first click on a screen is the right one.
@@ -27,7 +28,7 @@
 - Task success rate: Share of participants who complete a task.
 - Time on task: How long participants take to complete a task.
 - System Usability Scale: A standard ten-question survey that scores perceived usability.
-- Net Promoter Score: Promoters minus detractors, from how likely people are to recommend.
+- Net Promoter Score: Percent promoters (9-10) minus percent detractors (0-6) on likelihood to recommend.
 - CSAT: Customer satisfaction score: how satisfied users say they are with an interaction.
 - Customer Effort Score: How easy users say it was to get something done.
 - Sean Ellis test: Asking how users would feel without the product; 40% "very disappointed" signals fit.

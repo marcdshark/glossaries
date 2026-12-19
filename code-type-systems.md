@@ -27,6 +27,7 @@
 - Variance: How subtyping of parts carries over to containers like List<T>.
 - Covariance: A container of a subtype counts as a container of the supertype.
 - Contravariance: Subtyping flips direction, as with function parameter types.
+- Invariance: No subtyping either way, as for mutable containers like Java's List<T>.
 - Top type: A type every value belongs to, like unknown.
 - Bottom type: A type with no values, for code that never returns, like never.
 - Any: An escape-hatch type that switches off checking for a value.

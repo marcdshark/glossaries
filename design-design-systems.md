@@ -27,6 +27,7 @@
 - Drift: When design files and code slowly stop matching.
 - Handoff: Passing a finished design to developers with specs and assets.
 - Documentation site: The site explaining how and when to use each part of the system.
+- DTCG format: The W3C community group's JSON format for design tokens.
 - Storybook: A workshop app for building and showing components in isolation.
 - Governance: How decisions about adding or changing the system are made.
 - Contribution model: How teams outside the system team add to it.

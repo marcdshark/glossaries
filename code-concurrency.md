@@ -17,6 +17,7 @@
 - Immutability: Data that never changes after creation, so it is safe to share.
 - Atomic operation: An operation that happens fully or not at all, never seen half-done.
 - Compare-and-swap: Atomically set a value only if it still equals what you expect.
+- ABA problem: A CAS wrongly succeeds because the value changed and then changed back.
 - Lock-free: Some thread always makes progress, without using locks.
 - Memory model: Rules for when one thread's writes become visible to another.
 - Happens-before: A guarantee that one action's effects are visible to another.

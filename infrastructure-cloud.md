@@ -2,7 +2,7 @@
 - Region: Geographic area where a provider runs a group of data centers.
 - Availability zone: Isolated data center group inside a region, with its own power and network.
 - VPC: Private, isolated network you define inside a cloud provider.
-- Subnet: Slice of a VPC's address range, tied to one availability zone.
+- Subnet: Slice of a VPC's address range; on AWS tied to one zone, on GCP to a region.
 - Security group: Stateful firewall rules attached to an instance or network interface.
 - IAM role: Identity with set permissions that a service or user takes on temporarily.
 - Least privilege: Granting only the permissions a task needs, nothing more.
@@ -24,9 +24,10 @@
 - Secrets manager: Service that stores, serves and rotates passwords and API keys.
 - KMS: Managed service that creates and guards encryption keys.
 - Spot instance: Spare capacity sold cheap that the provider can take back at short notice.
-- Reserved capacity: Discount in exchange for committing to usage for one or three years.
+- Reserved instance: Discount for committing to an instance type for one or three years.
 - Rightsizing: Matching instance size to actual usage to cut waste.
 - Tagging: Key-value labels on resources, used to track cost and ownership.
+- Service quota: Per-account cap on resources or API calls, raised by request.
 - Ephemeral environment: Short-lived copy of the stack, created for one branch or test.
 - Multi-tenancy: One deployment serving many customers, with their data kept apart.
 - Landing zone: Preconfigured multi-account setup with baseline security and networking.

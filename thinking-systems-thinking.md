@@ -21,7 +21,6 @@
 - Success to the successful: The winner gets more resources, making it likelier to win again.
 - Eroding goals: Lowering the target instead of closing the gap to it.
 - Policy resistance: A system pushing back against an intervention until it cancels out.
-- Unintended consequences: Effects of an action that nobody planned for.
 - Overshoot and collapse: Going past a limit because of delays, then crashing.
 - Oscillation: Swinging above and below a target because feedback arrives late.
 - Tipping point: A threshold where a small push flips the system into a new state.
@@ -32,5 +31,5 @@
 - Path dependence: Where a system can go is shaped by choices it already made.
 - Self-organization: Order arising from parts interacting, with no one in charge.
 - Complex adaptive system: A system of many agents that keep adapting to each other.
-- Requisite variety: A controller needs at least as many responses as the system has states.
-- Cynefin: A framework sorting situations as clear, complicated, complex or chaotic.
+- Requisite variety: A controller needs at least as many responses as the disturbances it must handle.
+- Cynefin: A framework sorting situations as clear, complicated, complex, chaotic or confused.

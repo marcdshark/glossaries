@@ -15,7 +15,10 @@
 - Adapter: Code that connects a port to one specific technology, like a database.
 - Domain model: Code objects that mirror the concepts and rules of the business.
 - Bounded context: A part of the system where each domain term has one exact meaning.
+- Ubiquitous language: One shared vocabulary used by domain experts and in the code alike.
 - Aggregate: A cluster of objects changed together as one unit, through one root object.
+- Entity: A domain object defined by its identity, which persists as its values change.
+- Value object: An immutable object defined only by its values, with no identity.
 - Anti-corruption layer: A translation layer that keeps another system's model out of yours.
 - Facade: A simple interface in front of a complex subsystem.
 - Composition root: The one place where the app's objects are created and wired together.

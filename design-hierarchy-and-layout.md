@@ -13,7 +13,6 @@
 - Visual weight: How strongly an element pulls the eye, from its size, color and contrast.
 - Contrast: Difference in size, color or weight that makes one thing stand apart.
 - Scale: Size differences used to show what matters most.
-- Emphasis: Making one element stand out so others can step back.
 - Call to action: The main thing you want people to click or do on a screen.
 - Density: How much content fits in a space, from compact to comfortable.
 - Chunking: Breaking content into small groups so it is easier to take in.

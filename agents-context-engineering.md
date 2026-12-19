@@ -25,5 +25,4 @@
 - Needle in a haystack: A test that hides one fact in a long context and asks for it back.
 - Recency bias: The model giving extra weight to what came last in the context.
 - Token budget: The tokens you allow for a part of the context or for a whole run.
-- Token counting: Measuring a prompt's size in tokens before sending it.
-- Standing instructions: Always-loaded project guidance, like a CLAUDE.md, read every session.
+- Rules file: An always-loaded project file of instructions, like CLAUDE.md or AGENTS.md.

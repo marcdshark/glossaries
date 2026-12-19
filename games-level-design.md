@@ -1,7 +1,7 @@
 # Level design
 - Blockout: A rough level built from plain shapes to test layout before art.
 - Greybox: Same as blockout, named for its untextured grey geometry.
-- Critical path: The shortest route through a level needed to finish it.
+- Critical path: The mandatory route and objectives to finish, with nothing optional.
 - Golden path: The intended route the designer wants most players to follow.
 - Wayfinding: How players figure out where to go.
 - Landmark: A large, distinct feature players use to orient themselves.
@@ -9,7 +9,8 @@
 - Leading lines: Shapes like edges, rails or paths that guide the eye toward a goal.
 - Breadcrumbing: A trail of pickups or details that draws players along a route.
 - Signposting: Clear cues that tell players where to go or what to do.
-- Affordance: A visual hint of how something can be used, like yellow paint on ledges.
+- Readability: How fast players parse paths, threats and goals in a space at a glance.
+- Affordance: What an object lets the player do, and the look that signals it.
 - Sightline: What a player can see from a given spot.
 - Framing: Placing geometry to frame a view or goal like a picture.
 - Reveal: A moment when a new space or goal comes into view.
@@ -32,11 +33,12 @@
 - Set piece: A scripted, spectacular moment built around one event.
 - Safe room: A space with no threats where the player can rest or save.
 - Checkpoint: A point where progress is saved so death restarts there.
-- Environmental storytelling: Telling story through placed objects and spaces, not dialogue.
-- Kishotenketsu: Four-step structure: introduce a mechanic, develop it, twist it, conclude.
-- Player metrics: Fixed sizes like jump height and run speed that geometry is built around.
+- Environmental storytelling: Story told through placed objects and spaces, not dialogue.
+- Kishotenketsu: Four steps: introduce a mechanic, develop it, twist it, conclude.
+- Player metrics: Fixed sizes like jump height and run speed that geometry is built to.
 - Modular kit: A set of reusable pieces that snap together on a grid.
 - Trigger volume: Invisible zone that fires an event when the player enters it.
+- Collision: Invisible shapes, often simpler than the art, that block the player.
 - Kill volume: Invisible zone that kills or resets the player, like below the map.
 - Navmesh: Map of walkable surfaces AI characters use to path around.
 - Spawn point: Where players or enemies appear in the level.

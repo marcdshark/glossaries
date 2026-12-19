@@ -1,9 +1,9 @@
 # Social Posts
 - Hook: The first line, written to stop the scroll.
+- Call to action (CTA): The closing ask: reply, follow, save or click.
 - Fold: The cut-off point where the platform hides text behind "see more".
 - Thread: A chain of connected posts that reads as one longer piece.
 - Quote post: Resharing someone's post with your own comment on top.
-- Reply: A response under a post, shown in its conversation.
 - Carousel: A post of several swipeable images or slides.
 - Caption: The text that goes with an image or video post.
 - Alt text: A written description of an image for screen readers.
@@ -20,7 +20,6 @@
 - Callout: A post that publicly points out someone's mistake or behavior.
 - Subtweet: A post about someone without naming or tagging them.
 - Mention: Tagging an account by handle so it gets notified.
-- Hashtag: A # keyword that files a post under a topic.
 - Pinned post: A post fixed at the top of a profile.
 - Evergreen content: Posts that stay relevant long after they are published.
 - Repurposing: Reshaping one piece of content for other formats and platforms.

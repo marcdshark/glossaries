@@ -2,15 +2,15 @@
 - Juice: Extra feedback, like shake, flashes and sound, that makes actions feel punchy.
 - Responsiveness: How quickly and clearly the game reacts to player input.
 - Input latency: Delay between pressing a button and seeing the result.
-- Hitstop: Freezing both fighters for a few frames on impact to sell its weight.
+- Hitstop: Freezing attacker and target for a few frames on impact to sell its weight.
 - Screen shake: Briefly jolting the camera to stress an impact.
-- Trauma: A shake value that decays over time and drives shake strength, often squared.
+- Trauma: A 0-1 value hits add to and time decays; shake is trauma squared or cubed.
 - Coyote time: A short window to still jump after running off a ledge.
 - Input buffering: Remembering a press made slightly early and acting on it when allowed.
 - Jump buffer: Input buffering for jump, so pressing just before landing still jumps.
 - Variable jump height: Jump goes higher the longer the button is held.
 - Apex modifier: Lower gravity at the top of a jump for a floaty, controllable peak.
-- Fast fall: Stronger gravity when falling than rising, so jumps feel snappy.
+- Fast fall: Falling faster than rising, by heavier fall gravity or holding down mid-air.
 - Air control: How much the player can steer while in the air.
 - Acceleration: How fast a character reaches top speed after input starts.
 - Deceleration: How fast a character stops after input ends.
@@ -26,6 +26,7 @@
 - Startup frames: Frames between pressing an attack and it being able to hit.
 - Active frames: Frames during which an attack can hit.
 - Recovery frames: Frames after an attack before the player can act again.
+- Hitstun: Frames a struck character can't act, set by the attack that hit them.
 - Animation canceling: Cutting an animation short by starting another action.
 - I-frames: Frames of invincibility, often during a dodge or after taking a hit.
 - Hitbox: The area that deals damage when it touches a target.
@@ -37,4 +38,4 @@
 - Bullet magnetism: Shots bending slightly toward a target that was nearly hit.
 - Haptics: Controller vibration used as feedback.
 - Smear frame: A stretched, blurred frame that shows very fast motion.
-- Game feel: The tactile sense of control from input, response and feedback together.
+- Game feel: Real-time control of a character in a simulated space, plus its polish.

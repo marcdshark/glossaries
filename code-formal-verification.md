@@ -1,6 +1,7 @@
 # Formal Verification
 - Specification: A precise, mathematical statement of what a system must do.
 - Invariant: A property that must stay true in every state.
+- Inductive invariant: An invariant that holds initially and that every step preserves on its own.
 - Precondition: What must be true before a function runs.
 - Postcondition: What a function guarantees once it returns.
 - Loop invariant: A property that holds before and after every pass of a loop.
@@ -14,9 +15,9 @@
 - Bounded model checking: Checking all behaviors, but only up to a fixed number of steps.
 - TLA+: A language for specifying and model checking concurrent and distributed systems.
 - Temporal logic: Logic for statements about how states change over time.
-- Linearizability: Each concurrent operation seems to take effect at one single instant.
+- Linearizability: Each concurrent operation seems to take effect at one instant, in real-time order.
 - Refinement: Showing that a detailed design correctly implements an abstract one.
-- Proof assistant: Interactive tool for writing machine-checked proofs, like Lean or Coq.
+- Proof assistant: Interactive tool for writing machine-checked proofs, like Lean or Rocq.
 - Tactic: A command in a proof assistant that moves a proof one step forward.
 - Lemma: A helper fact proved once and reused in bigger proofs.
 - Proof obligation: A statement the tool requires you to prove.
@@ -30,7 +31,7 @@
 - Refinement type: A type with a logic condition attached, like "int greater than zero."
 - Separation logic: Logic for reasoning about programs that use pointers and heap memory.
 - Symbolic execution: Running code on symbolic values to cover many inputs at once.
-- Abstract interpretation: Analyzing code over simplified values to prove properties.
+- Abstract interpretation: Running code over abstract values, like ranges, to over-approximate it.
 - Static analysis: Checking code for properties without running it.
 - Soundness: The tool never claims a property holds when it doesn't.
 - Completeness: The tool can prove every property that does hold.

@@ -1,9 +1,11 @@
 # Data Visualization
+- Mark: The basic shape that stands for data, like a point, line, bar or area.
 - Encoding: Mapping a data value to a visual property, like length, position or color.
 - Channel: A visual property that can carry data, such as position, size or hue.
+- Scale: The function mapping data values (domain) to visual values (range).
 - Axis: The scale along a chart's edge that shows what positions mean.
 - Zero baseline: Starting a bar chart's value axis at zero so lengths compare honestly.
-- Truncated axis: An axis that doesn't start at zero, which exaggerates differences.
+- Truncated axis: A value axis not starting at zero; misleading for bars, often fine for lines.
 - Tick: A small mark on an axis at a labeled value.
 - Gridline: A faint line across the plot at tick values to help read them.
 - Legend: A key explaining what colors, shapes or sizes stand for.
@@ -24,8 +26,8 @@
 - Heatmap: A grid of cells colored by value.
 - Dot plot: Dots on a common scale instead of bars, for comparing values.
 - Slope chart: Lines connecting two points in time to show change per item.
-- Box plot: A box and whiskers showing median, spread and outliers.
-- Choropleth: A map with regions shaded by value.
+- Box plot: A box of the middle 50% around the median, with whiskers and outliers.
+- Choropleth: A map with regions shaded by a rate or ratio, not a raw count.
 - Treemap: Nested rectangles sized by value to show parts of a whole.
 - Sankey diagram: Flows between stages drawn as bands sized by amount.
 - Waterfall chart: Bars showing how gains and losses add up from a start to an end.

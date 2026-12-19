@@ -8,14 +8,13 @@
 - Breakpoint: A marker that pauses the program at a line so you can inspect it.
 - Conditional breakpoint: A breakpoint that pauses only when an expression is true.
 - Watchpoint: Pauses the program when a given variable or memory address changes.
+- Logpoint: A breakpoint that logs a message instead of pausing the program.
 - Step over: Run the current line without going into the functions it calls.
 - Step into: Go inside the function called on the current line.
 - Bisect: Binary search through commits or inputs to find where a bug starts.
 - Fault isolation: Narrowing down which component holds the bug.
 - Regression: Something that used to work and broke after a change.
 - Printf debugging: Adding print statements to see values and which code runs.
-- Logging: Recording messages about what the program does as it runs.
-- Log level: Severity tag on a log line, like debug, info, warn or error.
 - Structured logging: Logs written as key-value data instead of free text.
 - Tracing: Following one request across functions or services, with timings.
 - Instrumentation: Code added to measure or record what the program does.
@@ -26,7 +25,7 @@
 - Null dereference: Reading through a pointer or reference that points to nothing.
 - Memory leak: Memory that is allocated and never freed, so usage keeps growing.
 - Use-after-free: Accessing memory after it has been freed.
-- Undefined behavior: Code whose result the language spec leaves undefined.
+- Undefined behavior: Code the language spec gives no meaning to, so the compiler may do anything.
 - Sanitizer: Compiler option that catches memory or threading errors at runtime.
 - Core dump: A saved copy of a crashed program's memory, for later inspection.
 - Symbolication: Turning raw addresses in a crash report into function names and lines.

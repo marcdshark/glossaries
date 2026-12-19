@@ -6,6 +6,7 @@
 - Overall evaluation criterion: Single agreed metric that decides whether the change ships.
 - Guardrail metric: Metric that must not get worse, even if the goal metric improves.
 - Lift: Relative change in a metric in treatment versus control.
+- Average treatment effect: Mean difference in outcome between treatment and control.
 - Statistical significance: Result unlikely under no real effect, judged against a preset threshold.
 - Minimum detectable effect: Smallest change the test is sized to reliably catch.
 - Power analysis: Working out before launch how many users and days a test needs.
@@ -31,8 +32,8 @@
 - Multi-armed bandit: Shifting traffic toward better-performing variants as results come in.
 - Surrogate metric: Short-term metric used to predict a long-term outcome.
 - Carryover effect: Earlier exposure to one variant changing behavior in a later test.
-- Winner's curse: Effects of shipped winners tend to be overestimated.
-- Twyman's law: Any result that looks surprising is probably a bug.
+- Winner's curse: Winning tests overstate their effect, since clearing the bar favors lucky draws.
+- Twyman's law: Any figure that looks interesting or different is usually wrong; check it first.
 - Quasi-experiment: Estimating an effect without random assignment.
 - Difference-in-differences: Comparing the before-after change in a treated group with an untreated one.
 - Synthetic control: Weighted mix of untreated units built to mirror the treated one.

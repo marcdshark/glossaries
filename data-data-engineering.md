@@ -2,21 +2,22 @@
 - ETL: Extract data, transform it, then load it into the target store.
 - ELT: Load raw data first, then transform it inside the warehouse.
 - Data warehouse: Central database built for analytics queries across the business.
-- Data lake: Cheap storage holding raw files in any format.
+- Data lake: Cheap object storage holding raw files in any format, schema applied on read.
 - Lakehouse: Data lake plus table formats that add warehouse features like transactions.
+- Table format: Metadata layer, like Iceberg or Delta Lake, that turns files into ACID tables.
 - DAG: Graph of tasks and their dependencies, run in order with no loops.
 - Orchestrator: Tool that schedules pipeline tasks and runs them in dependency order.
 - Idempotent: Safe to rerun; running it twice gives the same result as once.
 - Backfill: Rerunning a pipeline over past dates to fill or fix history.
 - Incremental load: Processing only rows that are new or changed since the last run.
-- Change data capture: Streaming each row-level change out of a database's log.
+- Change data capture: Capturing each row insert, update and delete from a source, often from its log.
 - Upsert: Insert a row, or update it if it already exists.
 - Deduplication: Removing repeated records of the same event.
 - Grain: What one row of a table represents.
 - Fact table: Table of events or measurements, one row per occurrence.
 - Dimension table: Table of descriptive attributes, such as customers or products.
 - Star schema: Central fact table joined to the dimension tables around it.
-- Slowly changing dimension: Dimension whose attributes change over time, with or without history kept.
+- Slowly changing dimension: Dimension whose attributes change; Type 1 overwrites, Type 2 keeps history.
 - Surrogate key: Made-up ID used as a table's key instead of a business value.
 - Normalization: Splitting data into related tables so nothing is stored twice.
 - Denormalization: Copying data into wide tables so reads need fewer joins.
@@ -30,13 +31,15 @@
 - Data freshness: How long ago the data was last updated.
 - Batch processing: Processing data in scheduled chunks.
 - Stream processing: Processing events continuously as they arrive.
+- Event time: When an event happened, as opposed to processing time, when it was handled.
 - Topic: Named, append-only log of messages that producers write and consumers read.
 - Consumer lag: How far a consumer is behind the newest messages.
 - At-least-once delivery: Every message arrives, but some may arrive more than once.
 - Exactly-once semantics: Each event affects the result one time, even after failures and retries.
 - Late-arriving data: Events that show up after their time window was already processed.
-- Watermark: Event-time cutoff that says how late data can arrive and still count.
+- Watermark: Running estimate of event-time progress; events older than it count as late.
 - Dead letter queue: Holding place for messages that failed processing.
+- Backpressure: Slowing producers when downstream consumers can't keep up.
 - Shuffle: Moving data between machines so rows with the same key land together.
 - Data skew: Uneven spread of data across partitions, so one worker does most of the work.
 - Compaction: Merging many small files into fewer large ones.

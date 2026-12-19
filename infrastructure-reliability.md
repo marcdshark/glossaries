@@ -9,7 +9,9 @@
 - On-call rotation: Schedule of who answers pages, including outside working hours.
 - Runbook: Step-by-step guide for handling one specific alert or task.
 - Incident commander: Person who coordinates an incident response and makes the calls.
+- Mitigation: Stopping user impact first, like a rollback, before finding the root cause.
 - Postmortem: Written review of an incident: impact, timeline, causes, follow-ups.
+- Severity level: Incident rank, like SEV1, that sets who gets paged and how fast.
 - Blameless: Reviewing failures by looking at systems, not faulting people.
 - MTTR: Mean time to recovery: average time from failure to service restored.
 - MTTD: Mean time to detect: average time from failure to someone knowing.
@@ -30,6 +32,7 @@
 - Bulkhead: Separate resource pools per caller or feature so one failure can't sink all.
 - Cascading failure: One failure overloading the next part, then the next, in a chain.
 - Retry storm: Retries multiplying load on a struggling service until it collapses.
+- Retry budget: Cap on retries as a share of total requests, so retries can't multiply load.
 - Thundering herd: Many clients hitting one resource at the same moment, as after a cache expiry.
 - Blast radius: How much breaks when one thing fails.
 - Quorum: Minimum number of nodes that must agree before a cluster acts.

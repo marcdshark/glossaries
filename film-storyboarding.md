@@ -4,7 +4,6 @@
 - Beat: Smallest unit of story, one moment where something changes.
 - Beat board: A few key panels that capture a sequence's main moments.
 - Shot list: Ordered list of every planned shot, with size, angle and movement.
-- Script breakdown: Splitting the script into scenes and shots before boarding.
 - Shot numbering: Labeling panels by scene and shot, like 12A, so they track to the script.
 - Shot size: How much of the subject the frame shows, from extreme close-up to wide.
 - Staging: Arranging characters and objects so the frame reads clearly.

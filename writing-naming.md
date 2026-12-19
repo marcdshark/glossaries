@@ -4,8 +4,7 @@
 - Suggestive name: A name that hints at a quality without stating it, like Netflix.
 - Evocative name: A name that conjures a feeling or image, like Amazon.
 - Arbitrary name: A real word with no link to the product, like Apple for computers.
-- Fanciful name: A made-up word with no prior meaning, like Kodak.
-- Coined name: A newly invented word built for the brand.
+- Fanciful name: A made-up word with no prior meaning, also called coined, like Kodak.
 - Compound name: Two words joined into one, like Facebook.
 - Portmanteau: Parts of two words blended into one, like Pinterest.
 - Acronym: Initials pronounced as a word, like NASA.
@@ -17,12 +16,12 @@
 - Morpheme: The smallest meaningful word part, the building block of coined names.
 - Sound symbolism: The meaning people sense from a name's sounds alone.
 - Alliteration: Repeating the first sound, as in Coca-Cola.
-- Distinctiveness spectrum: Trademark scale from generic to fanciful; stronger at the fanciful end.
+- Spectrum of distinctiveness: Generic, descriptive, suggestive, arbitrary, fanciful; protection grows.
 - Generic term: The common word for the product; can never be a trademark.
 - Genericide: When a brand name becomes the everyday word and loses protection.
 - Trademark clearance: Searching registers to check a name is free to use.
 - Nice class: One of 45 trademark categories a name is registered in.
-- Name collision: Two names too close in sound, look or meaning in one market.
+- Likelihood of confusion: The legal test: marks alike in sound, look or meaning on related goods.
 - Linguistic screening: Checking a name for bad meanings or sounds in other languages.
 - Pronounceability: How easily people can say a name on first sight.
 - Radio test: Whether a name heard aloud can be spelled correctly.

@@ -1,11 +1,11 @@
 # Graphics and Shaders
 - Shader: A small program that runs on the GPU.
 - Vertex shader: A shader that positions each vertex of a mesh.
-- Fragment shader: A shader that computes the color of each pixel.
+- Fragment shader: A shader run per fragment, a candidate pixel, to compute its color.
 - Compute shader: A GPU program for general work, outside the drawing pipeline.
 - Uniform: A shader input that is the same for every vertex or pixel in a draw.
 - Attribute: Per-vertex data, like position, normal or UV.
-- Varying: A value passed from vertex to fragment shader, blended across the triangle.
+- Varying: A value passed from vertex to fragment shader, interpolated across the triangle.
 - Rendering pipeline: The fixed sequence of stages that turns vertices into pixels.
 - Rasterization: Turning triangles into pixels on screen.
 - Draw call: One command from the CPU telling the GPU to draw something.
@@ -13,6 +13,7 @@
 - Mesh: A shape made of vertices and triangles.
 - Normal: A vector pointing straight out from a surface, used for lighting.
 - UV coordinates: 2D coordinates that map a texture onto a surface.
+- Normal map: A texture of surface normals, adding fine detail to lighting without geometry.
 - Texture: An image read by the GPU, used for color or data.
 - Sampler: Settings for how a texture is read, like filtering and wrapping.
 - Mipmap: Pre-shrunk copies of a texture, to avoid shimmer at a distance.
@@ -21,6 +22,7 @@
 - Framebuffer: The memory a frame is drawn into.
 - Render target: A texture you draw into instead of the screen.
 - Depth buffer: Stores each pixel's distance so near surfaces hide far ones.
+- Shadow map: Depth rendered from the light, used to test which pixels are in shadow.
 - Z-fighting: Flicker when two surfaces sit at almost the same depth.
 - Alpha blending: Mixing a pixel's color with what's behind it, by transparency.
 - Premultiplied alpha: Color already multiplied by its alpha, for correct blending.

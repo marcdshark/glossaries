@@ -11,14 +11,17 @@
 - Reverse trial: Starting new users on the top plan, then dropping them to free after the trial.
 - Per-seat pricing: Charging for each user on the account.
 - Usage-based pricing: Charging for how much is used, like API calls or gigabytes.
+- Graduated pricing: Each usage tier's units billed at that tier's own rate.
+- Volume pricing: Every unit billed at the rate of the tier the total lands in.
 - Credit-based pricing: Customers buy credits up front and spend them across features.
 - Hybrid pricing: A fixed platform fee plus a charge for usage.
 - Flat-rate pricing: One price for everything, whatever the usage.
 - Feature gating: Keeping some features for higher plans only.
+- Entitlement: A feature or limit an account's plan grants, checked in code at use.
 - Paywall: The point where a feature or limit asks the user to pay.
 - Add-on: An extra feature sold on top of a plan.
 - Overage: A charge for usage beyond what the plan includes.
-- Proration: Charging only for the part of a billing period left after a plan change.
+- Proration: Crediting unused time and charging the rest of the period after a plan change.
 - Annual discount: A lower price per month for paying a year up front.
 - Grandfathering: Letting existing customers keep their old price after a price change.
 - Price anchoring: Showing a high price first so later prices seem reasonable.

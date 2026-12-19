@@ -18,11 +18,12 @@
 - Select: A dropdown list for picking one option from many.
 - Combobox: A text field with a list of suggestions that filters as you type.
 - Segmented control: A row of joined buttons for picking one of a few options.
-- Stepper: A number field with plus and minus buttons.
+- Stepper: A number field with plus and minus buttons; also a multi-step progress bar.
 - Date picker: A calendar control for choosing a date.
 - Input type: The field's data type, like email or tel, which sets the keyboard.
 - inputmode: An attribute that picks the on-screen keyboard, like numeric.
 - autocomplete: An attribute telling the browser what a field holds, so it can autofill.
+- Constraint validation: The browser's built-in checks, like required or pattern, and its API.
 - Input mask: A fixed pattern that formats input as typed, like a phone number.
 - Forgiving format: Accepting input in many forms, like spaces or dashes, and tidying it.
 - Smart defaults: Pre-filling fields with the most likely answer.

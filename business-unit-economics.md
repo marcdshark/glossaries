@@ -14,7 +14,7 @@
 - Operating leverage: Profit growing faster than revenue because fixed costs stay flat.
 - Economies of scale: Cost per unit falling as volume grows.
 - ARPU: Average revenue per user over a period.
-- ACV: Annual contract value: average yearly revenue per customer contract.
+- ACV: Annual contract value: a contract's yearly recurring value, excluding one-time fees.
 - AOV: Average order value: average spend per order.
 - MRR: Monthly recurring revenue from subscriptions.
 - ARR: Annual recurring revenue: subscription revenue on a yearly basis.

@@ -19,11 +19,13 @@
 - Arcs: Natural motion travels along curved paths, not straight lines.
 - Secondary action: Smaller action that supports the main one, like a tail swish.
 - Exaggeration: Pushing a pose or motion past realism so it reads clearly.
+- Staging: Presenting a pose or action so its idea reads at once, often in silhouette.
 - Line of action: Curve through a pose that gives it direction and energy.
 - Twinning: Both sides of a body moving the same way at once, which looks stiff.
 - Pose to pose: Setting the key poses first, then filling in between.
 - Straight ahead: Animating frame by frame in order, for fluid, loose motion.
 - Blocking: First pass with key poses only, to lock timing and staging.
+- Splining: Pass that turns stepped blocking into curved keys, then cleans the in-betweens.
 - Stepped keys: Values jump from key to key with no in-betweens; used for blocking.
 - Breakdown: Pose between two keys that decides how the motion travels.
 - Inbetween: Frames drawn or calculated between keys and breakdowns.

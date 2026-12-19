@@ -9,7 +9,7 @@
 - Lexical search: Finding text by matching exact words.
 - BM25: The standard keyword ranking formula, scoring word matches and their rarity.
 - Hybrid search: Combining keyword and semantic search to get the strengths of both.
-- Reciprocal rank fusion: Merging several ranked lists by summing each item's inverse rank.
+- Reciprocal rank fusion: Merging ranked lists by summing 1/(k + rank) for each item across lists.
 - Reranking: A second pass that reorders retrieved results more precisely.
 - Cross-encoder: A model that reads query and document together to score relevance.
 - Bi-encoder: A model that embeds query and document separately so they can be compared fast.
@@ -23,6 +23,7 @@
 - HyDE: Embedding a made-up answer to the query and searching with that instead.
 - Multi-hop retrieval: Retrieving in rounds, where each answer shapes the next search.
 - Agentic RAG: An agent deciding when, where and how to search, using retrieval as a tool.
+- Agentic search: An agent finding context with tools like grep and file reads, with no index.
 - Contextual retrieval: Adding a short note on each chunk's place in its document before indexing.
 - Parent document retrieval: Matching on small chunks but returning the larger section around them.
 - GraphRAG: Retrieval over a knowledge graph of entities and their links, built from the corpus.

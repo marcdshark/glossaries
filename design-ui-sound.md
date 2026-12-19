@@ -14,16 +14,17 @@
 - Timbre: The quality that makes two sounds of the same pitch sound different.
 - Envelope: How a sound's volume changes over time, from start to end.
 - Attack: How quickly a sound reaches full volume; short attacks feel crisp.
-- Decay: How quickly a sound fades after its peak.
+- Decay: How quickly a sound falls from its peak to its sustain level.
 - Transient: The short sharp start of a sound, like the click of a tap.
 - Loudness: How loud a sound feels, measured in LUFS.
 - Normalization: Matching all sounds to the same loudness level.
-- Latency: Delay between an action and its sound; above about 50 ms feels off.
+- Latency: Delay between an action and its sound; keep it low or they feel unrelated.
 - Ducking: Lowering other audio while an important sound plays.
-- Sound fatigue: Annoyance that builds when a sound plays too often.
+- Alert fatigue: People tuning out or muting sounds that play too often.
+- Autoplay policy: Browsers block sound until the user has interacted with the page.
 - Silent mode: The device setting UI sounds must respect.
 - Spatial audio: Sound placed in 3D space around the listener.
 - Panning: Placing a sound between the left and right speakers.
 - Fade: Volume rising in or falling out smoothly to avoid clicks.
-- Clipping: Harsh distortion when a sound is louder than the system can play.
+- Clipping: Harsh distortion when a signal goes past full scale, 0 dBFS.
 - Audio sprite: Many short sounds stored in one file and played by time offset.

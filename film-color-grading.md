@@ -2,9 +2,9 @@
 - Color correction: Fixing exposure and white balance so shots look natural and match.
 - Shot matching: Adjusting shots so they look consistent cut next to each other.
 - Look: The overall creative color style given to a film.
-- Lift: Control that adjusts the shadows.
-- Gamma: Control that adjusts the midtones.
-- Gain: Control that adjusts the highlights.
+- Lift: Control that moves the black point, mostly affecting shadows; white holds.
+- Gamma: Control that bends the midtones while black and white points hold.
+- Gain: Control that scales the image up from black, mostly affecting highlights.
 - Offset: Control that shifts all levels of the image equally.
 - Curves: Graph mapping input to output brightness or color, for fine tonal control.
 - Pivot: Brightness level around which contrast is stretched or squeezed.
@@ -16,8 +16,9 @@
 - Hue vs. Sat: Curve that changes saturation of selected hues only.
 - White balance: Neutralizing color cast so white looks white.
 - Color cast: Unwanted tint across the whole image.
-- Log footage: Flat, low-contrast footage that keeps the most range for grading.
+- Log footage: Footage encoded with a logarithmic curve; looks flat but keeps most range.
 - LUT: Lookup table that converts colors in one fixed step, like a preset transform.
+- Color space transform: Exact math conversion between color spaces and gammas, unlike a LUT.
 - Color space: Defined range of colors and how they are encoded, like Rec. 709.
 - Rec. 709: Standard color space for HD video and most screens.
 - Gamut: The full range of colors a color space or display can show.
@@ -26,7 +27,7 @@
 - HDR: High dynamic range; graded for displays with brighter highlights and deeper range.
 - Bit depth: Tones per color channel; higher keeps gradients smooth when pushed.
 - Banding: Visible steps in a smooth gradient, from too little bit depth.
-- Waveform: Scope plotting the image's brightness from left to right.
+- Waveform: Scope graphing brightness vertically against horizontal position in the frame.
 - Parade: Waveform split into red, green and blue channels side by side.
 - Vectorscope: Round scope showing the image's hues and how saturated they are.
 - Skin tone line: Line on the vectorscope where skin tones of all kinds fall.

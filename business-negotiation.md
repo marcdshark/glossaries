@@ -8,7 +8,7 @@
 - Interests: The underlying needs that make a side want its stated position.
 - Distributive negotiation: Splitting a fixed amount, where one side's gain is the other's loss.
 - Integrative negotiation: Creating value by trading on issues each side values differently.
-- Logrolling: Trading concessions on issues each side cares less about.
+- Logrolling: Each side yields on issues it values less to win those it values more.
 - Concession: Something given up to move toward a deal.
 - Concession pattern: Shrinking size and pace of concessions, signaling you near your limit.
 - Conditional offer: Offer phrased "if you do X, then we'll do Y", so nothing is given free.

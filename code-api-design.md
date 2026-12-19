@@ -6,11 +6,10 @@
 - Contract: The agreed shape and behavior between an API and its clients.
 - Schema: A formal description of the shape of requests and responses.
 - OpenAPI: Standard file format describing an HTTP API so machines can read it.
-- Status code: Three-digit HTTP number saying how a request went.
-- Problem details: Standard JSON format for HTTP error responses.
+- Problem details: RFC 9457 JSON format for HTTP errors, with type, title and status.
 - Idempotent: Calling it several times has the same effect as calling it once.
 - Idempotency key: A client-sent ID that lets the server ignore repeated requests.
-- Safe method: An HTTP method that only reads, like GET.
+- Safe method: An HTTP method meant to have no side effects, like GET or HEAD.
 - Partial update: Changing only some fields of a resource, as with PATCH.
 - Pagination: Returning a large list in pages.
 - Cursor pagination: Paging by an opaque marker for the last item, not by page number.
@@ -23,7 +22,7 @@
 - Deprecation: Marking something as going away, with a timeline.
 - Hyrum's law: With enough users, every visible behavior gets depended on.
 - ETag: A version tag for a resource, used for caching and safe updates.
-- Conditional request: A request sent with an ETag so unchanged data isn't sent again.
+- Conditional request: A request with If-None-Match or If-Match, run only if the ETag check passes.
 - Optimistic concurrency: An update fails if the resource changed since it was read.
 - Long-running operation: A request that returns a job to poll instead of the result.
 - Webhook: The server calls the client's URL when an event happens.

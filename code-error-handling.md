@@ -10,7 +10,7 @@
 - Guard clause: An early check that rejects bad input at the top of a function.
 - Validation: Checking that input is well-formed before using it.
 - Assertion: A check for something that should never be false; failing means a bug.
-- Panic: An unrecoverable error that stops the program or thread.
+- Panic: A failure treated as a bug, which unwinds or aborts instead of being handled.
 - Recoverable error: An expected failure the caller can handle, like a missing file.
 - Sentinel value: A special return value, like -1 or null, that signals failure.
 - Error boundary: A layer that catches errors from everything beneath it.

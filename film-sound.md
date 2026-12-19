@@ -17,6 +17,7 @@
 - Mickey Mousing: Music that mimics on-screen action beat for beat.
 - Sweetening: Adding or layering sounds in post to make audio richer.
 - Stems: Separate submixes of dialogue, music and effects, delivered alongside the mix.
+- M&E: Music and effects mix with no dialogue, delivered for foreign-language dubs.
 - Ducking: Lowering one sound, like music, automatically while another, like voice, plays.
 - Compression: Narrowing the gap between loud and quiet parts.
 - Limiter: Hard ceiling that stops audio from going above a set level.
@@ -26,10 +27,12 @@
 - Panning: Placing a sound left or right in the stereo field.
 - Crossfade: One clip fading out as the next fades in, to avoid clicks or jumps.
 - LUFS: Unit of perceived loudness over time, used to hit delivery targets.
+- dBFS: Decibels below digital full scale; 0 dBFS is the highest level possible.
 - True peak: Highest level the waveform really reaches, including between samples.
 - Headroom: Gap between the loudest peaks and the point where audio distorts.
 - Clipping: Harsh distortion when a signal goes past the maximum level.
 - Noise floor: Level of background hiss beneath a recording.
+- Sample rate: Samples per second; 48 kHz is the standard for film and video.
 - Plosive: Burst of air from P and B sounds that thumps the mic.
 - Sibilance: Harsh S and SH sounds, tamed with a de-esser.
 - Lavalier: Small mic clipped to clothing near the speaker's chest.

@@ -2,6 +2,7 @@
 - Key light: Main light on the subject, which sets the look.
 - Fill light: Softer light that lifts the shadows the key light leaves.
 - Backlight: Light from behind that outlines the subject and separates it from the background.
+- Rim light: Backlight set to trace a bright edge along the subject's outline.
 - Kicker: Light from behind and to the side that grazes the edge of the face or body.
 - Three-point lighting: Key, fill and backlight together; the standard basic setup.
 - Hard light: Light from a small source, casting crisp, sharp-edged shadows.

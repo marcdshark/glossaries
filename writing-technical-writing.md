@@ -5,6 +5,7 @@
 - Reference: Dry, complete facts to look up, like API fields and options.
 - Explanation: Prose on why things work as they do, for understanding.
 - Quickstart: The shortest path from nothing to a first working result.
+- README: A repo's front page: what it is, how to install it and a first use.
 - Procedure: A numbered list of steps, one action per step.
 - Prerequisites: What the reader must have or know before starting.
 - Admonition: A boxed note, tip, caution or warning set apart from the text.
@@ -29,7 +30,7 @@
 - Code sample: A short, runnable example of how to use something.
 - Placeholder: A stand-in value the reader must replace, like YOUR_API_KEY.
 - API reference: Complete listing of endpoints, parameters, responses and errors.
-- Changelog: A dated list of every change, release by release.
+- Changelog: A dated, versioned list of notable changes, newest first, for every release.
 - Release notes: A reader-facing summary of what changed and why it matters.
 - Migration guide: Steps to move from an old version or system to a new one.
 - Deprecation notice: Warning that a feature will be removed, with what to use instead.

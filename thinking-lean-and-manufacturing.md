@@ -10,7 +10,7 @@
 - Just-in-time: Making exactly what's needed, when it's needed, in the amount needed.
 - Work in progress (WIP): Items started but not yet finished.
 - WIP limit: A cap on how many items may be in progress at once.
-- Takt time: The pace of production needed to match customer demand.
+- Takt time: Available working time divided by customer demand: the pace to match.
 - Cycle time: How long one unit takes to go through a step or process.
 - Lead time: Time from customer request to delivery.
 - Throughput: Units completed per unit of time.
@@ -19,6 +19,7 @@
 - Single-piece flow: Moving items one at a time through steps instead of in batches.
 - Batch size: How many items move together; smaller batches cut waiting and hidden defects.
 - Theory of constraints: Improving a system by finding and relieving its one limiting step.
+- Bottleneck: The step with the least capacity, which caps the whole system's throughput.
 - Gemba walk: Going to where the work happens to watch it firsthand.
 - 5 Whys: Asking why repeatedly to trace a problem down to its root cause.
 - Root cause analysis: Finding the underlying cause so a problem doesn't come back.
@@ -30,7 +31,7 @@
 - 5S: Sort, set in order, shine, standardize, sustain: a method for an orderly workplace.
 - PDCA: Plan, do, check, act: a cycle for testing a change before adopting it.
 - A3: A one-page report on a problem, its cause, the fix and the follow-up.
-- SMED: Cutting the changeover time between products down to minutes.
+- SMED: Single-minute exchange of die: cutting changeover time to under ten minutes.
 - Heijunka: Leveling the volume and mix of production to smooth out swings.
 - OEE: Share of planned time a machine makes good parts at full speed.
 - First pass yield: Share of units made right the first time, with no rework.

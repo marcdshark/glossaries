@@ -25,15 +25,16 @@
 - Progressive delivery: Widening a release in steps, with automatic checks at each step.
 - Rollback: Returning to the previous version after a bad deploy.
 - Roll forward: Fixing a bad deploy by shipping a new fix instead of reverting.
-- GitOps: Git holds the desired state; an agent keeps the cluster matching it.
+- GitOps: Git holds the desired state; a controller in the cluster pulls and applies it.
 - Database migration: Versioned script that changes the schema, run as part of a deploy.
 - Expand and contract: Changing a schema in compatible steps: add new, move over, remove old.
 - Lockfile: File pinning every dependency to an exact version for repeatable installs.
 - Hermetic build: Build that depends only on declared inputs, never the network or host.
 - Reproducible build: Same source always produces a bit-for-bit identical output.
 - Semantic versioning: MAJOR.MINOR.PATCH numbers signaling breaking changes, features and fixes.
-- OIDC federation: CI job trades a short-lived token for cloud credentials, with no stored keys.
+- OIDC federation: CI job swaps its OIDC token for short-lived cloud credentials, no stored keys.
 - SBOM: List of every component and dependency inside a build.
+- Build provenance: Signed record of the source, builder and steps that made an artifact.
 - Shift left: Running tests and security checks earlier in the development process.
 - Change freeze: Period when no deploys are allowed, such as over a holiday.
 - DORA metrics: Deploy frequency, lead time, change failure rate and time to restore.

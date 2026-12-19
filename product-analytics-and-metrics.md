@@ -5,21 +5,22 @@
 - Tracking plan: The list of every event and property to log, with names and meanings.
 - Instrumentation: The code that records events from the product.
 - Identity resolution: Merging a user's anonymous and logged-in activity into one profile.
+- Group analytics: Analyzing by account or company, not just by individual user.
 - Active user: A user who did a meaningful action in the period, defined per product.
-- DAU/MAU: Daily active users over monthly active; a measure of how often people return.
-- Stickiness: How often users come back, often measured as DAU/MAU.
+- DAU/MAU: Daily over monthly active users; the standard measure of stickiness.
 - L28: A histogram of users by how many of the last 28 days they were active.
 - Cohort: A group of users who share a start point, like signup week.
 - Cohort analysis: Comparing cohorts over time to see whether behavior is getting better.
 - N-day retention: Share of a cohort active on exactly day N after starting.
 - Unbounded retention: Share of a cohort active on day N or any day after.
 - Churn rate: Share of customers or revenue lost in a period.
-- Net revenue retention: Revenue kept from existing customers after expansion, cuts and churn.
-- Gross revenue retention: Revenue kept from existing customers, counting losses only.
+- Net revenue retention: Revenue now from a past cohort of customers over their start revenue, with expansion.
+- Gross revenue retention: Like net revenue retention but counting only churn and downgrades; caps at 100%.
 - MRR: Monthly recurring revenue: predictable subscription revenue per month.
-- ARR: Annual recurring revenue: subscription revenue per year.
+- ARR: Annual recurring revenue: recurring revenue at the current run rate, usually MRR x 12.
 - ARPU: Average revenue per user over a period.
 - Funnel analysis: Measuring how many users make it through each step of a flow.
+- Conversion window: How long a user has to finish a funnel to count as converted.
 - Path analysis: The sequences of steps users actually take between two events.
 - Segmentation: Splitting users by trait or behavior to compare groups.
 - Input metric: A lever the team can move directly that drives the main metric.
@@ -28,8 +29,8 @@
 - Lagging indicator: A metric that confirms a result only after it has happened.
 - Vanity metric: A number that looks good but doesn't guide any decision.
 - A/B test: Showing two versions to random groups to see which performs better.
-- Statistical significance: Confidence that a difference is real, not random chance.
-- Confidence interval: The range the true value likely falls in.
+- Statistical significance: A difference unlikely under no real effect, judged by a p-value below a preset alpha.
+- Confidence interval: A range built so that, say, 95% of such ranges would contain the true value.
 - Minimum detectable effect: The smallest change a test is sized to reliably catch.
 - Sample ratio mismatch: Test groups ending up a different size than planned; a sign of a bug.
 - Novelty effect: A short-lived lift because something is new, not because it's better.

@@ -11,6 +11,7 @@
 - Champion: Person inside the buyer who wants you to win and sells for you.
 - Economic buyer: Person with final authority to spend the money.
 - Buying committee: Group of people who decide a purchase together.
+- Multithreading: Building ties with several people in the buying org, not one contact.
 - Gatekeeper: Person who controls access to the decision-maker.
 - Discovery call: Early call to learn the prospect's problem, stakes and buying process.
 - SPIN selling: Questioning in order: situation, problem, implication, need-payoff.
@@ -28,7 +29,7 @@
 - Slipped deal: Deal forecast for this period that moves to a later one.
 - Quota: Revenue target a rep must hit in a period.
 - OTE: On-target earnings: base pay plus commission at 100% of quota.
-- SDR: Rep who prospects and qualifies leads, then books meetings for AEs.
+- SDR: Sales development rep: prospects and qualifies leads, then books meetings for AEs.
 - AE: Account executive: rep who runs deals from qualified meeting to close.
 - Ramp time: Time a new rep takes to reach full productivity.
 - Territory: Set of accounts or regions assigned to one rep.

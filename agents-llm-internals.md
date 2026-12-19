@@ -11,9 +11,10 @@
 - Logprobs: The log probabilities of tokens, a window into how sure the model was.
 - Sampling: Picking the next token at random according to its probability.
 - Greedy decoding: Always picking the single most likely next token.
-- Temperature: Scales probabilities before sampling; lower is steadier, higher is more varied.
+- Temperature: Divides logits before softmax; lower is steadier, higher is more varied.
 - Top-p: Sampling only from the smallest set of tokens whose probability sums to p.
 - Top-k: Sampling only from the k most likely tokens.
+- Constrained decoding: Masking invalid tokens at each step so output must fit a grammar or schema.
 - Context window: The most tokens the model can attend to at once.
 - Positional encoding: How a model knows each token's position in the sequence.
 - RoPE: Rotary position embedding, a common way to encode positions by rotating vectors.
@@ -23,6 +24,7 @@
 - Time to first token: How long until the model starts replying.
 - Parameters: The learned numbers, or weights, inside the model.
 - Pretraining: The first, huge training run on broad text to learn language and facts.
+- Post-training: All training after pretraining, like SFT and RL, that makes a usable assistant.
 - Fine-tuning: Further training on narrower data to adapt a model to a task or style.
 - SFT: Supervised fine-tuning on example prompts paired with good responses.
 - RLHF: Reinforcement learning from human feedback: training toward answers people prefer.

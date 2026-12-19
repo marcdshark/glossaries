@@ -4,20 +4,20 @@
 - Product-led growth: The product itself drives signups, conversion and expansion.
 - Sales-led growth: Growth driven by a sales team closing deals.
 - Network effect: The product gets more valuable to each user as more people use it.
-- Viral coefficient: How many new users each user brings in; above 1 grows on its own.
+- Viral coefficient: Also K-factor: new users each user brings in; above 1 grows on its own.
 - Viral cycle time: How long it takes one user to bring in the next.
 - Referral program: Rewards for users who invite others who then sign up.
 - Hook model: Trigger, action, variable reward, investment: a loop that builds habits.
 - Retention curve: Share of a cohort still active over time; flattening out signals fit.
 - Resurrection: A user who had gone inactive becoming active again.
 - Growth accounting: Splitting the change in active users into new, retained, resurrected and churned.
-- Quick ratio: New plus resurrected users divided by churned; above 1 means growing.
+- Quick ratio: New plus resurrected over churned, in users or revenue; above 1 means growing.
 - Customer acquisition cost: What it costs on average to win one new customer.
-- Lifetime value: Total profit expected from a customer over the whole relationship.
+- Lifetime value: Gross profit expected from a customer over the whole relationship.
 - LTV to CAC ratio: Lifetime value divided by acquisition cost; about 3 is a common target.
 - Payback period: Months it takes to earn back the cost of acquiring a customer.
 - Expansion revenue: Extra revenue from existing customers through upgrades or more seats.
-- Upsell: Moving a customer to a higher plan.
+- Upsell: Moving a customer to a higher plan or more of the same product.
 - Cross-sell: Selling a customer a different product as well.
 - Product-qualified lead: A user whose behavior in the product shows they're ready to buy.
 - Free-to-paid conversion: Share of free users who become paying customers.

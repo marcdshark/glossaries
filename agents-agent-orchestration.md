@@ -1,6 +1,7 @@
 # Agent Orchestration
 - Agent loop: The cycle of model call, tool call, result back, repeated until the task is done.
 - Harness: The code around the model that runs the loop, the tools and the context.
+- Hook: Your code the harness runs at set points in the loop, such as before a tool call.
 - Workflow: LLM calls along a fixed path written in code, unlike an agent choosing its own.
 - Subagent: A helper agent started with a fresh context to do one part of the task.
 - Orchestrator-worker: One agent splits the task and hands the parts to worker agents.

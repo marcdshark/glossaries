@@ -1,7 +1,7 @@
 # Decision Making
 - Expected value: Each outcome's payoff times its probability, all added up.
 - Two-way door: A decision you can cheaply undo, so make it fast.
-- One-way door: A decision that's hard or impossible to undo, so make it slowly.
+- One-way door: A decision that's hard or impossible to undo, so make it carefully.
 - Premortem: Imagining the plan has already failed, then listing why.
 - Decision matrix: A table that scores each option against weighted criteria.
 - Decision tree: A diagram branching each choice into its possible outcomes and odds.
@@ -16,10 +16,10 @@
 - Sensitivity analysis: Checking how much the answer changes when one input changes.
 - Scenario planning: Preparing for several plausible futures instead of one forecast.
 - Kill criteria: Conditions, set in advance, that mean you stop the project.
-- Last responsible moment: Waiting to decide until waiting any longer would cost more.
+- Last responsible moment: Deciding just before delay would rule out an important option.
 - Option value: The worth of keeping choices open until you know more.
+- Precommitment: Binding your future choice now so a later impulse can't override it.
 - Cost of delay: The value lost for each unit of time a decision or delivery waits.
-- Reversibility: How easily a decision can be undone, which sets how carefully to make it.
 - Dominated option: An option worse on every count than another, so it can be dropped.
 - Maximin: Picking the option whose worst case is the least bad.
 - Regret minimization: Choosing what you're least likely to regret looking back.
@@ -35,5 +35,3 @@
 - Red team: A group tasked with attacking a plan to expose its weak spots.
 - Groupthink: A group converging on a choice because dissent feels unwelcome.
 - Decision journal: A record of a decision, its reasons and expected outcome, made at the time.
-- Analysis paralysis: Overanalyzing a choice until no decision gets made.
-- Decision fatigue: Making worse choices after making many in a row.

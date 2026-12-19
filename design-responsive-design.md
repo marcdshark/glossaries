@@ -17,10 +17,10 @@
 - Intrinsic sizing: Letting content decide its own size, with min-content or max-content.
 - Aspect ratio: Width to height, kept fixed so media doesn't stretch.
 - Responsive images: Serving each screen an image of the right size with srcset.
-- Art direction: Serving a different crop of an image for different screen sizes.
+- Art direction: Serving a different crop per screen size, with the picture element.
 - Device pixel ratio: How many physical pixels make one CSS pixel, like 2x on retina.
 - Safe area: The part of the screen not covered by notches or rounded corners.
-- Touch target: The tappable area of a control, at least 44 by 44 points on mobile.
+- Touch target: The tappable area of a control: 44 by 44 pt on iOS, 48 by 48 dp on Android.
 - Pointer media query: Detecting a coarse finger or fine mouse to size controls.
 - Hover media query: Detecting whether the device can hover, to avoid hover-only features.
 - Reflow: Content rearranging to fit narrow screens without scrolling sideways.

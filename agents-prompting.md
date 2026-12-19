@@ -2,8 +2,9 @@
 - System prompt: Instructions set before the conversation that frame every reply.
 - Few-shot prompting: Showing a few worked examples in the prompt so the model copies the pattern.
 - Zero-shot prompting: Asking with an instruction alone, no examples.
+- In-context learning: The model picking up a task from the prompt alone, with no weight updates.
 - Chain of thought: Having the model reason step by step before it gives the answer.
-- Role prompting: Telling the model who to be, such as "You are a tax lawyer."
+- Role prompting: Telling the model who to be, such as a tax lawyer or a security reviewer.
 - Prefill: Writing the first words of the model's reply so it continues from there.
 - XML tags: Tags that fence off parts of a prompt, like keeping documents apart from instructions.
 - Delimiter: Any marker, like tags or triple quotes, that separates sections of a prompt.
@@ -16,11 +17,10 @@
 - Grounding: Tying the answer to supplied sources instead of the model's memory.
 - Hallucination: A confident statement the model made up.
 - Sycophancy: The model agreeing with the user instead of saying what is true.
-- Instruction hierarchy: The order in which instructions win: system, then user, then tool output.
-- Prompt injection: Text hidden in data that tries to pass itself off as instructions.
+- Instruction hierarchy: Which instructions win: system or developer, then user, then tool output.
+- Prompt injection: Input that hijacks the model's instructions, often hidden in data it reads.
 - Jailbreak: A prompt crafted to get the model past its safety rules.
-- Refusal: The model declining to do what was asked.
-- Extended thinking: Letting the model reason privately, within a token budget, before answering.
+- Extended thinking: Letting the model reason in a thinking block, within a token budget, first.
 - Temperature: A setting for randomness; low gives steady answers, high gives varied ones.
 - Stop sequence: A string that ends generation as soon as the model writes it.
 - Max tokens: The cap on how long the model's reply can be.

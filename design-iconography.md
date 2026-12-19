@@ -10,8 +10,8 @@
 - Pixel snapping: Placing lines on whole pixels so icons stay crisp.
 - Optical balance: Adjusting sizes so different shapes look equally big.
 - Corner radius: How rounded the corners are, kept the same across a set.
-- Line cap: How a line ends, like round, square or flat.
-- Line join: How two lines meet at a corner, like round or mitered.
+- Line cap: How an open line ends: butt, round or square.
+- Line join: How two lines meet at a corner: miter, round or bevel.
 - Metaphor: The real-world object an icon borrows its meaning from, like a trash can.
 - Recognizability: How quickly people know what an icon means.
 - Icon with label: An icon paired with text, which is clearer than an icon alone.
@@ -23,8 +23,8 @@
 - Flat: Icons with simple shapes, no shading, depth or texture.
 - SVG: A vector image format that scales cleanly to any size.
 - viewBox: The SVG setting that defines the drawing's coordinate canvas.
-- currentColor: An SVG value that makes an icon take the color of its text.
-- Sprite: Many icons combined in one file and referenced by ID.
+- currentColor: A CSS keyword that makes an icon's fill or stroke follow the text color.
+- Sprite: Many icons in one SVG file as symbol elements, each drawn with use by ID.
 - Icon font: A font whose characters are icons; now mostly replaced by SVG.
 - Favicon: The small icon shown in a browser tab.
 - App icon: The icon representing an app on a home screen or dock.

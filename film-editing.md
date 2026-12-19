@@ -9,7 +9,7 @@
 - Cutaway: Brief shot of something else before returning to the main action.
 - Cross-cutting: Alternating between actions happening at the same time in different places.
 - Reaction shot: Shot of a character responding to what was said or done.
-- B-roll: Supporting footage laid over the main footage, like an interview.
+- B-roll: Supporting footage cut over the main footage, such as over an interview.
 - Montage: Run of short shots that compresses time or builds an idea.
 - Dissolve: One shot gradually blends into the next.
 - Fade to black: Image gradually darkens to black, often ending a scene.
@@ -20,7 +20,9 @@
 - Kuleshov effect: Viewers read meaning into a shot from the shot placed next to it.
 - In point: Marked start of the part of a clip to use.
 - Out point: Marked end of the part of a clip to use.
-- Three-point edit: Placing a clip by setting three of its four in and out points.
+- Insert edit: Adding a clip at a point so everything after it shifts later.
+- Overwrite edit: Laying a clip over the timeline, replacing what is there without shifting.
+- Three-point edit: Set three of the source and timeline in and out points; the fourth follows.
 - Trim: Changing where a clip starts or ends.
 - Ripple edit: Trim that shifts every later clip so no gap opens or closes.
 - Roll edit: Moving a cut point, so one clip shortens as its neighbor lengthens.
@@ -36,3 +38,4 @@
 - Proxy: Low-resolution copy of footage edited in place of the heavy originals.
 - Conform: Rebuilding the edit with full-quality originals after editing proxies.
 - EDL: Edit decision list; text list of every cut, used to move an edit between systems.
+- Timecode: Hours:minutes:seconds:frames address stamped on every frame.

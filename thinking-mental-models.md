@@ -19,16 +19,15 @@
 - Leverage: A small input that produces an outsized output.
 - Compounding: Gains that build on earlier gains, so growth speeds up over time.
 - Diminishing returns: Each extra unit of effort yields less than the one before.
-- Regression to the mean: Extreme results tend to be followed by more ordinary ones.
+- Regression to the mean: Extreme results tend to be followed by more ordinary ones when luck plays a part.
 - Proximate cause: The immediate trigger of an event, as opposed to its deeper root.
 - Falsifiability: A claim is testable only if some result could prove it wrong.
 - Signal and noise: Meaningful information versus the random variation around it.
-- Thought experiment: Reasoning through an imagined scenario you can't easily test.
-- Comparative advantage: Do what you're relatively best at, even if others beat you at all.
+- Comparative advantage: Do what you give up least to do, even if others are better at everything.
 - Activation energy: The upfront effort needed to get a change started.
 - Critical mass: The point where growth becomes self-sustaining.
 - Asymmetric bet: A choice with limited downside and large possible upside.
-- Fat tails: When rare extreme events matter more than all the typical ones.
+- Fat tails: Distributions where extreme events are far likelier than a bell curve predicts.
 - Via negativa: Improving something by removing parts rather than adding them.
 - Lindy effect: The longer an idea or tool has lasted, the longer it's likely to last.
 - Antifragility: Getting stronger from stress and disorder, not just surviving it.

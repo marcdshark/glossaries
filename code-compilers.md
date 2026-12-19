@@ -5,6 +5,7 @@
 - Grammar: Rules defining which sequences of tokens are valid programs.
 - Abstract syntax tree: A tree of the program's structure, without punctuation details.
 - Recursive descent: A parser with one function for each grammar rule.
+- Pratt parser: An expression parser that handles precedence with a binding power per operator.
 - Semantic analysis: Checking meaning: that names resolve and types fit.
 - Symbol table: A map from each name to what it refers to.
 - Desugaring: Rewriting convenience syntax into simpler core constructs.
@@ -30,10 +31,10 @@
 - Code generation: Producing machine code or bytecode.
 - Calling convention: Rules for how functions pass arguments and return values.
 - Name mangling: Encoding extra info, like types, into symbol names for the linker.
-- Linker: Combines compiled pieces into one executable.
+- Linker: Combines object files and libraries into one executable, resolving symbols.
 - Bytecode: Compact instructions for a virtual machine to run.
 - Interpreter: Runs code directly, without compiling it to machine code first.
 - JIT compilation: Compiling code to machine code while the program runs.
 - AOT compilation: Compiling code fully before the program runs.
 - Macro: Code that generates code at compile time.
-- Bootstrapping: A compiler that compiles its own source code.
+- Bootstrapping: Building a compiler written in its own language with an earlier version of it.

@@ -1,7 +1,8 @@
 # Statistics
-- P-value: Chance of seeing data this extreme if there were truly no effect.
-- Confidence interval: Range of plausible values for an estimate, at a stated confidence level.
+- P-value: Chance of data at least this extreme if the null hypothesis were true.
+- Confidence interval: Range from a method that covers the true value in a set share of repeated samples.
 - Null hypothesis: Default claim of no effect or no difference that a test tries to reject.
+- Significance level: False positive rate a test accepts, written alpha, usually 0.05.
 - Statistical power: Chance a test detects an effect that is really there.
 - Effect size: How big a difference is, separate from whether it is significant.
 - Standard error: How much an estimate would vary from one sample to the next.
@@ -10,13 +11,14 @@
 - Median: Middle value of sorted data; unlike the mean, outliers barely move it.
 - Percentile: Value below which a given share of the data falls.
 - Outlier: Value far from the rest of the data.
-- Distribution: Pattern of how often each value occurs.
 - Normal distribution: Symmetric bell curve, set by its mean and standard deviation.
 - Skew: Lopsidedness of a distribution, with a longer tail on one side.
 - Heavy tail: Extreme values happen far more often than a bell curve predicts.
-- Correlation: How closely two variables move together, from -1 to 1.
-- Confounder: Hidden factor that drives both supposed cause and outcome, faking a link.
+- Correlation: Strength of linear association between two variables, from -1 to 1.
+- Confounder: Factor that drives both supposed cause and outcome, faking a link.
 - Regression: Model that predicts one variable from others by fitting a line or curve.
+- Student's t-test: Tests whether two means differ, using the samples' own spread.
+- Chi-squared test: Tests whether category counts differ from what independence predicts.
 - Residual: Gap between an observed value and the model's prediction.
 - Type I error: False positive: calling an effect real when it is not.
 - Type II error: False negative: missing an effect that is real.
@@ -28,7 +30,7 @@
 - Survivorship bias: Drawing conclusions only from cases that made it past a filter.
 - Simpson's paradox: Trend that appears in every group but reverses when groups are combined.
 - Regression to the mean: Extreme results tend to be followed by more ordinary ones.
-- Central limit theorem: Averages of many samples tend toward a normal distribution.
+- Central limit theorem: Mean of many independent draws is near normal, whatever the data's shape.
 - Prior: Belief about a value before seeing the data, in Bayesian analysis.
 - Posterior: Belief about a value after updating the prior with the data.
 - Likelihood: How probable the observed data is under given parameter values.
@@ -38,5 +40,5 @@
 - Heteroscedasticity: Spread of errors that changes across the range of values.
 - Stratified sampling: Sampling within each subgroup so every subgroup is represented.
 - Imputation: Filling in missing values with estimated ones.
-- Nonparametric test: Test that assumes nothing about the shape of the distribution.
+- Nonparametric test: Test assuming no specific distribution, such as Mann-Whitney U.
 - Log transform: Taking logs to tame skewed data or turn ratios into differences.

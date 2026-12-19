@@ -1,10 +1,10 @@
 # Databases
 - Schema: The defined tables, columns and types of a database.
-- Primary key: The column that uniquely identifies each row.
+- Primary key: The column or columns that uniquely identify each row.
 - Foreign key: A column that points to a row in another table.
 - Constraint: A rule the database enforces, like unique or not null.
 - Index: A lookup structure that makes queries on a column fast.
-- Composite index: One index over several columns, used in column order.
+- Composite index: One index over several columns, usable only from its leftmost column.
 - Covering index: An index holding every column a query needs, so the table isn't read.
 - Query plan: The steps the database chooses to run a query.
 - EXPLAIN: Command that shows the query plan the database will use.
@@ -18,8 +18,11 @@
 - Isolation level: How much concurrent transactions see of each other's changes.
 - Serializable: Strictest isolation: as if transactions ran one at a time.
 - Dirty read: Reading another transaction's changes before they are committed.
+- Non-repeatable read: Reading the same row twice gives different values within one transaction.
 - Phantom read: A repeated query returns new rows that another transaction added.
 - Lost update: Two writes race and one silently overwrites the other.
+- Snapshot isolation: Each transaction reads from one consistent snapshot; allows write skew.
+- Write skew: Two transactions read the same data, then write different rows, breaking a rule.
 - Row-level lock: Locking only the rows being changed, not the whole table.
 - Deadlock: Two transactions each wait for a lock the other holds.
 - MVCC: Keeping several versions of a row so readers don't block writers.
@@ -31,10 +34,11 @@
 - Connection pool: A set of open database connections reused across requests.
 - CTE: A named subquery defined with WITH at the top of a query.
 - Window function: A calculation across related rows that keeps each row, like a running total.
-- Materialized view: A stored query result that is refreshed instead of recomputed.
+- Materialized view: A query result stored as a table, refreshed on demand, not on each read.
 - Write-ahead log: Changes are logged before being applied, so a crash can recover.
 - Replication: Copying data to other servers for safety or to scale reads.
 - Read replica: A copy that serves reads, often slightly behind the primary.
 - Sharding: Splitting data across servers by a key.
+- Partitioning: Splitting one table into parts by a key, inside the same database.
 - OLTP: Workloads of many small, fast reads and writes.
 - OLAP: Workloads of large analytical queries over many rows.

@@ -5,6 +5,7 @@
 - Character arc: How a character changes inside from start to end.
 - Want vs need: What the character chases versus what they truly need to change.
 - Three-act structure: Setup, confrontation, resolution: the standard story shape.
+- Plot point: A turn that spins the story in a new direction, closing act one or act two.
 - Hero's journey: A common pattern: call, departure, trials, return home changed.
 - Beat: The smallest unit of story change: one action and reaction.
 - Rising action: The run of growing complications leading to the climax.

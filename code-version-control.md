@@ -1,7 +1,7 @@
 # Version Control
-- Commit: A saved snapshot of changes, with a message.
+- Commit: A snapshot of the whole tree, with a message and links to its parents.
 - Atomic commit: A commit holding one complete, self-contained change.
-- Branch: An independent line of development.
+- Branch: A movable name pointing at the latest commit on one line of work.
 - Feature branch: A branch for one feature, merged back when done.
 - Trunk-based development: Everyone merges small changes into main, often.
 - Merge: Combining the histories of two branches.
@@ -16,7 +16,7 @@
 - Cherry-pick: Copying one commit onto another branch.
 - Amend: Replacing the last commit with an edited version.
 - Revert: A new commit that undoes an earlier one.
-- Reset: Moving a branch pointer back, optionally discarding changes.
+- Reset: Moving the current branch to another commit, optionally discarding changes.
 - Staging area: Where changes are gathered before committing; the index.
 - Stash: Temporarily shelving uncommitted changes.
 - HEAD: The commit you currently have checked out.
@@ -29,6 +29,8 @@
 - Blame: Shows which commit last changed each line.
 - Tag: A fixed name for one commit, often a release.
 - Pull request: A request to review a branch and merge it.
+- Stacked pull requests: A chain of small PRs, each based on the branch of the one before.
+- Merge queue: Tests each approved PR on top of those ahead of it before merging.
 - Worktree: An extra working folder checked out from the same repository.
 - Submodule: Another repository embedded at a fixed commit inside yours.
 - Sparse checkout: Checking out only part of a repository.

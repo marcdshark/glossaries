@@ -29,7 +29,7 @@
 - Object pool: Reusing objects instead of creating and freeing them again and again.
 - Connection pooling: Reusing open database or network connections.
 - Cold start: Extra delay the first time code runs, before anything is loaded.
-- Vectorization: Doing the same operation on several values in one CPU instruction.
+- Vectorization: Rewriting a loop, by hand or by the compiler, to use SIMD instructions.
 - SIMD: CPU instructions that apply one operation to many values at once.
 - Branch misprediction: The CPU guesses the wrong side of an if and wastes work.
 - Amdahl's law: Speedup from parallelism is capped by the part that stays serial.

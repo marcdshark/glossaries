@@ -5,13 +5,13 @@
 - Kairos: Choosing the right moment and occasion for a message.
 - Framing: Presenting an issue so one reading of it feels natural.
 - Enthymeme: An argument that leaves a premise unstated for the audience to fill in.
-- Syllogism: Two premises leading to a conclusion that must follow.
+- Syllogism: A deductive argument drawing one conclusion from two premises.
 - Procatalepsis: Raising an objection yourself and answering it first.
 - Concession: Granting a point to the other side to strengthen your own.
 - Hypophora: Asking a question and immediately answering it.
 - Rhetorical question: A question asked for effect, not for an answer.
-- Anaphora: Repeating the same words at the start of successive lines.
-- Epistrophe: Repeating the same words at the end of successive lines.
+- Anaphora: Repeating the same words at the start of successive clauses or sentences.
+- Epistrophe: Repeating the same words at the end of successive clauses or sentences.
 - Tricolon: A series of three parallel parts, often rising in force.
 - Isocolon: Parallel phrases of equal length and structure.
 - Antithesis: Setting opposite ideas side by side in balanced phrases.
@@ -35,5 +35,5 @@
 - Steelman: Answering the strongest version of the opponent's argument.
 - Ad hominem: Attacking the person instead of the argument.
 - False dilemma: Presenting only two options when more exist.
-- Slippery slope: Claiming one step will lead to a chain of bad outcomes.
+- Slippery slope: Claiming one step will set off a chain of bad outcomes, without showing the links.
 - Begging the question: An argument that assumes its own conclusion.

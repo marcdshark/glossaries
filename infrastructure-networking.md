@@ -1,5 +1,6 @@
 # Networking
 - CIDR block: IP range written as an address plus prefix length, like 10.0.0.0/16.
+- RFC 1918: The private IPv4 ranges: 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16.
 - DNS record: Entry mapping a name to an address or other data, such as A, CNAME, MX or TXT.
 - TTL: How long a cached answer, such as a DNS record, stays valid.
 - Load balancer: Spreads incoming traffic across several servers.
@@ -7,6 +8,8 @@
 - Layer 7 load balancing: Routing by request content, such as host, path or headers.
 - Reverse proxy: Server in front of apps that receives client requests and forwards them.
 - Health check: Regular probe a load balancer uses to stop sending traffic to a sick backend.
+- Connection draining: Letting in-flight requests finish before a backend leaves the pool.
+- Idle timeout: How long a load balancer or NAT keeps an unused connection open.
 - Sticky sessions: Sending one client's requests to the same backend every time.
 - TLS termination: Decrypting HTTPS at a proxy so backends receive plain traffic.
 - mTLS: Both client and server prove who they are with certificates.
@@ -16,7 +19,7 @@
 - Cache hit ratio: Share of requests served from cache rather than the origin.
 - Ingress: Traffic coming into a network or cluster.
 - Egress: Traffic leaving a network or cluster.
-- NAT: Rewriting addresses so many private hosts share one public IP.
+- NAT: Rewriting packet addresses at a router, often so private hosts share one public IP.
 - Network ACL: Stateless allow and deny rules applied at a subnet's edge.
 - WAF: Firewall that inspects HTTP requests and blocks attacks like SQL injection.
 - Private endpoint: Reaching a cloud service over a private IP, not the public internet.
@@ -29,9 +32,9 @@
 - Packet loss: Share of packets that never arrive.
 - MTU: Largest packet a link carries without splitting it.
 - TCP handshake: Three-step exchange that opens a TCP connection before data flows.
-- Keepalive: Keeping a connection open between requests to skip new handshakes.
+- Keepalive: Reusing a connection across requests (HTTP), or probing an idle one (TCP).
 - Connection pooling: Reusing a set of open connections instead of opening one per request.
 - Multiplexing: Many requests sharing one connection at the same time, as in HTTP/2.
 - Head-of-line blocking: One slow packet or request holding up everything queued behind it.
-- Anycast: One IP announced from many places; each user reaches the nearest.
+- Anycast: One IP announced from many places; routing sends each user to the closest.
 - BGP: Protocol networks use to tell each other which IP ranges they can reach.

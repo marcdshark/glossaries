@@ -1,14 +1,17 @@
 # Machine Learning
 - Overfitting: Model learns the training data's noise and does poorly on new data.
 - Underfitting: Model too simple to capture the real pattern, even on training data.
-- Holdout set: Data kept out of training to measure performance honestly.
+- Validation set: Held-out data used to tune hyperparameters and choose between models.
+- Test set: Held-out data used once, at the end, to report final performance.
 - Data leakage: Information from the test set or the future slipping into training.
 - Cross-validation: Rotating which slice of data is held out, for a steadier score.
 - Baseline: Simple model the real one must beat to be worth using.
 - Feature engineering: Building model inputs from raw data.
 - Hyperparameter: Setting chosen before training, like learning rate, not learned from data.
 - Loss function: Number training minimizes, measuring how wrong the model is.
+- Cross-entropy: Standard classification loss, punishing confident wrong probabilities hard.
 - Gradient descent: Repeatedly nudging weights in the direction that lowers the loss.
+- Backpropagation: Computing each weight's gradient by passing the error backward through layers.
 - Learning rate: Size of each step the optimizer takes.
 - Epoch: One full pass over the training data.
 - Batch size: Number of examples used for each weight update.
@@ -19,6 +22,7 @@
 - Recall: Share of true positives that the model finds.
 - F1 score: Single score balancing precision and recall, their harmonic mean.
 - ROC AUC: Chance the model scores a random positive above a random negative.
+- Decision threshold: Score cutoff that turns a probability into a class, trading precision for recall.
 - Confusion matrix: Table counting predicted classes against actual classes.
 - Class imbalance: One class far outnumbers the others in the data.
 - Calibration: Whether predicted probabilities match how often things really happen.

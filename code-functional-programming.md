@@ -26,7 +26,7 @@
 - Applicative: A functor that can also apply wrapped functions to wrapped values.
 - Monad: A pattern for chaining steps that carry context, like failure or async.
 - flatMap: Map, then flatten, to chain steps that each return a wrapped value; bind.
-- Monoid: A type with a combine operation and an empty value.
+- Monoid: A type with an associative combine operation and an identity value.
 - Type class: An interface types implement separately, like Eq or Ord.
 - Combinator: A function that builds new functions from existing ones.
 - Lens: A composable getter and setter for a nested field.

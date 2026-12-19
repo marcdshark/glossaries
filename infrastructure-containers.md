@@ -6,14 +6,16 @@
 - Distroless image: Image holding only the app and its runtime, with no shell or package manager.
 - Image digest: Hash naming one exact image; unlike a tag, it never moves.
 - Registry: Server that stores and serves container images.
-- Manifest: YAML file declaring the desired state of Kubernetes objects.
+- Manifest: YAML declaring Kubernetes objects; in a registry, the JSON listing an image's layers.
 - Pod: Smallest Kubernetes unit: one or more containers sharing network and storage.
 - Deployment: Keeps a set number of identical pods running and rolls out updates.
 - StatefulSet: Like a Deployment, but each pod keeps a stable name and its own storage.
 - DaemonSet: Runs one copy of a pod on every node.
 - CronJob: Runs a pod to completion on a schedule.
 - Service: Stable address that load-balances across a changing set of pods.
+- Label selector: Query on labels that Services and Deployments use to pick their pods.
 - Ingress: Rules routing outside HTTP traffic to services inside the cluster.
+- Gateway API: Successor to Ingress, splitting routing into roles and covering more protocols.
 - Namespace: Named partition of a cluster for grouping and isolating resources.
 - ConfigMap: Non-secret settings passed into pods as files or environment variables.
 - Secret: Object holding sensitive values; only base64-encoded, not encrypted, by default.
@@ -21,8 +23,9 @@
 - Resource limits: Ceiling on CPU or memory; CPU gets throttled, memory overuse gets killed.
 - OOMKilled: Container killed for using more memory than its limit.
 - CrashLoopBackOff: Container keeps crashing; Kubernetes waits longer before each restart.
+- ImagePullBackOff: Node can't pull the image, from a bad name, tag or registry credentials.
 - Liveness probe: Check that restarts a container when it stops responding.
-- Readiness probe: Check that holds back traffic until a container can serve it.
+- Readiness probe: Check that pulls a pod out of its Service while it can't serve traffic.
 - Graceful shutdown: App finishes in-flight work and exits cleanly on SIGTERM before being killed.
 - Node: Machine, physical or virtual, that runs pods.
 - Control plane: Components that store cluster state and decide where pods run.
@@ -34,7 +37,7 @@
 - Sidecar: Helper container running beside the main one in a pod, like a proxy.
 - Init container: Container that runs to completion before the main containers start.
 - Drain: Moving all pods off a node before maintenance.
-- PodDisruptionBudget: Minimum pods that must stay up during planned disruptions like drains.
+- PodDisruptionBudget: Cap on how many of an app's pods voluntary disruptions like drains may evict.
 - Helm chart: Package of templated Kubernetes manifests, installed with your values.
 - Operator: Controller that runs a complex app on Kubernetes, encoding its operations know-how.
 - Service mesh: Proxy layer handling traffic, retries and mTLS between services.

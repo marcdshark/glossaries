@@ -1,12 +1,13 @@
 # Startups and Fundraising
 - Runway: Months of cash left at the current burn rate.
-- Burn rate: Cash a company loses each month, after revenue.
+- Burn rate: Cash spent per month; net burn subtracts revenue, gross burn does not.
 - Pre-money valuation: What the company is worth just before the new money comes in.
 - Post-money valuation: Pre-money valuation plus the new money invested.
 - Dilution: Drop in existing owners' percentage when new shares are issued.
 - Cap table: Ledger of who owns which shares, options and convertibles.
 - Fully diluted: Share count as if every option, warrant and convertible became shares.
 - SAFE: Agreement giving an investor future shares at the next priced round; not a loan.
+- Post-money SAFE: YC's standard SAFE: the cap fixes the holder's ownership before new money.
 - Convertible note: Loan that turns into shares at the next priced round.
 - Valuation cap: Highest valuation at which a SAFE or note converts into shares.
 - Discount: Price cut a SAFE or note holder gets versus new investors when converting.
@@ -15,6 +16,7 @@
 - Lead investor: Investor who sets the round's terms and usually writes the biggest check.
 - Due diligence: Investor's check of a company's finances, legal status and claims.
 - Data room: Shared folder of company documents investors review during diligence.
+- Preferred stock: Investor share class with rights common stock lacks, like a liquidation preference.
 - Liquidation preference: Investors' right to get their money back first in a sale or shutdown.
 - Participating preferred: Shares that take their money back first, then also share the rest.
 - Pro rata rights: Right to invest in later rounds to keep one's ownership percentage.

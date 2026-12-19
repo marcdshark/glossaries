@@ -11,6 +11,7 @@
 - Adjacency: A nearby market you can reach with the strengths you already have.
 - Total addressable market: Total revenue possible if everyone who could buy did.
 - Serviceable addressable market: The part of the total market your product can actually serve.
+- Serviceable obtainable market: The share of that market you can realistically win soon.
 - Moat: A lasting advantage that rivals struggle to copy.
 - Switching costs: The cost or pain a customer faces to leave for a rival.
 - Counter-positioning: A model incumbents can't copy without hurting their own business.
@@ -22,7 +23,6 @@
 - Three horizons: Splitting effort between the core business, adjacent bets and new ones.
 - Unit economics: Revenue and cost per customer, showing whether growth makes money.
 - OKRs: Objectives paired with measurable key results, usually set each quarter.
-- Key result: A measurable result that shows whether an objective was met.
 - Bet: An initiative framed as a wager, with an expected payoff and a known risk.
 - Kill criteria: Conditions set in advance under which a project gets stopped.
 - Product principles: Agreed rules the team uses to settle design trade-offs.

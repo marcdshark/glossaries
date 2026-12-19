@@ -13,7 +13,6 @@
 - Interactive walkthrough: A tour where the user does each step, not just reads about it.
 - Onboarding checklist: A visible list of setup tasks that shows progress as each is done.
 - Endowed progress effect: Starting a progress bar above zero makes people likelier to finish.
-- Tooltip: A small hint attached to one element, shown on hover or focus.
 - Hotspot: A pulsing dot on an element that opens a tip when clicked.
 - Coach mark: An overlay that points at a control with a short note.
 - Welcome modal: A window over the first screen that greets the user and sets up the next step.

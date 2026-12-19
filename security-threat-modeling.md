@@ -1,35 +1,34 @@
 # Threat Modeling
 - Threat model: A structured account of what can go wrong in a system and what to do about it.
+- Four Question Framework: Ask what we are building, what can go wrong, what we do, if it worked.
 - Asset: Something worth protecting: data, money, access, uptime or reputation.
 - Threat actor: Who might attack, with their motive, skill and resources.
 - Attack surface: Every place an attacker can send input or touch the system.
 - Entry point: One specific way in: an API endpoint, upload, port or message queue.
 - Trust boundary: A line where data passes between parts trusted to different degrees.
 - Data flow diagram (DFD): A sketch of processes, stores, flows and trust boundaries to analyze.
-- STRIDE: Checklist of threat kinds: spoofing, tampering, repudiation, disclosure, DoS, privilege.
+- STRIDE: Threat categories: spoofing, tampering, repudiation, info disclosure, DoS, elevation.
 - Spoofing: Pretending to be another user, service or device.
 - Tampering: Changing data or code without permission.
 - Repudiation: Someone denies an action and the system cannot prove otherwise.
 - Information disclosure: Data reaching someone not allowed to see it.
 - Denial of service: Making the system unavailable to its real users.
-- Elevation of privilege: Gaining rights beyond those granted.
+- Elevation of privilege: Turning limited access into higher access; also privilege escalation.
 - CIA triad: Confidentiality, integrity, availability: the three properties security protects.
 - Attack tree: A tree with the attacker's goal at the root and ways to reach it as branches.
 - Abuse case: A user story written from the attacker's side: how the feature gets misused.
-- Likelihood: How probable it is that a threat actually happens.
-- Impact: How bad the damage is if the threat happens.
 - Risk rating: Combining likelihood and impact to rank which threats to fix first.
 - Mitigation: A change that removes a threat or reduces its likelihood or impact.
 - Security control: A specific safeguard, like a check, a log or an encryption step.
 - Compensating control: An alternate safeguard used when the ideal one is not possible.
 - Residual risk: The risk left over after mitigations are in place.
 - Risk acceptance: An owner's recorded decision to live with a risk instead of fixing it.
+- Data classification: Labeling data by sensitivity, like public or confidential, to set controls.
 - Blast radius: How much is harmed if one component or credential is compromised.
 - Lateral movement: An attacker spreading from one compromised system to others.
-- Privilege escalation: Turning limited access into higher access, like user to admin.
+- Insider threat: Harm from someone with legitimate access: an employee, contractor or partner.
 - Zero trust: No request is trusted for its network location; each is verified.
 - Assume breach: Designing as if an attacker is already inside.
-- Single point of failure: One part whose failure or compromise breaks the whole system.
 - MITRE ATT&CK: A public catalog of real attacker tactics and techniques.
 - Kill chain: The ordered stages of an attack, from reconnaissance to the final goal.
 - LINDDUN: A STRIDE-like checklist for privacy threats rather than security threats.

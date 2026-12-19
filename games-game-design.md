@@ -1,18 +1,21 @@
 # Game design
 - Core loop: The short cycle of actions a player repeats most, like fight, loot, upgrade.
+- Design pillars: The few core goals every feature is checked against.
 - Mechanic: One rule the player acts through, like jumping, trading or building.
-- Verb: An action the player can take, used to list what the game lets them do.
-- MDA: Framework splitting a game into mechanics, dynamics (play), and aesthetics (feelings).
-- Emergent gameplay: Behavior that arises from rules combining, not scripted by the designer.
+- Verb: An action the player can take; listing verbs scopes what the game lets them do.
+- MDA: Framework splitting a game into mechanics, dynamics (play), aesthetics (feeling).
+- Emergent gameplay: Play that arises from rules combining, not scripted by the designer.
 - Meaningful choice: A decision with clear, lasting consequences the player can weigh.
 - Risk-reward: Tying bigger payoffs to bigger chances of losing.
 - Dominant strategy: One option so strong every other choice becomes pointless.
 - Balance: Tuning options so none is clearly better than the rest.
+- Counterplay: A response an opponent can make to a move, unit or strategy.
 - Positive feedback loop: Winning makes winning easier, so leads grow.
 - Negative feedback loop: Winning makes winning harder, so games stay close.
 - Snowballing: An early lead growing into one that can't be overturned.
-- Rubber banding: Quietly helping whoever is behind, or slowing whoever is ahead.
+- Rubber banding: Helping whoever trails or slowing the leader, like Mario Kart items.
 - Difficulty curve: How challenge rises over the course of the game.
+- Skill ceiling: How far mastery keeps improving results; skill floor is the entry bar.
 - Flow: Absorbed state when challenge matches the player's skill.
 - Onboarding: Teaching a new player the game in its first minutes.
 - Progression: How the player's power, options or access grow over time.
@@ -24,10 +27,10 @@
 - Cooldown: Wait time before an ability can be used again.
 - Telegraph: A visible or audible warning before an enemy attack lands.
 - Grind: Repeating low-variety tasks to earn progress.
-- Input randomness: Chance that sets up a situation before the player decides, like a card draw.
-- Output randomness: Chance that decides the result after the player acts, like a hit roll.
+- Input randomness: Chance that sets the situation before the player acts, like a deal.
+- Output randomness: Chance that decides the result after the player acts, like a to-hit.
 - Pity timer: Guarantee that a rare drop arrives after a set number of misses.
-- Metagame: Play around the game itself, like deck building or picking popular strategies.
+- Metagame: Strategy beyond one match, like deck choice or countering what's popular.
 - Player agency: How much the player's own choices shape what happens.
 - Fail state: The condition that ends or resets play when the player loses.
 - Win condition: The condition the player must meet to win.
@@ -35,6 +38,6 @@
 - Roguelike: Game of procedurally built runs with permadeath, starting fresh each time.
 - Roguelite: Roguelike where some unlocks carry over between runs.
 - Permadeath: Dying ends the run or character for good, with no reload.
-- Procedural generation: Content built by algorithm at runtime instead of by hand.
+- Procedural generation: Content built by algorithm, at runtime or offline, not by hand.
 - Perfect information: Every player sees the full game state, nothing hidden.
 - Asymmetric design: Sides or players with different abilities and goals.

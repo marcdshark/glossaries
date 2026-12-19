@@ -5,13 +5,15 @@
 - Benefit: What the customer gains from a feature, in their terms, not the product's.
 - Feature: A fact about what the product has or does.
 - Pain point: A specific problem or frustration the reader already feels.
+- Offer: The whole deal on the table: product, price, bonuses, guarantee and terms.
 - Social proof: Evidence that others use and like it: reviews, logos, numbers, testimonials.
+- Voice of customer (VOC): Customers' own words from reviews and interviews, reused in copy.
 - Headline: The main line that decides whether anyone reads further.
 - Subhead: The line under the headline that adds the detail it left out.
 - Body copy: The main running text below the headlines.
 - Microcopy: The tiny interface text: button labels, hints, errors, empty states.
 - Above the fold: What shows on screen before the reader scrolls.
-- Unique selling proposition (USP): The one claim only this product can make.
+- Unique selling proposition (USP): A strong benefit rivals can't or don't claim, owned in every ad.
 - Positioning: The place a product claims in the buyer's mind against competitors.
 - Messaging hierarchy: The ranked order of what to say first, second and third.
 - Voice: The brand's fixed personality in words, the same everywhere.
@@ -27,11 +29,11 @@
 - PAS: Problem, Agitate, Solve: name the pain, sharpen it, then offer the fix.
 - Before-after-bridge: Show life now, life after, then the product as the way across.
 - FAB: Features, Advantages, Benefits: turn each feature into what it means for the buyer.
-- Awareness levels: How much the reader already knows of the problem and product; sets the opening.
+- Awareness levels: Schwartz's five stages, unaware to most aware; they set how copy opens.
 - Big idea: The single central concept a whole campaign is built around.
 - Open loop: A question or tease left unanswered so the reader keeps going.
 - Bucket brigade: Short bridging phrases ("Here's the thing:") that keep the reader moving.
-- Reason why: Explaining why an offer exists, which makes it more believable.
+- Reason why: Concrete reasons a claim is true or an offer exists, in place of bare assertion.
 - Price anchoring: Showing a higher number first so the real price feels smaller.
 - Control: In direct response, the current best-performing version new copy must beat.
 - Swipe file: A saved collection of proven ads and copy kept for reference.

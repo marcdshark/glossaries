@@ -1,5 +1,5 @@
 # Brand
-- Brand identity: Visible elements of a brand: name, logo, colors, type and voice.
+- Brand identity: The designed system that expresses a brand: name, logo, colors, type, voice.
 - Brand image: How people actually perceive the brand.
 - Brand positioning: The distinct place a brand aims to hold in customers' minds.
 - Brand promise: The experience a brand commits to deliver every time.
@@ -9,6 +9,7 @@
 - Brand archetype: One of 12 character types, like Hero or Sage, used to shape a brand.
 - Brand voice: A brand's consistent personality in words.
 - Tone of voice: How the voice shifts by context while staying recognizable.
+- Tagline: Short line paired with the logo that sums up the brand's promise.
 - Brand guidelines: Rulebook for using the logo, colors, type and voice.
 - Wordmark: Logo made only of the name, set in styled type.
 - Logomark: Logo symbol that works without the name.
