@@ -1,0 +1,41 @@
+# Color grading
+- Color correction: Fixing exposure and white balance so shots look natural and match.
+- Shot matching: Adjusting shots so they look consistent cut next to each other.
+- Look: The overall creative color style given to a film.
+- Lift: Control that adjusts the shadows.
+- Gamma: Control that adjusts the midtones.
+- Gain: Control that adjusts the highlights.
+- Offset: Control that shifts all levels of the image equally.
+- Curves: Graph mapping input to output brightness or color, for fine tonal control.
+- Pivot: Brightness level around which contrast is stretched or squeezed.
+- Secondary correction: Adjusting only one color or area instead of the whole image.
+- Qualifier: Selection of pixels by hue, saturation or brightness, for an isolated change.
+- Power window: Shape mask that isolates part of the frame for a correction.
+- Tracking: Making a mask follow a moving object across the shot.
+- Node: One step in a chain of corrections, as in DaVinci Resolve.
+- Hue vs. Sat: Curve that changes saturation of selected hues only.
+- White balance: Neutralizing color cast so white looks white.
+- Color cast: Unwanted tint across the whole image.
+- Log footage: Flat, low-contrast footage that keeps the most range for grading.
+- LUT: Lookup table that converts colors in one fixed step, like a preset transform.
+- Color space: Defined range of colors and how they are encoded, like Rec. 709.
+- Rec. 709: Standard color space for HD video and most screens.
+- Gamut: The full range of colors a color space or display can show.
+- ACES: Standard color pipeline that keeps color consistent across cameras and outputs.
+- Dynamic range: Span from the darkest to the brightest detail an image holds.
+- HDR: High dynamic range; graded for displays with brighter highlights and deeper range.
+- Bit depth: Tones per color channel; higher keeps gradients smooth when pushed.
+- Banding: Visible steps in a smooth gradient, from too little bit depth.
+- Waveform: Scope plotting the image's brightness from left to right.
+- Parade: Waveform split into red, green and blue channels side by side.
+- Vectorscope: Round scope showing the image's hues and how saturated they are.
+- Skin tone line: Line on the vectorscope where skin tones of all kinds fall.
+- Crushed blacks: Shadow detail pushed down to pure black.
+- Clipped highlights: Bright detail pushed up to pure white, with nothing left.
+- Broadcast safe: Brightness and color kept within legal limits for broadcast.
+- Teal and orange: Look pushing shadows toward teal and skin toward orange.
+- Bleach bypass: Desaturated, high-contrast look copying a skipped film-lab step.
+- Split toning: Tinting the shadows and highlights different colors.
+- Film emulation: Grading to mimic the color response of a film stock.
+- Grain: Fine film texture added for an organic look.
+- Halation: Red-orange glow around bright highlights, as on film.

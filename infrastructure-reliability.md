@@ -1,0 +1,42 @@
+# Reliability
+- SLI: Measured number for service health, like the share of requests under 300 ms.
+- SLO: Target for an SLI over a time window, like 99.9% over 30 days.
+- SLA: Contract promising a service level, with penalties if it is missed.
+- Error budget: The unreliability an SLO allows; once spent, risky releases pause.
+- Burn rate: How fast the error budget is being used, relative to plan.
+- Nines: Availability shorthand; three nines is 99.9%, about 43 minutes down a month.
+- Page: Urgent alert that calls a person in, day or night.
+- On-call rotation: Schedule of who answers pages, including outside working hours.
+- Runbook: Step-by-step guide for handling one specific alert or task.
+- Incident commander: Person who coordinates an incident response and makes the calls.
+- Postmortem: Written review of an incident: impact, timeline, causes, follow-ups.
+- Blameless: Reviewing failures by looking at systems, not faulting people.
+- MTTR: Mean time to recovery: average time from failure to service restored.
+- MTTD: Mean time to detect: average time from failure to someone knowing.
+- Single point of failure: One part whose failure takes the whole system down.
+- Redundancy: Spare copies of parts so one can fail without an outage.
+- Failover: Switching to a standby when the primary fails.
+- Active-active: Every copy serves traffic at once; any can absorb another's load.
+- Active-passive: One copy serves traffic while a standby waits to take over.
+- Graceful degradation: Keeping core features working while some parts fail.
+- Timeout: Upper limit on how long to wait for a call before giving up.
+- Exponential backoff: Waiting longer after each failed retry, often doubling the delay.
+- Jitter: Random spread added to retry delays so clients don't retry in sync.
+- Idempotency: Doing an operation twice has the same effect as once, so retries are safe.
+- Circuit breaker: Stops calling a failing dependency for a while so it can recover.
+- Rate limiting: Capping how many requests a client can make per time window.
+- Load shedding: Rejecting some requests on purpose under overload to protect the rest.
+- Backpressure: A slow consumer signaling producers to slow down.
+- Bulkhead: Separate resource pools per caller or feature so one failure can't sink all.
+- Cascading failure: One failure overloading the next part, then the next, in a chain.
+- Retry storm: Retries multiplying load on a struggling service until it collapses.
+- Thundering herd: Many clients hitting one resource at the same moment, as after a cache expiry.
+- Blast radius: How much breaks when one thing fails.
+- Quorum: Minimum number of nodes that must agree before a cluster acts.
+- Split brain: Two halves of a cluster each acting as primary after losing contact.
+- RPO: Most data loss you accept, measured as time before the failure.
+- RTO: Longest acceptable time to restore service after a failure.
+- Chaos engineering: Injecting failures on purpose to prove the system survives them.
+- Game day: Planned exercise where a team rehearses handling an incident.
+- Capacity planning: Forecasting load to add resources before they run out.
+- Toil: Manual, repetitive ops work that grows with load and could be automated.

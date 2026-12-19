@@ -1,0 +1,31 @@
+# Iconography
+- Icon set: A family of icons drawn to the same rules so they match.
+- Stroke weight: The thickness of an icon's lines, kept the same across a set.
+- Outline: An icon style drawn with lines only.
+- Filled: An icon style drawn as solid shapes; often marks the selected state.
+- Duotone: An icon style using two tones of color for depth.
+- Icon grid: The fixed square canvas, like 24 by 24, that icons are drawn on.
+- Live area: The space inside an icon's canvas the drawing stays within, leaving padding.
+- Keyline shapes: Base circle, square and rectangles that set consistent icon sizes.
+- Pixel snapping: Placing lines on whole pixels so icons stay crisp.
+- Optical balance: Adjusting sizes so different shapes look equally big.
+- Corner radius: How rounded the corners are, kept the same across a set.
+- Line cap: How a line ends, like round, square or flat.
+- Line join: How two lines meet at a corner, like round or mitered.
+- Metaphor: The real-world object an icon borrows its meaning from, like a trash can.
+- Recognizability: How quickly people know what an icon means.
+- Icon with label: An icon paired with text, which is clearer than an icon alone.
+- Icon button: A button that shows only an icon and needs an accessible name.
+- Badge: A small dot or count on an icon showing something new.
+- Pictogram: A simple picture standing for an object or idea, like signs in airports.
+- Glyph: A single icon shape, especially a small one-color one.
+- Skeuomorphic: Icons that imitate real materials and objects in detail.
+- Flat: Icons with simple shapes, no shading, depth or texture.
+- SVG: A vector image format that scales cleanly to any size.
+- viewBox: The SVG setting that defines the drawing's coordinate canvas.
+- currentColor: An SVG value that makes an icon take the color of its text.
+- Sprite: Many icons combined in one file and referenced by ID.
+- Icon font: A font whose characters are icons; now mostly replaced by SVG.
+- Favicon: The small icon shown in a browser tab.
+- App icon: The icon representing an app on a home screen or dock.
+- Decorative icon: An icon that repeats nearby text and is hidden from screen readers.

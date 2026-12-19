@@ -1,0 +1,37 @@
+# Mental Models
+- First principles: Reasoning up from basic facts instead of copying how it's usually done.
+- Inversion: Solving a problem by asking what would guarantee failure, then avoiding it.
+- Second-order thinking: Looking past an action's immediate effect to the effects that follow.
+- Opportunity cost: The value of the best option you gave up by choosing this one.
+- Occam's razor: Prefer the explanation that needs the fewest assumptions.
+- Hanlon's razor: Don't assume malice when a mistake or ignorance explains it.
+- Map is not the territory: A model is a simplification, never the thing it describes.
+- Circle of competence: The area where you know enough to judge well, and its edges.
+- Margin of safety: A buffer built in so that being wrong doesn't sink you.
+- Base rate: How often something happens in general, before looking at the specifics.
+- Bayesian updating: Changing a belief in proportion to how strong the new evidence is.
+- Probabilistic thinking: Judging outcomes as likelihoods, not as certain yes or no.
+- Pareto principle: A small share of causes usually drives most of the effect.
+- Chesterton's fence: Don't remove a rule until you know why it was put there.
+- Steelman: The strongest version of a view you disagree with, argued fairly.
+- Incentives: The rewards and penalties that shape how people actually behave.
+- Goodhart's law: When a measure becomes a target, it stops being a good measure.
+- Leverage: A small input that produces an outsized output.
+- Compounding: Gains that build on earlier gains, so growth speeds up over time.
+- Diminishing returns: Each extra unit of effort yields less than the one before.
+- Regression to the mean: Extreme results tend to be followed by more ordinary ones.
+- Proximate cause: The immediate trigger of an event, as opposed to its deeper root.
+- Falsifiability: A claim is testable only if some result could prove it wrong.
+- Signal and noise: Meaningful information versus the random variation around it.
+- Thought experiment: Reasoning through an imagined scenario you can't easily test.
+- Comparative advantage: Do what you're relatively best at, even if others beat you at all.
+- Activation energy: The upfront effort needed to get a change started.
+- Critical mass: The point where growth becomes self-sustaining.
+- Asymmetric bet: A choice with limited downside and large possible upside.
+- Fat tails: When rare extreme events matter more than all the typical ones.
+- Via negativa: Improving something by removing parts rather than adding them.
+- Lindy effect: The longer an idea or tool has lasted, the longer it's likely to last.
+- Antifragility: Getting stronger from stress and disorder, not just surviving it.
+- Skin in the game: Bearing the consequences of your own decisions.
+- Red Queen effect: Having to keep improving just to hold your position against rivals.
+- Ergodicity: Whether one person's outcome over time matches the average across many people.

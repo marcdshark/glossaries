@@ -1,0 +1,37 @@
+# Naming
+- Naming brief: The document setting a name's goals, audience, constraints and criteria.
+- Descriptive name: A name that says plainly what the thing does, like General Motors.
+- Suggestive name: A name that hints at a quality without stating it, like Netflix.
+- Evocative name: A name that conjures a feeling or image, like Amazon.
+- Arbitrary name: A real word with no link to the product, like Apple for computers.
+- Fanciful name: A made-up word with no prior meaning, like Kodak.
+- Coined name: A newly invented word built for the brand.
+- Compound name: Two words joined into one, like Facebook.
+- Portmanteau: Parts of two words blended into one, like Pinterest.
+- Acronym: Initials pronounced as a word, like NASA.
+- Initialism: Initials said letter by letter, like IBM.
+- Eponym: A name taken from a person, like Ford.
+- Truncation: A name made by cutting a word short, like Intel.
+- Misspelling: A real word spelled differently to stand out or be ownable, like Lyft.
+- Affix: A prefix or suffix added to a root, like -ify or -ly.
+- Morpheme: The smallest meaningful word part, the building block of coined names.
+- Sound symbolism: The meaning people sense from a name's sounds alone.
+- Alliteration: Repeating the first sound, as in Coca-Cola.
+- Distinctiveness spectrum: Trademark scale from generic to fanciful; stronger at the fanciful end.
+- Generic term: The common word for the product; can never be a trademark.
+- Genericide: When a brand name becomes the everyday word and loses protection.
+- Trademark clearance: Searching registers to check a name is free to use.
+- Nice class: One of 45 trademark categories a name is registered in.
+- Name collision: Two names too close in sound, look or meaning in one market.
+- Linguistic screening: Checking a name for bad meanings or sounds in other languages.
+- Pronounceability: How easily people can say a name on first sight.
+- Radio test: Whether a name heard aloud can be spelled correctly.
+- Domain availability: Whether a matching web address can be had.
+- Brand architecture: How a company's brands and sub-brands relate to each other.
+- Branded house: One master brand across all products, like Google.
+- House of brands: Separate brands under one owner, like Procter & Gamble.
+- Endorsed brand: A brand backed by a visible parent, like Courtyard by Marriott.
+- Sub-brand: A named product that sits under the master brand.
+- Descriptor: A plain word after the name that says what it is.
+- Naming convention: Rules for naming a product family consistently.
+- Code name: A temporary internal name used before the public name is chosen.

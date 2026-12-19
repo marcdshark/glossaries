@@ -1,0 +1,37 @@
+# Version Control
+- Commit: A saved snapshot of changes, with a message.
+- Atomic commit: A commit holding one complete, self-contained change.
+- Branch: An independent line of development.
+- Feature branch: A branch for one feature, merged back when done.
+- Trunk-based development: Everyone merges small changes into main, often.
+- Merge: Combining the histories of two branches.
+- Merge commit: A commit with two parents that joins two branches.
+- Fast-forward: Moving a branch pointer ahead when no merge commit is needed.
+- Merge base: The latest commit two branches have in common.
+- Three-way merge: Merging using both versions plus their common ancestor.
+- Merge conflict: Two changes to the same lines that git can't combine on its own.
+- Rebase: Replaying commits on top of another base, for a straight history.
+- Interactive rebase: Rewriting a series of commits: reorder, squash, edit or drop.
+- Squash: Combining several commits into one.
+- Cherry-pick: Copying one commit onto another branch.
+- Amend: Replacing the last commit with an edited version.
+- Revert: A new commit that undoes an earlier one.
+- Reset: Moving a branch pointer back, optionally discarding changes.
+- Staging area: Where changes are gathered before committing; the index.
+- Stash: Temporarily shelving uncommitted changes.
+- HEAD: The commit you currently have checked out.
+- Detached HEAD: A commit checked out directly, not through a branch.
+- Reflog: A log of where HEAD has been, used to recover lost commits.
+- Upstream: The remote branch your local branch tracks.
+- Force push: Overwriting the remote's history with your local history.
+- Force with lease: A force push that refuses if the remote changed since you looked.
+- Bisect: Binary search through history to find the commit that broke something.
+- Blame: Shows which commit last changed each line.
+- Tag: A fixed name for one commit, often a release.
+- Pull request: A request to review a branch and merge it.
+- Worktree: An extra working folder checked out from the same repository.
+- Submodule: Another repository embedded at a fixed commit inside yours.
+- Sparse checkout: Checking out only part of a repository.
+- Monorepo: Many projects kept in one repository.
+- Conventional commits: Commit messages with a type prefix, like feat: or fix:.
+- Semantic versioning: MAJOR.MINOR.PATCH, where a major bump means breaking changes.

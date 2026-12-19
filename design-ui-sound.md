@@ -1,0 +1,29 @@
+# UI Sound
+- Earcon: A short abstract tone or melody that stands for an event, like a chime.
+- Auditory icon: A sound that imitates the real-world event it stands for, like paper crumpling.
+- Sound palette: The set of sounds a product uses, made to feel like one family.
+- Feedback sound: A sound confirming an action happened, like a click or send whoosh.
+- Notification sound: A sound that draws attention to something new.
+- Alert sound: An urgent sound for errors or warnings that need action.
+- Haptics: Vibration felt through the device as feedback.
+- Haptic pattern: A designed sequence of taps or buzzes with set strength and sharpness.
+- Sonic branding: Sounds that make a brand recognizable, like a startup chime.
+- Audio logo: A short signature sound tied to a brand; also called a sonic logo.
+- Sonification: Turning data into sound, like pitch rising with value.
+- Pitch: How high or low a sound is; rising often means success, falling means failure.
+- Timbre: The quality that makes two sounds of the same pitch sound different.
+- Envelope: How a sound's volume changes over time, from start to end.
+- Attack: How quickly a sound reaches full volume; short attacks feel crisp.
+- Decay: How quickly a sound fades after its peak.
+- Transient: The short sharp start of a sound, like the click of a tap.
+- Loudness: How loud a sound feels, measured in LUFS.
+- Normalization: Matching all sounds to the same loudness level.
+- Latency: Delay between an action and its sound; above about 50 ms feels off.
+- Ducking: Lowering other audio while an important sound plays.
+- Sound fatigue: Annoyance that builds when a sound plays too often.
+- Silent mode: The device setting UI sounds must respect.
+- Spatial audio: Sound placed in 3D space around the listener.
+- Panning: Placing a sound between the left and right speakers.
+- Fade: Volume rising in or falling out smoothly to avoid clicks.
+- Clipping: Harsh distortion when a sound is louder than the system can play.
+- Audio sprite: Many short sounds stored in one file and played by time offset.

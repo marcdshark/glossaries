@@ -1,0 +1,37 @@
+# Hierarchy and Layout
+- Visual hierarchy: Ordering elements by size, weight, color and place so the eye reads them in turn.
+- Whitespace: Empty space around and between elements; also called negative space.
+- Grid: Columns and rows that elements are lined up on.
+- Gutter: The space between grid columns.
+- Margin: Space between the content and the edge of the page or screen.
+- Padding: Space inside an element, between its edge and its content.
+- Alignment: Lining up edges or centers of elements along a shared line.
+- Proximity: Items placed close together read as one group.
+- Spacing scale: A fixed set of spacing values, often multiples of 4 or 8.
+- 8-point grid: A system where all sizes and spacing are multiples of 8 pixels.
+- Focal point: The one element that draws the eye first.
+- Visual weight: How strongly an element pulls the eye, from its size, color and contrast.
+- Contrast: Difference in size, color or weight that makes one thing stand apart.
+- Scale: Size differences used to show what matters most.
+- Emphasis: Making one element stand out so others can step back.
+- Call to action: The main thing you want people to click or do on a screen.
+- Density: How much content fits in a space, from compact to comfortable.
+- Chunking: Breaking content into small groups so it is easier to take in.
+- Rhythm: Repeated, consistent spacing that gives a layout a steady beat.
+- Balance: How visual weight is spread so a layout feels stable.
+- Gestalt principles: Rules for how people group what they see, like proximity and similarity.
+- Similarity: Items that look alike read as related.
+- Common region: Items inside a shared border or background read as one group.
+- Optical alignment: Nudging shapes so they look aligned, even if the numbers say otherwise.
+- Squint test: Blurring your eyes at a layout to see what stands out first.
+- Content width: The maximum width content can grow to before it stops stretching.
+- Above the fold: Content seen before any scrolling.
+- F-pattern: How people scan text-heavy pages: across the top, then down the left side.
+- Z-pattern: Eye path on sparse pages: across the top, diagonally down, then across.
+- Card: A bounded box that groups content about one item.
+- Elevation: How far an element seems to sit above the page, shown with shadow.
+- Hero: A large opening section at the top of a page.
+- Bleed: Content that runs right to the edge of the page or screen.
+- Sticky: An element that stays in view once scrolled to its position.
+- Masonry: Items of uneven height packed into columns with no row gaps.
+- Hairline: The thinnest visible rule, used to separate without adding weight.

@@ -1,0 +1,42 @@
+# Graphics and Shaders
+- Shader: A small program that runs on the GPU.
+- Vertex shader: A shader that positions each vertex of a mesh.
+- Fragment shader: A shader that computes the color of each pixel.
+- Compute shader: A GPU program for general work, outside the drawing pipeline.
+- Uniform: A shader input that is the same for every vertex or pixel in a draw.
+- Attribute: Per-vertex data, like position, normal or UV.
+- Varying: A value passed from vertex to fragment shader, blended across the triangle.
+- Rendering pipeline: The fixed sequence of stages that turns vertices into pixels.
+- Rasterization: Turning triangles into pixels on screen.
+- Draw call: One command from the CPU telling the GPU to draw something.
+- Instancing: Drawing many copies of a mesh in one draw call.
+- Mesh: A shape made of vertices and triangles.
+- Normal: A vector pointing straight out from a surface, used for lighting.
+- UV coordinates: 2D coordinates that map a texture onto a surface.
+- Texture: An image read by the GPU, used for color or data.
+- Sampler: Settings for how a texture is read, like filtering and wrapping.
+- Mipmap: Pre-shrunk copies of a texture, to avoid shimmer at a distance.
+- Model-view-projection: The matrices that move vertices from the model onto the screen.
+- Clip space: Coordinates after projection, before the divide by w.
+- Framebuffer: The memory a frame is drawn into.
+- Render target: A texture you draw into instead of the screen.
+- Depth buffer: Stores each pixel's distance so near surfaces hide far ones.
+- Z-fighting: Flicker when two surfaces sit at almost the same depth.
+- Alpha blending: Mixing a pixel's color with what's behind it, by transparency.
+- Premultiplied alpha: Color already multiplied by its alpha, for correct blending.
+- Overdraw: Shading the same pixel several times in one frame.
+- Smoothstep: A function giving a smooth 0-to-1 transition between two edges.
+- Noise: A smooth pseudo-random function, like Perlin noise, for natural patterns.
+- Signed distance field: Distance to the nearest surface at each point, negative inside.
+- Ray marching: Stepping along rays through a distance field to find surfaces.
+- Ray tracing: Following light rays through a scene to compute each pixel's color.
+- Diffuse: Light scattered equally in all directions from a matte surface.
+- Specular: The shiny highlight reflected toward the viewer.
+- Fresnel: Surfaces reflect more light at glancing angles.
+- PBR: Shading based on how light really behaves, using roughness and metalness.
+- Linear color space: Color values proportional to light, where lighting math is correct.
+- Gamma correction: Converting between linear light values and display brightness.
+- Tone mapping: Compressing very bright light values into the range a screen can show.
+- Anti-aliasing: Smoothing jagged edges on lines and shapes.
+- Post-processing: Effects applied to the finished frame, like bloom or blur.
+- Divergence: GPU threads in one group take different branches, slowing them all.

@@ -1,0 +1,33 @@
+# Architecture
+- Coupling: How much one module depends on the internals of another.
+- Cohesion: How closely the parts inside one module belong together.
+- Separation of concerns: Each part of the code handles one distinct job.
+- Single responsibility: A module has only one reason to change.
+- Dependency injection: A component is handed what it needs instead of building it itself.
+- Dependency inversion: High-level code depends on interfaces, not on concrete details.
+- Inversion of control: A framework calls your code, instead of your code calling it.
+- Seam: A place where behavior can be swapped without editing the code around it.
+- Deep module: A module with a small interface hiding a lot of functionality.
+- Leaky abstraction: An abstraction that makes callers know the details it should hide.
+- Layered architecture: Code split into stacked tiers, each calling only the one below.
+- Hexagonal architecture: Core logic talks to the outside only through ports and adapters.
+- Port: An interface the core defines for something it needs from outside.
+- Adapter: Code that connects a port to one specific technology, like a database.
+- Domain model: Code objects that mirror the concepts and rules of the business.
+- Bounded context: A part of the system where each domain term has one exact meaning.
+- Aggregate: A cluster of objects changed together as one unit, through one root object.
+- Anti-corruption layer: A translation layer that keeps another system's model out of yours.
+- Facade: A simple interface in front of a complex subsystem.
+- Composition root: The one place where the app's objects are created and wired together.
+- Cross-cutting concern: Logic needed everywhere, like logging or auth, owned by no one module.
+- Monolith: The whole application built and deployed as one unit.
+- Modular monolith: One deployable app split into modules with strict boundaries.
+- Microservices: Many small services, each deployed on its own and owning its data.
+- Event-driven architecture: Parts communicate by publishing events and reacting to them.
+- CQRS: Separate models for writing data and for reading it.
+- Event sourcing: Storing every change as an event and rebuilding state by replaying them.
+- Plugin architecture: A small core that gains features from add-ons loaded at runtime.
+- Strangler fig: Replacing a legacy system piece by piece behind the same entry point.
+- Big ball of mud: A system with no clear structure, where everything depends on everything.
+- Architecture decision record: A short document recording one design decision and why.
+- Conway's law: Systems mirror the communication structure of the teams that build them.

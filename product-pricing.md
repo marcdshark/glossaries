@@ -1,0 +1,35 @@
+# Product Pricing
+- Value metric: The unit a customer pays per, which grows as they get more value.
+- Packaging: Which features and limits go into each plan.
+- Willingness to pay: The most a customer would pay for the product.
+- Value-based pricing: Price set by what it's worth to the customer, not by cost or rivals.
+- Cost-plus pricing: Price set as cost plus a fixed margin.
+- Competitor-based pricing: Price set mainly by what rivals charge.
+- Good-better-best: Three tiers with rising features and prices.
+- Freemium: A free plan with no end date, and paid plans for more.
+- Free trial: Paid features free for a limited time, then pay or lose them.
+- Reverse trial: Starting new users on the top plan, then dropping them to free after the trial.
+- Per-seat pricing: Charging for each user on the account.
+- Usage-based pricing: Charging for how much is used, like API calls or gigabytes.
+- Credit-based pricing: Customers buy credits up front and spend them across features.
+- Hybrid pricing: A fixed platform fee plus a charge for usage.
+- Flat-rate pricing: One price for everything, whatever the usage.
+- Feature gating: Keeping some features for higher plans only.
+- Paywall: The point where a feature or limit asks the user to pay.
+- Add-on: An extra feature sold on top of a plan.
+- Overage: A charge for usage beyond what the plan includes.
+- Proration: Charging only for the part of a billing period left after a plan change.
+- Annual discount: A lower price per month for paying a year up front.
+- Grandfathering: Letting existing customers keep their old price after a price change.
+- Price anchoring: Showing a high price first so later prices seem reasonable.
+- Decoy pricing: Adding an option mainly to make another one look like better value.
+- Charm pricing: Prices ending in 9 or 99 so they feel lower.
+- Price fence: A rule that keeps each group on its intended price, like a student ID.
+- Purchasing power parity: Adjusting prices by country to match what people there can afford.
+- Price elasticity: How much demand changes when the price changes.
+- Penetration pricing: A low launch price to win market share fast.
+- Price skimming: A high launch price, lowered over time to reach more buyers.
+- Land and expand: Winning a small first deal, then growing revenue inside that account.
+- Van Westendorp: A survey of four price questions that finds an acceptable price range.
+- Gabor-Granger: A survey asking if people would buy at set prices, to find demand per price.
+- Conjoint analysis: A survey forcing trade-offs between features and price to reveal value.

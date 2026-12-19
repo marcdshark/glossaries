@@ -1,0 +1,41 @@
+# Search and Ranking
+- Relevance: How well a result satisfies the intent behind a query.
+- Inverted index: Map from each term to the documents that contain it.
+- Analyzer: Chain of tokenizer and filters that turns text into indexed terms.
+- Tokenization: Splitting text into the units that get indexed and matched.
+- Stemming: Cutting words to a crude root so "running" matches "run".
+- Lemmatization: Reducing words to their dictionary form, like "better" to "good".
+- Stop words: Very common words, like "the", often ignored in matching.
+- TF-IDF: Term weight that rises with use in a document and falls with use across all.
+- BM25: Standard keyword scoring formula, refining TF-IDF with saturation and length.
+- Boosting: Raising scores for certain fields, terms or documents.
+- Fuzzy matching: Matching despite typos by allowing small spelling differences.
+- Query expansion: Adding synonyms or related terms to a query to find more matches.
+- Query understanding: Working out intent, entities and spelling before retrieval.
+- Faceted search: Filtering results by attributes like brand or price, with counts per value.
+- Vector search: Finding items whose embeddings lie closest to the query's embedding.
+- Approximate nearest neighbor: Fast vector search that trades a little accuracy for speed.
+- HNSW: Layered graph index widely used for approximate nearest neighbor search.
+- Hybrid search: Combining keyword and vector search results in one ranking.
+- Reciprocal rank fusion: Merging ranked lists by summing one over each item's rank.
+- Chunking: Splitting long documents into passages before indexing.
+- Candidate generation: Fast first stage that pulls a few hundred plausible items.
+- Re-ranking: Slower, more accurate model re-scoring a short candidate list.
+- Bi-encoder: Model that embeds query and document separately, so documents are precomputed.
+- Cross-encoder: Model that reads query and document together to score relevance precisely.
+- Learning to rank: Training a model to order results from relevance labels or clicks.
+- Pairwise ranking: Training on which of two results should rank higher.
+- Precision@k: Share of the top k results that are relevant.
+- Recall@k: Share of all relevant documents that appear in the top k.
+- NDCG: Ranking score that rewards relevant results more the higher they appear.
+- MRR: Average of one over the rank of the first relevant result.
+- Relevance judgment: Human label rating how well a document answers a query.
+- Implicit feedback: User behavior like clicks and dwell time used as relevance signals.
+- Position bias: Higher results get more clicks regardless of how relevant they are.
+- Dwell time: Time a user spends on a result before coming back.
+- Zero-result rate: Share of queries that return no results.
+- Interleaving: Online test that mixes two rankers' results in one list and compares clicks.
+- Collaborative filtering: Recommending items based on what similar users liked.
+- Cold start: Too little data on a new user or item to rank it well.
+- Diversification: Varying top results so they are not near-duplicates.
+- Freshness: Favoring recent content in ranking.

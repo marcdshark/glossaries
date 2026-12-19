@@ -1,0 +1,38 @@
+# Product User Research
+- Generative research: Research to discover needs and problems you don't know about yet.
+- Evaluative research: Research to test whether a specific design or solution works.
+- Usability test: Watching users try real tasks to find where they struggle.
+- Think-aloud protocol: Asking participants to say what they're thinking as they work.
+- Moderated test: A session run live by a researcher who can ask follow-up questions.
+- Unmoderated test: A recorded session users complete alone, following written tasks.
+- Contextual inquiry: Watching and interviewing people where and while they do the work.
+- Diary study: Participants log their experiences over days or weeks.
+- Switch interview: Reconstructing the timeline of a real past decision to change products.
+- The Mom Test: Asking about past behavior, not opinions or hypotheticals, to avoid polite lies.
+- Discussion guide: The planned questions and flow for an interview.
+- Screener: Questions that filter who qualifies to take part in a study.
+- Leading question: A question that hints at the answer the researcher expects.
+- Saturation: The point where new sessions stop turning up new themes.
+- Synthesis: Turning raw notes into patterns, insights and decisions.
+- Affinity mapping: Grouping notes by similarity to find themes.
+- Persona: A profile of a typical user type, based on research.
+- Journey map: A user's steps, actions and feelings across an experience, end to end.
+- Card sorting: Users group topics into categories, to shape a menu or structure.
+- Tree testing: Users find items in a text-only menu, to test the structure.
+- First-click test: Checking whether users' first click on a screen is the right one.
+- Five-second test: Showing a design for five seconds, then asking what people remember.
+- Heuristic evaluation: Experts check an interface against known usability rules.
+- Cognitive walkthrough: Stepping through a task as a new user would, asking where they'd stall.
+- Severity rating: Ranking each usability problem by how badly it hurts users.
+- Task success rate: Share of participants who complete a task.
+- Time on task: How long participants take to complete a task.
+- System Usability Scale: A standard ten-question survey that scores perceived usability.
+- Net Promoter Score: Promoters minus detractors, from how likely people are to recommend.
+- CSAT: Customer satisfaction score: how satisfied users say they are with an interaction.
+- Customer Effort Score: How easy users say it was to get something done.
+- Sean Ellis test: Asking how users would feel without the product; 40% "very disappointed" signals fit.
+- Intercept survey: A short survey shown inside the product at a chosen moment.
+- Stated vs. revealed preference: What people say they want versus what their actions show.
+- Observer effect: People behaving differently because they know they're being watched.
+- Triangulation: Checking a finding against several methods or sources.
+- Research repository: A central, searchable store of past research findings.

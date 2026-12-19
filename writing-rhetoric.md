@@ -1,0 +1,39 @@
+# Rhetoric
+- Ethos: Persuading through the speaker's credibility and character.
+- Pathos: Persuading through the audience's emotions.
+- Logos: Persuading through logic and evidence.
+- Kairos: Choosing the right moment and occasion for a message.
+- Framing: Presenting an issue so one reading of it feels natural.
+- Enthymeme: An argument that leaves a premise unstated for the audience to fill in.
+- Syllogism: Two premises leading to a conclusion that must follow.
+- Procatalepsis: Raising an objection yourself and answering it first.
+- Concession: Granting a point to the other side to strengthen your own.
+- Hypophora: Asking a question and immediately answering it.
+- Rhetorical question: A question asked for effect, not for an answer.
+- Anaphora: Repeating the same words at the start of successive lines.
+- Epistrophe: Repeating the same words at the end of successive lines.
+- Tricolon: A series of three parallel parts, often rising in force.
+- Isocolon: Parallel phrases of equal length and structure.
+- Antithesis: Setting opposite ideas side by side in balanced phrases.
+- Chiasmus: Reversing the order of words in a second phrase: "ask not what... ask what".
+- Anadiplosis: Ending one clause with a word that starts the next.
+- Climax: Words or clauses arranged in rising order of importance.
+- Asyndeton: Leaving out conjunctions for speed: "I came, I saw, I conquered."
+- Polysyndeton: Using many conjunctions in a row for weight or rhythm.
+- Litotes: Understatement by denying the opposite: "not bad".
+- Hyperbole: Deliberate exaggeration for effect.
+- Apophasis: Mentioning something by saying you won't mention it.
+- Metonymy: Naming a thing by something closely linked to it: "the Crown".
+- Synecdoche: Using a part for the whole or the whole for a part: "all hands".
+- Zeugma: One word applied to two others in different senses.
+- Epizeuxis: Repeating a word immediately for emphasis: "never, never, never".
+- Aposiopesis: Breaking off mid-sentence for effect.
+- Euphemism: A mild word used in place of a harsh one.
+- Exordium: The opening of a speech that wins the audience's attention and goodwill.
+- Peroration: The closing of a speech that sums up and stirs the audience.
+- Straw man: Attacking a weaker version of the opponent's argument.
+- Steelman: Answering the strongest version of the opponent's argument.
+- Ad hominem: Attacking the person instead of the argument.
+- False dilemma: Presenting only two options when more exist.
+- Slippery slope: Claiming one step will lead to a chain of bad outcomes.
+- Begging the question: An argument that assumes its own conclusion.

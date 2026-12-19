@@ -1,0 +1,37 @@
+# Design Systems
+- Design token: A named value, like a color or spacing, used instead of a raw number.
+- Primitive token: A raw value with a plain name, like blue-500.
+- Semantic token: A token named by its job, like color-text-error, pointing to a primitive.
+- Component token: A token for one part of one component, like button-padding.
+- Component: A reusable piece of interface, like a button or input.
+- Variant: One version of a component, like primary or secondary button.
+- Prop: A setting passed to a component that changes how it looks or acts.
+- Slot: A placeholder inside a component where other content can be put.
+- Composition: Building larger pieces by combining small components.
+- Pattern: A proven way to solve a common problem using several components.
+- Foundations: The base styles of a system: color, type, spacing, elevation, motion.
+- Theme: A set of token values that restyles everything, like dark mode or a brand.
+- Spacing scale: A fixed set of spacing tokens that all layouts use.
+- Radius scale: A fixed set of corner roundness values.
+- Elevation scale: A fixed set of shadow levels for layers.
+- Density: A setting that makes spacing tighter or looser across the system.
+- Component library: The coded set of components teams build with.
+- UI kit: The design-tool version of the components.
+- Main component: The source design a component's copies come from.
+- Instance: A copy of a main component that updates when the main changes.
+- Override: A change made to one instance without changing the main component.
+- Detach: Cutting an instance from its main component so it stops getting updates.
+- Atomic design: Building from atoms to molecules to organisms to templates to pages.
+- Headless component: A component with behavior and accessibility but no styling.
+- Single source of truth: One place where each decision is defined, so all copies match.
+- Drift: When design files and code slowly stop matching.
+- Handoff: Passing a finished design to developers with specs and assets.
+- Documentation site: The site explaining how and when to use each part of the system.
+- Storybook: A workshop app for building and showing components in isolation.
+- Governance: How decisions about adding or changing the system are made.
+- Contribution model: How teams outside the system team add to it.
+- Breaking change: An update that forces users of the system to change their code.
+- Deprecation: Marking a part as outdated before it is removed.
+- Semantic versioning: Version numbers as major.minor.patch, showing how risky an update is.
+- Adoption: How much of the product actually uses the system.
+- Design debt: Inconsistencies and one-off fixes that pile up over time.

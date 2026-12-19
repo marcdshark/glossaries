@@ -1,0 +1,34 @@
+# Testing
+- Unit test: Tests one small piece of code in isolation.
+- Integration test: Tests that several parts work correctly together.
+- End-to-end test: Drives the whole system the way a user would, from UI to database.
+- Test double: Any stand-in object used in place of a real dependency in a test.
+- Mock: A test double that checks it was called in the expected way.
+- Stub: A test double that returns canned answers.
+- Fake: A working but simplified implementation, like an in-memory database.
+- Spy: A test double that records its calls so the test can inspect them afterward.
+- Fixture: Fixed data or setup that a test runs against.
+- Arrange-act-assert: Test layout: set up, do the one action, then check the result.
+- Assertion: A check that fails the test when a condition is false.
+- Test-driven development: Writing a failing test first, then the code that makes it pass.
+- Red-green-refactor: TDD cycle: failing test, minimal code to pass, then clean up.
+- Regression test: A test that pins a fixed bug so it cannot come back.
+- Flaky test: A test that passes or fails at random, with no code change.
+- Test isolation: Tests share no state, so their order never changes the results.
+- Hermetic test: A test with no outside dependencies, like network, clock or shared files.
+- Parameterized test: One test run over a table of inputs and expected outputs.
+- Boundary value: An input at the edge of a valid range, where bugs cluster.
+- Snapshot test: Compares output against a saved copy and flags any difference.
+- Golden file: A stored known-good output that test results are compared against.
+- Characterization test: Captures what existing code does now, before you change it.
+- Contract test: Checks that a provider and its consumer agree on an API's shape.
+- Property-based testing: Checks a rule holds for many generated inputs, not hand-picked ones.
+- Shrinking: Reducing a failing generated input to the smallest one that still fails.
+- Fuzzing: Feeding random or malformed input to a program to find crashes.
+- Mutation testing: Plants small bugs in the code to check whether the tests catch them.
+- Code coverage: The share of code lines the tests execute.
+- Branch coverage: Whether each side of every condition was run by some test.
+- Test pyramid: Many unit tests, fewer integration tests, very few end-to-end tests.
+- Smoke test: A quick check that the system starts and its main path works.
+- Setup and teardown: Code run before and after each test to prepare and clean up.
+- Test harness: The code and tools that run the tests and report results.

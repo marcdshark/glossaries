@@ -1,0 +1,40 @@
+# Concurrency
+- Concurrency: Several tasks in progress at once, interleaved or overlapping.
+- Parallelism: Several tasks running at the same instant on different cores.
+- Thread: An independent line of execution that shares memory with others.
+- Race condition: The outcome depends on which task happens to run first.
+- Data race: Two threads touch the same memory unsynchronized, and at least one writes.
+- Critical section: Code that only one thread may run at a time.
+- Mutex: A lock that lets one thread at a time into a critical section.
+- Read-write lock: A lock allowing many readers at once, or one writer.
+- Semaphore: A counter that lets up to N tasks use a resource at once.
+- Deadlock: Tasks each wait for a lock another holds, so none can go on.
+- Livelock: Tasks keep reacting to each other but make no progress.
+- Starvation: A task never gets the resource because others keep winning.
+- Lock contention: Many threads waiting on the same lock, slowing everything.
+- Lock ordering: Always taking locks in the same order, to prevent deadlock.
+- Thread safety: Code stays correct when called from many threads at once.
+- Immutability: Data that never changes after creation, so it is safe to share.
+- Atomic operation: An operation that happens fully or not at all, never seen half-done.
+- Compare-and-swap: Atomically set a value only if it still equals what you expect.
+- Lock-free: Some thread always makes progress, without using locks.
+- Memory model: Rules for when one thread's writes become visible to another.
+- Happens-before: A guarantee that one action's effects are visible to another.
+- Memory barrier: An instruction that stops reads and writes being reordered across it.
+- Condition variable: Lets a thread sleep until another signals that something changed.
+- Thread pool: A fixed set of threads reused to run many tasks.
+- Async/await: Syntax for non-blocking code that reads like step-by-step code.
+- Event loop: One thread that runs callbacks as events arrive.
+- Future: An object standing for a result that will be ready later; a promise.
+- Coroutine: A function that can pause and resume later.
+- Green thread: A lightweight thread scheduled by the runtime, not the OS.
+- Channel: A queue that tasks use to pass messages to each other.
+- Actor model: Isolated units with private state that talk only by messages.
+- Producer-consumer: One side creates work items, the other processes them from a queue.
+- Backpressure: Slowing producers down when consumers can't keep up.
+- Fork-join: Split work into parallel parts, then wait and combine the results.
+- Work stealing: Idle threads take queued tasks from busy ones.
+- Structured concurrency: Child tasks can't outlive the scope that started them.
+- Cancellation: Asking running work to stop early and clean up.
+- Reentrancy: Code that is safe to call again before the previous call has finished.
+- False sharing: Threads slow each other by writing different data on one cache line.

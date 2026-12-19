@@ -1,0 +1,43 @@
+# Machine Learning
+- Overfitting: Model learns the training data's noise and does poorly on new data.
+- Underfitting: Model too simple to capture the real pattern, even on training data.
+- Holdout set: Data kept out of training to measure performance honestly.
+- Data leakage: Information from the test set or the future slipping into training.
+- Cross-validation: Rotating which slice of data is held out, for a steadier score.
+- Baseline: Simple model the real one must beat to be worth using.
+- Feature engineering: Building model inputs from raw data.
+- Hyperparameter: Setting chosen before training, like learning rate, not learned from data.
+- Loss function: Number training minimizes, measuring how wrong the model is.
+- Gradient descent: Repeatedly nudging weights in the direction that lowers the loss.
+- Learning rate: Size of each step the optimizer takes.
+- Epoch: One full pass over the training data.
+- Batch size: Number of examples used for each weight update.
+- Regularization: Penalty on complexity that discourages overfitting.
+- Dropout: Randomly switching off units during training to discourage overfitting.
+- Early stopping: Halting training when the validation score stops improving.
+- Precision: Share of predicted positives that are truly positive.
+- Recall: Share of true positives that the model finds.
+- F1 score: Single score balancing precision and recall, their harmonic mean.
+- ROC AUC: Chance the model scores a random positive above a random negative.
+- Confusion matrix: Table counting predicted classes against actual classes.
+- Class imbalance: One class far outnumbers the others in the data.
+- Calibration: Whether predicted probabilities match how often things really happen.
+- Bias-variance tradeoff: Balance between a model too simple and one too sensitive to its data.
+- Ensemble: Combining several models' predictions into one.
+- Gradient boosting: Ensemble of trees, each one fixing the errors of those before it.
+- Embedding: Learned vector of numbers that places similar items near each other.
+- Transfer learning: Reusing a model trained on one task as the start for another.
+- Fine-tuning: Further training a pretrained model on a narrower task or dataset.
+- Inference: Running a trained model to make predictions.
+- Ablation: Removing one part of a model or input to measure what it contributes.
+- Golden set: Fixed, trusted examples used to check a model before release.
+- Label noise: Wrong labels in the training data.
+- Data drift: Live inputs moving away from the data the model was trained on.
+- Concept drift: The link between inputs and the right answer changing over time.
+- Training-serving skew: Features computed differently in training than in production.
+- Feature store: Shared system serving the same features to training and production.
+- One-hot encoding: Representing a category as a vector of zeros with a single one.
+- Feature scaling: Putting inputs on similar ranges so none dominates training.
+- Logit: Raw model score before it is turned into a probability.
+- Softmax: Turns a list of scores into probabilities that sum to one.
+- Vanishing gradient: Gradients shrink toward zero in deep networks, so early layers stop learning.

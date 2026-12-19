@@ -1,0 +1,29 @@
+# Storyboarding
+- Panel: One drawn frame in a storyboard.
+- Thumbnail: Small, quick sketch to work out a frame's idea before refining it.
+- Beat: Smallest unit of story, one moment where something changes.
+- Beat board: A few key panels that capture a sequence's main moments.
+- Shot list: Ordered list of every planned shot, with size, angle and movement.
+- Script breakdown: Splitting the script into scenes and shots before boarding.
+- Shot numbering: Labeling panels by scene and shot, like 12A, so they track to the script.
+- Shot size: How much of the subject the frame shows, from extreme close-up to wide.
+- Staging: Arranging characters and objects so the frame reads clearly.
+- Axis of action: Imaginary line between characters that the camera stays on one side of.
+- Screen direction: Way a subject faces or moves on screen, kept consistent across cuts.
+- Hookup: How the end of one shot connects to the start of the next.
+- Camera arrow: Arrow drawn on a panel showing camera or subject movement.
+- Extended panel: Extra-wide or tall panel drawn to plan a pan or tilt.
+- Overhead diagram: Top-down map of the set showing camera and actor positions.
+- Action notes: Short text under a panel describing what happens.
+- Depth planes: Foreground, midground and background layers that give a frame depth.
+- Leading lines: Lines in the frame that guide the eye to the subject.
+- Value: Lightness or darkness of an area, used to steer where the eye goes.
+- Silhouette: Pose or shape readable from its outline alone.
+- Tangent: Two edges touching awkwardly, flattening depth and confusing shapes.
+- Eye trace: Path the viewer's eye follows within a frame and across cuts.
+- Reveal: Shot that uncovers something kept hidden from the viewer.
+- Cheat: Moving an object or actor between shots so the frame reads better.
+- Safe area: Inner part of the frame where text and key action won't get cropped.
+- Animatic: Storyboard panels timed to sound to preview pacing.
+- Previs: Rough 3D version of a sequence, used to plan shots and timing.
+- Pitch: Presenting the boards aloud, acting out each panel for the team.

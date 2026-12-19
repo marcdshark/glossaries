@@ -1,0 +1,42 @@
+# Type Systems
+- Static typing: Types are checked before the program runs.
+- Dynamic typing: Types are checked while the program runs.
+- Type inference: The compiler works out types you didn't write.
+- Generics: Code written once that works for many types, passed in as parameters.
+- Type parameter: A placeholder for a type, filled in where the code is used.
+- Constraint: A rule a type parameter must meet, like "can be compared."
+- Union type: A value that can be any one of several types.
+- Discriminated union: A union where a tag field says which variant a value is.
+- Sum type: A type whose values are exactly one of a fixed set of variants.
+- Product type: A type holding several values at once, like a struct or tuple.
+- Algebraic data type: A type built by combining sum types and product types.
+- Exhaustiveness checking: The compiler makes sure every variant is handled.
+- Type narrowing: The checker refines a value's type after a check like an if.
+- Type guard: A check or function that tells the checker a value's narrower type.
+- Literal type: A type that allows only one exact value, like "red" or 42.
+- Option type: A type holding either a value or nothing, used instead of null.
+- Nullable type: A type that explicitly allows null, so callers must check for it.
+- Type alias: A new name for an existing type.
+- Interface: A named set of members a type must have.
+- Trait: Behavior a type can implement, often used to constrain generics.
+- Structural typing: Types match if their shapes match, whatever their names.
+- Nominal typing: Types match only if they have the same declared name.
+- Branded type: A primitive tagged with a marker so it can't be mixed up with others.
+- Newtype: A distinct wrapper type around an existing one, with no runtime cost.
+- Subtyping: A type can be used anywhere its parent type is expected.
+- Variance: How subtyping of parts carries over to containers like List<T>.
+- Covariance: A container of a subtype counts as a container of the supertype.
+- Contravariance: Subtyping flips direction, as with function parameter types.
+- Top type: A type every value belongs to, like unknown.
+- Bottom type: A type with no values, for code that never returns, like never.
+- Any: An escape-hatch type that switches off checking for a value.
+- Type assertion: Telling the checker to trust that a value has a given type.
+- Conditional type: A type chosen by a condition on other types.
+- Mapped type: A type built by transforming each property of another type.
+- Type erasure: Generic type information is dropped at runtime.
+- Phantom type: A type parameter unused at runtime, there only to tag values.
+- Higher-kinded type: A type parameter that itself takes type parameters.
+- Dependent type: A type that depends on a value, like a list of length n.
+- Soundness: The checker never accepts a program that has type errors at runtime.
+- Make illegal states unrepresentable: Design types so that invalid data can't be built.
+- Parse, don't validate: Turn raw input into a precise type once, at the boundary.

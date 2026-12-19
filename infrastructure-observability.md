@@ -1,0 +1,35 @@
+# Observability
+- Metric: Number measured over time, like requests per second.
+- Structured logging: Logs written as key-value fields, often JSON, instead of free text.
+- Distributed trace: Record of one request's path through every service it touched.
+- Span: One timed operation inside a trace, such as a database call.
+- Context propagation: Passing trace IDs between services so their spans join into one trace.
+- Correlation ID: ID attached to a request and logged everywhere it goes.
+- Instrumentation: Code added to an app so it emits metrics, logs and traces.
+- OpenTelemetry: Vendor-neutral standard and SDKs for emitting traces, metrics and logs.
+- Golden signals: Latency, traffic, errors and saturation: the four things to watch first.
+- RED method: Rate, errors, duration: the core metrics for a request-driven service.
+- USE method: Utilization, saturation, errors: the core checks for a hardware resource.
+- Saturation: How full a resource is, often shown by work waiting in a queue.
+- Percentile: Value a given share of measurements fall under; p99 shows the slow tail.
+- Counter: Metric that only goes up, like total requests served.
+- Gauge: Metric that goes up and down, like current memory use.
+- Histogram: Metric that counts values into ranges, used to compute percentiles.
+- Label: Key-value pair on a metric used to filter and group, like region or status code.
+- Cardinality: Number of distinct label combinations; high counts get slow and expensive.
+- Scrape: Monitoring server pulling metrics from an app's endpoint on a fixed interval.
+- Log aggregation: Collecting logs from every machine into one searchable place.
+- Log level: Severity tag on a log line: debug, info, warn, error.
+- Sampling: Keeping only a share of traces or logs to control cost.
+- Tail-based sampling: Choosing which traces to keep after they finish, so slow and failed ones survive.
+- Exemplar: Link from a metric data point to a sample trace behind it.
+- Retention: How long telemetry is kept before it is deleted.
+- Downsampling: Storing older metrics at coarser resolution to save space.
+- Recording rule: Query computed ahead of time and saved as a new metric.
+- Symptom-based alerting: Alerting on what users feel, like errors, rather than causes like CPU.
+- Alert fatigue: So many noisy alerts that people start ignoring them.
+- Dead man's switch: Alert that fires when an expected signal stops arriving.
+- Synthetic monitoring: Scripted requests run on a schedule to test a service from outside.
+- Real user monitoring: Measuring performance from actual users' browsers or devices.
+- Continuous profiling: Always-on sampling of where running code spends CPU and memory.
+- Flame graph: Chart of stacked function calls, each bar's width showing time spent.

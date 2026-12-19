@@ -1,0 +1,41 @@
+# Music mixing and mastering
+- Gain staging: Setting levels at each step so the signal stays clear of noise and clipping.
+- Headroom: Space between the loudest peak and the level where the signal clips.
+- Clipping: Harsh distortion when a signal goes past the maximum level and its peaks are cut.
+- EQ: Boosting or cutting chosen frequency ranges to shape tone.
+- High-pass filter: Removes everything below a set frequency, clearing out low rumble.
+- Shelf: EQ that raises or lowers everything above or below a frequency.
+- Q: Width of an EQ band; a high Q touches only a narrow range.
+- Mud: Buildup around 200–500 Hz that makes a mix sound murky.
+- Masking: One sound hiding another because they share the same frequencies.
+- Compression: Turning loud moments down automatically to even out a sound's level.
+- Threshold: Level above which a compressor starts turning the signal down.
+- Ratio: How hard a compressor turns down signal past the threshold, like 4:1.
+- Attack: How fast a compressor clamps down once the signal crosses the threshold.
+- Release: How fast a compressor lets go once the signal drops back below the threshold.
+- Makeup gain: Level added after compression to win back the volume it took.
+- Transient: Short, sharp spike at the start of a sound, like a drum hit.
+- Parallel compression: Blending a heavily compressed copy with the untouched signal.
+- Sidechain: Letting one track's signal drive the processing on another track.
+- Ducking: Lowering one sound automatically whenever another plays, like bass under kick.
+- Limiter: Compressor so strong that no peak can pass a set ceiling.
+- De-esser: Compressor that only tames harsh "s" sounds in vocals.
+- Saturation: Gentle distortion that adds warmth, density and harmonics.
+- Reverb: Simulated room reflections that place a sound in a space.
+- Pre-delay: Short gap before the reverb starts, so the dry sound stays clear.
+- Delay: Repeats of a sound played back after a set time.
+- Dry/wet: Balance between the untouched signal and the effected one.
+- Panning: Placing a sound between the left and right speakers.
+- Stereo width: How spread out a mix feels between left and right.
+- Mid/side: Processing the center and the edges of a stereo signal separately.
+- Mono compatibility: How a mix holds up summed to one channel, with nothing cancelling out.
+- Phase: Timing alignment of waveforms; out-of-phase copies cancel and sound thin.
+- Bus: Channel that groups several tracks so they are processed together.
+- Send: Copy of a track's signal routed to a shared effect, like one reverb for all.
+- Automation: Recorded changes to a setting, like volume, along the song's timeline.
+- Dynamic range: Gap between the quietest and loudest parts of a track.
+- LUFS: Unit of perceived loudness over time; streaming services normalize to it.
+- True peak: Highest level reached between samples, once converted back to analog.
+- Dither: Faint noise added when lowering bit depth, to hide rounding distortion.
+- Reference track: Finished song played next to your mix to check its balance and tone.
+- Stem: One group of the mix, like all the drums, exported as a single file.

@@ -1,0 +1,31 @@
+# Product Growth
+- Growth loop: A cycle where users' actions bring in more users, so growth feeds itself.
+- Pirate metrics: AARRR: acquisition, activation, retention, referral, revenue.
+- Product-led growth: The product itself drives signups, conversion and expansion.
+- Sales-led growth: Growth driven by a sales team closing deals.
+- Network effect: The product gets more valuable to each user as more people use it.
+- Viral coefficient: How many new users each user brings in; above 1 grows on its own.
+- Viral cycle time: How long it takes one user to bring in the next.
+- Referral program: Rewards for users who invite others who then sign up.
+- Hook model: Trigger, action, variable reward, investment: a loop that builds habits.
+- Retention curve: Share of a cohort still active over time; flattening out signals fit.
+- Resurrection: A user who had gone inactive becoming active again.
+- Growth accounting: Splitting the change in active users into new, retained, resurrected and churned.
+- Quick ratio: New plus resurrected users divided by churned; above 1 means growing.
+- Customer acquisition cost: What it costs on average to win one new customer.
+- Lifetime value: Total profit expected from a customer over the whole relationship.
+- LTV to CAC ratio: Lifetime value divided by acquisition cost; about 3 is a common target.
+- Payback period: Months it takes to earn back the cost of acquiring a customer.
+- Expansion revenue: Extra revenue from existing customers through upgrades or more seats.
+- Upsell: Moving a customer to a higher plan.
+- Cross-sell: Selling a customer a different product as well.
+- Product-qualified lead: A user whose behavior in the product shows they're ready to buy.
+- Free-to-paid conversion: Share of free users who become paying customers.
+- Lifecycle marketing: Messages matched to where each user is, from signup to churn risk.
+- Re-engagement campaign: Messages aimed at bringing inactive users back.
+- ICE score: Ranking growth ideas by impact, confidence and ease.
+- Attribution: Crediting a signup or sale to the channel or touch that caused it.
+- UTM parameters: Tags added to a link that record which source and campaign brought the visit.
+- Deep link: A link that opens a specific screen inside an app, not just its home page.
+- Programmatic SEO: Generating many pages from data to rank for many narrow searches.
+- Channel-market fit: A match between a growth channel and the market it needs to reach.

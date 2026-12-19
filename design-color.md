@@ -1,0 +1,38 @@
+# Color
+- Hue: The color family itself, like red, blue or green.
+- Saturation: How intense a color is, from gray to vivid.
+- Lightness: How light or dark a color is; also called value.
+- Contrast ratio: How different two colors are in brightness, like 4.5:1 for body text.
+- Palette: The fixed set of colors a product or piece uses.
+- Neutrals: Grays and near-grays used for text, backgrounds and borders.
+- Accent color: A color used sparingly to draw the eye to what matters.
+- Semantic color: A color named by its job, like error or success, not its value.
+- Color ramp: Steps of one hue running from light to dark.
+- Tint: A color mixed with white.
+- Shade: A color mixed with black.
+- Tone: A color mixed with gray.
+- Muted: A color with its saturation pulled down, so it sits back.
+- Tinted neutrals: Grays mixed with a little of a hue, often the brand color.
+- Surface: The background color of a layer, like the page, a card or a menu.
+- Scrim: A translucent dark layer behind text on an image so it stays readable.
+- Warm colors: Reds, oranges and yellows, which feel energetic and come forward.
+- Cool colors: Blues, greens and purples, which feel calm and recede.
+- Complementary: Two colors opposite each other on the color wheel.
+- Analogous: Colors next to each other on the color wheel.
+- Monochromatic: One hue used in several tints and shades.
+- Triadic: Three hues spaced evenly around the color wheel.
+- 60-30-10 rule: Use a main color for 60%, a second for 30%, an accent for 10%.
+- Chroma: How colorful a color is compared to a gray of the same lightness.
+- Luminance: How bright a color looks to the eye, measured on a scale.
+- Perceptual uniformity: Equal steps in the numbers look like equal steps to the eye.
+- OKLCH: A color format where lightness and chroma steps look even to the eye.
+- HSL: Color written as hue, saturation and lightness; easy to read, uneven to the eye.
+- Gamut: The range of colors a screen or color space can show.
+- sRGB: The standard color space most screens and the web assume.
+- Display P3: A wider color space with more vivid colors, on most modern screens.
+- Gradient: A smooth blend from one color to another.
+- Banding: Visible steps in a gradient that should look smooth.
+- Opacity: How see-through a color or layer is.
+- Blend mode: How a layer's colors mix with those beneath, like multiply or screen.
+- Simultaneous contrast: A color looks different depending on the colors around it.
+- Dark mode: A theme with light content on dark surfaces.

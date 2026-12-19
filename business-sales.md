@@ -1,0 +1,39 @@
+# Sales
+- ICP: Ideal customer profile: the type of company that gets most value and buys best.
+- Buyer persona: Profile of one role involved in the purchase, its goals and worries.
+- Pipeline: All open deals, grouped by stage.
+- Pipeline coverage: Pipeline value divided by quota; often aimed at about 3x.
+- MQL: Marketing-qualified lead: one whose engagement suggests interest in buying.
+- SQL: Sales-qualified lead: one sales has vetted and accepted to pursue.
+- Qualification: Checking a prospect can and will buy before investing more time.
+- BANT: Qualification by budget, authority, need and timeline.
+- MEDDIC: Checklist: metrics, economic buyer, decision criteria and process, pain, champion.
+- Champion: Person inside the buyer who wants you to win and sells for you.
+- Economic buyer: Person with final authority to spend the money.
+- Buying committee: Group of people who decide a purchase together.
+- Gatekeeper: Person who controls access to the decision-maker.
+- Discovery call: Early call to learn the prospect's problem, stakes and buying process.
+- SPIN selling: Questioning in order: situation, problem, implication, need-payoff.
+- Challenger sale: Selling by teaching the buyer a new view of their own business.
+- Objection handling: Answering the reasons a prospect gives not to buy.
+- Trial close: Question that tests readiness to buy without asking for the order.
+- Mutual action plan: Shared timeline of steps both sides take to reach signature.
+- Proof of concept: Trial on the buyer's own setup to prove the product works.
+- Procurement: Buyer's purchasing team that negotiates price and contract terms.
+- Redlines: Edits each side marks on the contract draft.
+- Deal desk: Internal team that approves non-standard pricing and terms.
+- Sales cycle: Time from first contact to signed deal.
+- Win rate: Share of qualified opportunities that end in a won deal.
+- Commit: Forecast category for deals a rep is confident will close this period.
+- Slipped deal: Deal forecast for this period that moves to a later one.
+- Quota: Revenue target a rep must hit in a period.
+- OTE: On-target earnings: base pay plus commission at 100% of quota.
+- SDR: Rep who prospects and qualifies leads, then books meetings for AEs.
+- AE: Account executive: rep who runs deals from qualified meeting to close.
+- Ramp time: Time a new rep takes to reach full productivity.
+- Territory: Set of accounts or regions assigned to one rep.
+- Cadence: Planned sequence of calls, emails and touches to a prospect.
+- Speed to lead: Time between a lead's inquiry and the first sales response.
+- Upsell: Selling a customer a higher tier or more of the same product.
+- Cross-sell: Selling a customer a different, related product.
+- Land and expand: Win a small first deal, then grow the account over time.

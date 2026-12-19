@@ -1,0 +1,38 @@
+# Experimentation
+- A/B test: Randomly split users between versions and compare their outcomes.
+- Control: Group that keeps the current experience.
+- Treatment: Group that gets the change being tested.
+- Randomization unit: What gets assigned to a variant: user, session, device or page view.
+- Overall evaluation criterion: Single agreed metric that decides whether the change ships.
+- Guardrail metric: Metric that must not get worse, even if the goal metric improves.
+- Lift: Relative change in a metric in treatment versus control.
+- Statistical significance: Result unlikely under no real effect, judged against a preset threshold.
+- Minimum detectable effect: Smallest change the test is sized to reliably catch.
+- Power analysis: Working out before launch how many users and days a test needs.
+- Sample ratio mismatch: Group sizes off from the planned split, a sign of a bug.
+- Peeking: Checking results early and stopping on significance, inflating false positives.
+- Sequential testing: Methods that let you check results as data arrives without inflating errors.
+- A/A test: Test with identical variants, to check the setup finds no false difference.
+- Bucketing: Hashing user IDs into fixed buckets so each user always gets the same variant.
+- Feature flag: Switch that turns a feature on or off per user without a deploy.
+- Ramp-up: Gradually raising the share of traffic that gets the change.
+- Triggering: Analyzing only users who actually reached the changed experience.
+- Intention-to-treat: Analyzing everyone as assigned, whether or not they used the change.
+- Novelty effect: Temporary bump because a change is new, fading over time.
+- Primacy effect: Temporary dip while users adjust to a change.
+- Variance reduction: Techniques that shrink noise so tests detect effects with fewer users.
+- CUPED: Variance reduction that adjusts each user's metric using their pre-experiment data.
+- Delta method: Way to get the correct variance for ratio metrics like clicks per session.
+- Holdout group: Users kept from a feature long-term to measure its total effect.
+- Heterogeneous treatment effect: Effect that differs across user segments.
+- Interference: One user's variant affecting another user's outcome, as in marketplaces.
+- Cluster randomization: Assigning whole groups, like cities or teams, to one variant.
+- Switchback test: Flipping the whole system between variants over alternating time slots.
+- Multi-armed bandit: Shifting traffic toward better-performing variants as results come in.
+- Surrogate metric: Short-term metric used to predict a long-term outcome.
+- Carryover effect: Earlier exposure to one variant changing behavior in a later test.
+- Winner's curse: Effects of shipped winners tend to be overestimated.
+- Twyman's law: Any result that looks surprising is probably a bug.
+- Quasi-experiment: Estimating an effect without random assignment.
+- Difference-in-differences: Comparing the before-after change in a treated group with an untreated one.
+- Synthetic control: Weighted mix of untreated units built to mirror the treated one.

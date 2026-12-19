@@ -1,0 +1,34 @@
+# Unit Economics
+- CAC: Customer acquisition cost: sales and marketing spend per new customer.
+- Blended CAC: CAC across all channels, counting free ones like word of mouth.
+- LTV: Lifetime value: gross profit a customer brings over the whole relationship.
+- LTV:CAC ratio: Lifetime value divided by acquisition cost; 3:1 is a common target.
+- CAC payback period: Months of gross profit needed to earn back a customer's CAC.
+- Gross margin: Revenue minus cost of goods sold, as a percent of revenue.
+- COGS: Costs of delivering the product, like hosting, support and materials.
+- Contribution margin: Revenue minus variable costs, left to cover fixed costs.
+- Variable costs: Costs that rise with each unit sold.
+- Fixed costs: Costs that stay the same whatever the volume, like rent and salaries.
+- Marginal cost: Cost of producing one more unit.
+- Break-even point: Volume where total revenue equals total costs.
+- Operating leverage: Profit growing faster than revenue because fixed costs stay flat.
+- Economies of scale: Cost per unit falling as volume grows.
+- ARPU: Average revenue per user over a period.
+- ACV: Annual contract value: average yearly revenue per customer contract.
+- AOV: Average order value: average spend per order.
+- MRR: Monthly recurring revenue from subscriptions.
+- ARR: Annual recurring revenue: subscription revenue on a yearly basis.
+- Churn rate: Share of customers or revenue lost in a period.
+- Logo churn: Share of customers lost, whatever their size.
+- Contraction: Revenue lost from customers who downgrade but stay.
+- Expansion revenue: Extra revenue from existing customers through upsells or more seats.
+- NRR: Net revenue retention: revenue from last year's customers now, over theirs then.
+- GRR: Gross revenue retention: like NRR but ignoring expansion, so at most 100%.
+- Cohort analysis: Tracking groups of customers who started in the same period.
+- Repeat purchase rate: Share of customers who buy again.
+- SaaS quick ratio: New plus expansion revenue, divided by churned plus contraction revenue.
+- Burn multiple: Net cash burned divided by net new ARR; lower is more efficient.
+- Magic number: New annualized revenue per dollar of last quarter's sales and marketing.
+- Rule of 40: Growth rate plus profit margin should reach 40% or more.
+- GMV: Gross merchandise value: total value of goods sold through a platform.
+- Take rate: Share of transaction value a marketplace keeps as revenue.

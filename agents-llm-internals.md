@@ -1,0 +1,40 @@
+# LLM Internals
+- Token: The unit of text a model reads and writes, often a word piece.
+- Tokenizer: The component that splits text into tokens and maps them to numbers.
+- BPE: Byte-pair encoding: building a vocabulary by merging frequent character pairs.
+- Transformer: The neural network design behind modern LLMs, built on attention.
+- Attention: How each token weighs every earlier token to decide what matters to it.
+- Autoregressive: Generating one token at a time, each based on all tokens before it.
+- Next-token prediction: The training goal: guess the next token given all before it.
+- Logits: The raw scores the model gives every possible next token.
+- Softmax: The function that turns logits into probabilities that sum to one.
+- Logprobs: The log probabilities of tokens, a window into how sure the model was.
+- Sampling: Picking the next token at random according to its probability.
+- Greedy decoding: Always picking the single most likely next token.
+- Temperature: Scales probabilities before sampling; lower is steadier, higher is more varied.
+- Top-p: Sampling only from the smallest set of tokens whose probability sums to p.
+- Top-k: Sampling only from the k most likely tokens.
+- Context window: The most tokens the model can attend to at once.
+- Positional encoding: How a model knows each token's position in the sequence.
+- RoPE: Rotary position embedding, a common way to encode positions by rotating vectors.
+- KV cache: Stored attention keys and values for past tokens, so they aren't recomputed.
+- Prefill: Processing the whole prompt at once, before the first output token.
+- Decode: Producing output tokens one by one after prefill.
+- Time to first token: How long until the model starts replying.
+- Parameters: The learned numbers, or weights, inside the model.
+- Pretraining: The first, huge training run on broad text to learn language and facts.
+- Fine-tuning: Further training on narrower data to adapt a model to a task or style.
+- SFT: Supervised fine-tuning on example prompts paired with good responses.
+- RLHF: Reinforcement learning from human feedback: training toward answers people prefer.
+- Reward model: A model trained to score outputs, used as the signal in RL training.
+- RLVR: Reinforcement learning with rewards from checkable results, like passing tests.
+- DPO: Direct preference optimization: learning from preferred-vs-rejected pairs without RL.
+- Reasoning model: A model trained to think at length before it answers.
+- Test-time compute: Spending more computation while answering, for example longer reasoning.
+- Mixture of experts: A model with many sub-networks where only a few run for each token.
+- Quantization: Storing weights at lower precision to cut memory and speed up inference.
+- Distillation: Training a small model to imitate a larger one.
+- LoRA: Fine-tuning by training small added matrices instead of all the weights.
+- Speculative decoding: A small model drafts tokens and the big model checks them in one pass.
+- Knowledge cutoff: The date after which the model saw no training data.
+- Scaling laws: The predictable gains in loss as model size, data and compute grow.

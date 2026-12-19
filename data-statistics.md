@@ -1,0 +1,42 @@
+# Statistics
+- P-value: Chance of seeing data this extreme if there were truly no effect.
+- Confidence interval: Range of plausible values for an estimate, at a stated confidence level.
+- Null hypothesis: Default claim of no effect or no difference that a test tries to reject.
+- Statistical power: Chance a test detects an effect that is really there.
+- Effect size: How big a difference is, separate from whether it is significant.
+- Standard error: How much an estimate would vary from one sample to the next.
+- Standard deviation: Typical distance of values from their mean.
+- Variance: Average squared distance of values from their mean.
+- Median: Middle value of sorted data; unlike the mean, outliers barely move it.
+- Percentile: Value below which a given share of the data falls.
+- Outlier: Value far from the rest of the data.
+- Distribution: Pattern of how often each value occurs.
+- Normal distribution: Symmetric bell curve, set by its mean and standard deviation.
+- Skew: Lopsidedness of a distribution, with a longer tail on one side.
+- Heavy tail: Extreme values happen far more often than a bell curve predicts.
+- Correlation: How closely two variables move together, from -1 to 1.
+- Confounder: Hidden factor that drives both supposed cause and outcome, faking a link.
+- Regression: Model that predicts one variable from others by fitting a line or curve.
+- Residual: Gap between an observed value and the model's prediction.
+- Type I error: False positive: calling an effect real when it is not.
+- Type II error: False negative: missing an effect that is real.
+- Multiple comparisons: Running many tests at once, which inflates false positives.
+- Bonferroni correction: Divide the significance threshold by the number of tests run.
+- False discovery rate: Expected share of false positives among results called significant.
+- Bootstrap: Estimate uncertainty by resampling the data with replacement many times.
+- Selection bias: Sample that differs systematically from the population it stands for.
+- Survivorship bias: Drawing conclusions only from cases that made it past a filter.
+- Simpson's paradox: Trend that appears in every group but reverses when groups are combined.
+- Regression to the mean: Extreme results tend to be followed by more ordinary ones.
+- Central limit theorem: Averages of many samples tend toward a normal distribution.
+- Prior: Belief about a value before seeing the data, in Bayesian analysis.
+- Posterior: Belief about a value after updating the prior with the data.
+- Likelihood: How probable the observed data is under given parameter values.
+- Maximum likelihood estimation: Pick the parameters that make the observed data most probable.
+- Interaction effect: One variable's effect depends on the value of another.
+- Multicollinearity: Predictors so correlated their separate effects can't be told apart.
+- Heteroscedasticity: Spread of errors that changes across the range of values.
+- Stratified sampling: Sampling within each subgroup so every subgroup is represented.
+- Imputation: Filling in missing values with estimated ones.
+- Nonparametric test: Test that assumes nothing about the shape of the distribution.
+- Log transform: Taking logs to tame skewed data or turn ratios into differences.

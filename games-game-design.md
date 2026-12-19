@@ -1,0 +1,40 @@
+# Game design
+- Core loop: The short cycle of actions a player repeats most, like fight, loot, upgrade.
+- Mechanic: One rule the player acts through, like jumping, trading or building.
+- Verb: An action the player can take, used to list what the game lets them do.
+- MDA: Framework splitting a game into mechanics, dynamics (play), and aesthetics (feelings).
+- Emergent gameplay: Behavior that arises from rules combining, not scripted by the designer.
+- Meaningful choice: A decision with clear, lasting consequences the player can weigh.
+- Risk-reward: Tying bigger payoffs to bigger chances of losing.
+- Dominant strategy: One option so strong every other choice becomes pointless.
+- Balance: Tuning options so none is clearly better than the rest.
+- Positive feedback loop: Winning makes winning easier, so leads grow.
+- Negative feedback loop: Winning makes winning harder, so games stay close.
+- Snowballing: An early lead growing into one that can't be overturned.
+- Rubber banding: Quietly helping whoever is behind, or slowing whoever is ahead.
+- Difficulty curve: How challenge rises over the course of the game.
+- Flow: Absorbed state when challenge matches the player's skill.
+- Onboarding: Teaching a new player the game in its first minutes.
+- Progression: How the player's power, options or access grow over time.
+- Power curve: How fast the player's strength grows against the game's challenge.
+- Economy: The flow of resources a player earns and spends.
+- Sources and sinks: Where resources enter the game and where they leave it.
+- Diminishing returns: Each extra unit of something giving less benefit than the last.
+- Soft cap: A point after which a stat still grows, but much more slowly.
+- Cooldown: Wait time before an ability can be used again.
+- Telegraph: A visible or audible warning before an enemy attack lands.
+- Grind: Repeating low-variety tasks to earn progress.
+- Input randomness: Chance that sets up a situation before the player decides, like a card draw.
+- Output randomness: Chance that decides the result after the player acts, like a hit roll.
+- Pity timer: Guarantee that a rare drop arrives after a set number of misses.
+- Metagame: Play around the game itself, like deck building or picking popular strategies.
+- Player agency: How much the player's own choices shape what happens.
+- Fail state: The condition that ends or resets play when the player loses.
+- Win condition: The condition the player must meet to win.
+- Ludonarrative dissonance: When what the rules make you do clashes with the story.
+- Roguelike: Game of procedurally built runs with permadeath, starting fresh each time.
+- Roguelite: Roguelike where some unlocks carry over between runs.
+- Permadeath: Dying ends the run or character for good, with no reload.
+- Procedural generation: Content built by algorithm at runtime instead of by hand.
+- Perfect information: Every player sees the full game state, nothing hidden.
+- Asymmetric design: Sides or players with different abilities and goals.

@@ -1,0 +1,40 @@
+# Data Visualization
+- Encoding: Mapping a data value to a visual property, like length, position or color.
+- Channel: A visual property that can carry data, such as position, size or hue.
+- Axis: The scale along a chart's edge that shows what positions mean.
+- Zero baseline: Starting a bar chart's value axis at zero so lengths compare honestly.
+- Truncated axis: An axis that doesn't start at zero, which exaggerates differences.
+- Tick: A small mark on an axis at a labeled value.
+- Gridline: A faint line across the plot at tick values to help read them.
+- Legend: A key explaining what colors, shapes or sizes stand for.
+- Direct labeling: Writing labels right next to lines or bars instead of a legend.
+- Annotation: Text or marks on a chart that point out what matters.
+- Data-ink ratio: Share of a chart's ink that shows data rather than decoration.
+- Chartjunk: Decoration that adds nothing to the data and gets in the way.
+- Categorical palette: Distinct hues for groups that have no order.
+- Sequential palette: Light to dark steps of one hue for values from low to high.
+- Diverging palette: Two hues running out from a neutral midpoint, for above and below.
+- Highlighting: Coloring only the data that matters and graying the rest.
+- Small multiples: A grid of small charts with the same scales, one per group.
+- Sparkline: A tiny word-sized line chart with no axes, showing a trend.
+- Stacked bar: Bars split into parts that add up to a whole.
+- Grouped bar: Bars for each category placed side by side.
+- Histogram: Bars showing how many values fall in each range.
+- Scatter plot: Dots placed by two values to show a relationship.
+- Heatmap: A grid of cells colored by value.
+- Dot plot: Dots on a common scale instead of bars, for comparing values.
+- Slope chart: Lines connecting two points in time to show change per item.
+- Box plot: A box and whiskers showing median, spread and outliers.
+- Choropleth: A map with regions shaded by value.
+- Treemap: Nested rectangles sized by value to show parts of a whole.
+- Sankey diagram: Flows between stages drawn as bands sized by amount.
+- Waterfall chart: Bars showing how gains and losses add up from a start to an end.
+- Dual axis: Two value scales on one chart, often misleading.
+- Log scale: An axis where each step multiplies, for data across wide ranges.
+- Aspect ratio: A chart's width to height, which changes how steep trends look.
+- Binning: Grouping values into ranges before plotting them.
+- Error bars: Lines showing the uncertainty around each value.
+- Confidence band: A shaded area around a line showing its range of uncertainty.
+- Preattentive attributes: Features the eye spots instantly, like color or size.
+- Tooltip: Details shown when hovering over a data point.
+- Brushing: Selecting a range on one chart to filter or highlight others.

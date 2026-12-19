@@ -1,0 +1,39 @@
+# Decision Making
+- Expected value: Each outcome's payoff times its probability, all added up.
+- Two-way door: A decision you can cheaply undo, so make it fast.
+- One-way door: A decision that's hard or impossible to undo, so make it slowly.
+- Premortem: Imagining the plan has already failed, then listing why.
+- Decision matrix: A table that scores each option against weighted criteria.
+- Decision tree: A diagram branching each choice into its possible outcomes and odds.
+- Cost-benefit analysis: Weighing an option's total costs against its total benefits.
+- Satisficing: Taking the first option that's good enough instead of hunting for the best.
+- Sunk cost: Money or effort already spent that can't come back and shouldn't sway you.
+- Resulting: Judging a decision by how it turned out rather than how well it was made.
+- Outside view: Judging from how similar cases turned out, not your case's details.
+- Reference class forecasting: Predicting from the actual results of comparable past projects.
+- Calibration: How well your stated confidence matches how often you turn out right.
+- Value of information: How much knowing one more thing would improve the decision.
+- Sensitivity analysis: Checking how much the answer changes when one input changes.
+- Scenario planning: Preparing for several plausible futures instead of one forecast.
+- Kill criteria: Conditions, set in advance, that mean you stop the project.
+- Last responsible moment: Waiting to decide until waiting any longer would cost more.
+- Option value: The worth of keeping choices open until you know more.
+- Cost of delay: The value lost for each unit of time a decision or delivery waits.
+- Reversibility: How easily a decision can be undone, which sets how carefully to make it.
+- Dominated option: An option worse on every count than another, so it can be dropped.
+- Maximin: Picking the option whose worst case is the least bad.
+- Regret minimization: Choosing what you're least likely to regret looking back.
+- Bounded rationality: Deciding as well as you can with limited time, facts and attention.
+- Risk appetite: How much uncertainty you'll accept in pursuit of a gain.
+- Utility: How much an outcome is worth to you, not just in money.
+- Eisenhower matrix: Sorting tasks by urgent and important to choose what to do first.
+- OODA loop: Observe, orient, decide, act: a cycle for acting fast as things change.
+- Disagree and commit: Voicing your objection, then fully backing the group's choice.
+- DACI: Decision roles: Driver, Approver, Contributors, Informed.
+- Consent decision-making: Going ahead unless someone raises a reasoned objection.
+- Devil's advocate: A person assigned to argue against the favored option.
+- Red team: A group tasked with attacking a plan to expose its weak spots.
+- Groupthink: A group converging on a choice because dissent feels unwelcome.
+- Decision journal: A record of a decision, its reasons and expected outcome, made at the time.
+- Analysis paralysis: Overanalyzing a choice until no decision gets made.
+- Decision fatigue: Making worse choices after making many in a row.

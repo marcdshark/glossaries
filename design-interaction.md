@@ -1,0 +1,40 @@
+# Interaction
+- Affordance: What an object's look suggests you can do with it.
+- Signifier: A visible cue that shows where or how to act, like an underline on a link.
+- Feedback: The response the interface gives right after an action.
+- State: How an element looks in each condition, like hover, pressed or disabled.
+- Hover state: How an element looks when the pointer is over it.
+- Focus state: How an element looks when the keyboard is on it.
+- Pressed state: How an element looks while being clicked or tapped.
+- Disabled state: How an element looks when it cannot be used right now.
+- Empty state: What a screen shows when there is no content yet.
+- Loading state: What a screen shows while content is on its way.
+- Error state: What a screen shows when something went wrong.
+- Skeleton screen: Gray placeholder shapes in the layout of content still loading.
+- Determinate progress: A bar or ring that shows how much is done.
+- Indeterminate progress: A spinner or looping bar used when the end is unknown.
+- Optimistic UI: Showing an action as done at once, before the server confirms it.
+- Undo: Letting people reverse an action instead of asking them to confirm it first.
+- Destructive action: An action that deletes or cannot easily be reversed.
+- Primary action: The one most important action on a screen, styled to stand out.
+- Progressive disclosure: Showing only the basics first and revealing more on request.
+- Modal: A dialog that blocks the rest of the screen until it is closed.
+- Popover: A small panel that opens next to the element that triggered it.
+- Tooltip: A short label shown on hover or focus to explain an element.
+- Toast: A brief message that appears, then goes away on its own.
+- Sheet: A panel that slides in from an edge of the screen; also called a drawer.
+- Touch target: The area that responds to a tap, often bigger than what's drawn.
+- Fitts's law: Bigger and closer targets are faster to hit.
+- Hick's law: More choices make people slower to decide.
+- Mental model: What people believe about how a system works.
+- Direct manipulation: Acting on an object itself, like dragging it, not through a form.
+- Discoverability: How easily people find a feature without being told.
+- Microinteraction: One small contained moment, like a toggle switching or a like.
+- Command palette: A searchable box listing every action, opened by a shortcut.
+- Inline editing: Changing content right where it is shown, without a separate form.
+- Infinite scroll: More content loads automatically as you reach the bottom.
+- Pagination: Content split across numbered pages.
+- Breadcrumb: A trail of links showing where you are in a hierarchy.
+- Mode: A state where the same input does something different, like caps lock.
+- Debounce: Waiting until input pauses before acting on it, like search as you type.
+- Doherty threshold: Responses under about 400 ms keep people engaged and in flow.

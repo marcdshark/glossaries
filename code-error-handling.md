@@ -1,0 +1,32 @@
+# Error Handling
+- Exception: An error that jumps out of normal flow up to a handler.
+- Checked exception: An exception the compiler forces you to handle or declare.
+- Result type: A return value that is either success or an error, handled explicitly.
+- Error propagation: Passing an error up to the caller instead of handling it here.
+- Error wrapping: Adding context to an error while keeping the original cause.
+- Swallowing an exception: Catching an error and ignoring it, which hides the failure.
+- Fail fast: Stop at the first sign of a bad state instead of carrying on.
+- Fail-safe: On failure, fall back to a state that does no harm.
+- Guard clause: An early check that rejects bad input at the top of a function.
+- Validation: Checking that input is well-formed before using it.
+- Assertion: A check for something that should never be false; failing means a bug.
+- Panic: An unrecoverable error that stops the program or thread.
+- Recoverable error: An expected failure the caller can handle, like a missing file.
+- Sentinel value: A special return value, like -1 or null, that signals failure.
+- Error boundary: A layer that catches errors from everything beneath it.
+- Stack unwinding: Leaving functions one by one as an exception travels up.
+- Finally block: Code that always runs, error or not, used for cleanup.
+- RAII: Tying cleanup to an object's lifetime so it runs automatically.
+- Transient error: A temporary failure likely to succeed if retried.
+- Retry with backoff: Trying again after waits that grow each time.
+- Timeout: A limit on how long to wait before giving up.
+- Idempotency: Safe to retry, because repeating has no extra effect.
+- Fallback: A default value or path used when the main one fails.
+- Graceful degradation: Keeping core features working when part of the system fails.
+- Circuit breaker: Stops calling a failing dependency for a while.
+- Bulkhead: Isolating resources so one failure can't use them all up.
+- Compensating action: A step that undoes an earlier step after a later one fails.
+- Dead letter queue: Where messages that keep failing are set aside for review.
+- Poison message: A message that crashes its consumer every time it is processed.
+- Let it crash: Let a failing process die and have a supervisor restart it.
+- Supervisor: A process that watches others and restarts them when they fail.

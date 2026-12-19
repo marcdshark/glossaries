@@ -1,0 +1,43 @@
+# Auth and Identity
+- Authentication: Proving who someone is.
+- Authorization: Deciding what an authenticated identity is allowed to do.
+- Principal: The identity a request acts as: a user, service or device.
+- Multi-factor authentication (MFA): Login needs two or more kinds of proof, like password and phone.
+- TOTP: Six-digit codes from an app that change every 30 seconds.
+- WebAuthn: Browser standard for logging in with public-key credentials, not passwords.
+- Passkey: A phishing-resistant WebAuthn credential that syncs across a user's devices.
+- Phishing-resistant MFA: MFA bound to the real site, so a fake site cannot replay it.
+- Single sign-on (SSO): One login at a central provider gives access to many apps.
+- Identity provider (IdP): The service that logs users in and vouches for them to other apps.
+- Service provider (SP): The app that trusts an IdP's login instead of checking itself.
+- Federation: Trusting identities issued by another organization's identity provider.
+- OAuth 2.0: Framework for granting an app limited access to an API without sharing a password.
+- OpenID Connect (OIDC): Login layer on OAuth 2.0 that tells the app who the user is.
+- SAML: Older XML-based SSO standard, common in enterprise logins.
+- Authorization code flow: OAuth flow where the app swaps a short-lived code for tokens server-side.
+- PKCE: Per-login secret that stops a stolen OAuth code being swapped for tokens.
+- Client credentials flow: OAuth flow where a service gets a token as itself, with no user.
+- Access token: Short-lived credential an API accepts as proof of granted access.
+- Refresh token: Long-lived credential used only to get new access tokens.
+- Refresh token rotation: Each use of a refresh token issues a new one and kills the old.
+- ID token: OIDC token describing the logged-in user, meant for the app, not APIs.
+- Bearer token: A token that works for whoever holds it, so it must not leak.
+- Scope: A named permission an OAuth token is limited to, like "read:email".
+- JWT: A signed, base64 JSON token carrying claims that anyone can read.
+- Claims: The statements inside a token, like user ID, issuer and expiry.
+- Audience (aud): The claim naming which service a token is meant for; must be checked.
+- JWKS: A published set of public keys used to verify an issuer's token signatures.
+- Token introspection: Asking the auth server whether a token is still valid and what it allows.
+- Session fixation: Attacker sets a victim's session ID before login, then reuses it.
+- Session rotation: Issuing a new session ID at login or privilege change.
+- HttpOnly cookie: Cookie that page JavaScript cannot read, limiting theft by XSS.
+- Secure cookie: Cookie the browser sends only over HTTPS.
+- RBAC: Access decided by the roles a user holds.
+- ABAC: Access decided by rules over attributes of user, resource and context.
+- ReBAC: Access decided by relationships, like "owner of this folder's parent".
+- Step-up authentication: Asking for stronger proof right before a sensitive action.
+- Credential stuffing: Trying leaked username and password pairs from other sites.
+- Account enumeration: Learning which accounts exist from differing login or reset responses.
+- SCIM: Standard API for creating and removing user accounts from a central directory.
+- Just-in-time provisioning: Creating a user's account automatically at their first SSO login.
+- Service account: A non-human identity that a program or job runs as.

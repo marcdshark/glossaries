@@ -1,0 +1,33 @@
+# Tool Design
+- Tool definition: A tool's name, description and input schema, as the model sees them.
+- Tool description: The text that tells the model what a tool does and when to use it.
+- Input schema: The JSON Schema listing a tool's parameters, their types and which are required.
+- Function calling: The model writes a structured call; your code runs it and returns the result.
+- Tool result: The output sent back to the model after a tool runs.
+- Tool choice: A setting that forces, allows or bans tool use on a turn.
+- Strict mode: Constraining output so tool arguments always match the schema exactly.
+- Enum: A parameter limited to a listed set of values.
+- Agent-computer interface: The tool layer seen as a user interface designed for the model.
+- Poka-yoke: Shaping a tool so mistakes are hard to make, like requiring absolute paths.
+- Consolidation: One tool doing a whole job instead of many thin wrappers over an API.
+- Namespacing: Prefixing tool names by service or resource so similar tools stay distinct.
+- Semantic identifiers: Returning readable names instead of opaque IDs like UUIDs.
+- Response format: An option to return a concise or a detailed result, to save tokens.
+- Pagination: Returning results in pages, with a way to ask for the next one.
+- Truncation: Cutting long output, with a note telling the model how to get the rest.
+- Actionable error: An error message that tells the model what went wrong and how to fix it.
+- Side effect: A change a tool makes in the world, beyond returning data.
+- Read-only tool: A tool that only looks and changes nothing, so it is safe to call freely.
+- Destructive action: A call that deletes or overwrites, and should ask for confirmation.
+- Idempotent: Safe to call twice with the same effect, so retries are harmless.
+- Dry run: A mode that reports what a call would do without doing it.
+- Least privilege: Giving a tool only the access its job needs.
+- Timeout: A limit on how long a tool may run before it is stopped.
+- MCP: Model Context Protocol, an open standard for plugging tools and data into agents.
+- MCP server: A program that offers tools, resources and prompts to agents over MCP.
+- Resource: In MCP, data the server exposes for reading, like a file, addressed by URI.
+- Tool search: Loading tool definitions on demand instead of putting all of them in context.
+- Tool poisoning: Hidden instructions planted in a tool's description or output.
+- Parallel tool use: The model asking for several independent tool calls in one turn.
+- Code execution tool: A tool that lets the model write and run code to do its work.
+- Computer use: Tools that let the model see a screen and click and type like a person.

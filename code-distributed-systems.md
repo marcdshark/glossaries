@@ -1,0 +1,40 @@
+# Distributed Systems
+- Network partition: A network failure that splits nodes into groups that can't talk.
+- CAP theorem: During a network partition, a system must pick consistency or availability.
+- Consensus: Nodes agreeing on one value even when some fail.
+- Raft: A consensus algorithm built on an elected leader and a replicated log.
+- Paxos: The classic consensus algorithm for agreeing despite failures.
+- Leader election: Nodes choosing one of themselves to coordinate.
+- Quorum: The minimum number of nodes that must agree for an operation to count.
+- Replication: Keeping copies of the same data on several nodes.
+- Strong consistency: Every read sees the latest write.
+- Eventual consistency: Replicas end up with the same value once writes stop.
+- Linearizability: Each operation seems to happen at one instant, in real-time order.
+- Idempotency: Repeating an operation has the same effect as doing it once.
+- At-least-once delivery: Messages may arrive more than once but are never lost.
+- Exactly-once processing: Each message takes effect once, usually through deduplication.
+- Split brain: Two nodes both believe they are the leader.
+- Fencing token: A rising number that lets storage reject writes from a stale leader.
+- Heartbeat: A periodic message showing a node is still alive.
+- Clock skew: Clocks on different machines disagree.
+- Lamport clock: A counter that orders events consistently without real clocks.
+- Vector clock: Per-node counters that track which events could have caused which.
+- Two-phase commit: A coordinator asks all nodes to prepare, then to commit together.
+- Saga: A long transaction split into steps, each with an undo step.
+- Outbox pattern: Save events in the same database transaction, then publish them.
+- Timeout: A limit on how long to wait for a response.
+- Retry with backoff: Retrying with longer and longer waits between tries.
+- Jitter: Randomness added to retry timing so clients don't retry in sync.
+- Circuit breaker: Stops calling a failing service for a while so it can recover.
+- Backpressure: Slowing senders down when receivers fall behind.
+- Thundering herd: Many clients hitting one resource at the same moment.
+- Consistent hashing: Spreading keys over nodes so adding a node moves few keys.
+- Sharding: Splitting data across nodes by a key.
+- Gossip protocol: Nodes spread information by passing it to random peers.
+- CRDT: A data type whose copies can change separately and always merge cleanly.
+- Byzantine fault: A node that behaves arbitrarily or maliciously, not just crashing.
+- Service discovery: How services find each other's current addresses.
+- Load balancer: Spreads incoming requests across several servers.
+- Graceful degradation: Keeping core features working when some parts fail.
+- Distributed tracing: Following one request as it passes through many services.
+- Fallacies of distributed computing: False assumptions like "the network is reliable."

@@ -1,0 +1,33 @@
+# Product Onboarding
+- Activation: The moment a new user first gets real value from the product.
+- Activation event: The specific tracked action that counts a user as activated.
+- Aha moment: When a user first feels the product's core value for themselves.
+- Time to value: How long a new user takes to reach their first real benefit.
+- Setup moment: The point where a user finishes the setup the product needs to work.
+- Habit moment: When a user comes back on their own and repeats the core action.
+- First-run experience: What a user sees and does the very first time they open the product.
+- Empty state: The screen shown before there's any data, pointing to the first action.
+- Sample data: Demo content preloaded so the product looks alive before users add their own.
+- Template: A ready-made starting point the user copies instead of starting from blank.
+- Product tour: A guided, step-by-step walkthrough of the interface.
+- Interactive walkthrough: A tour where the user does each step, not just reads about it.
+- Onboarding checklist: A visible list of setup tasks that shows progress as each is done.
+- Endowed progress effect: Starting a progress bar above zero makes people likelier to finish.
+- Tooltip: A small hint attached to one element, shown on hover or focus.
+- Hotspot: A pulsing dot on an element that opens a tip when clicked.
+- Coach mark: An overlay that points at a control with a short note.
+- Welcome modal: A window over the first screen that greets the user and sets up the next step.
+- Welcome survey: A few signup questions used to tailor the onboarding path.
+- Progressive disclosure: Showing advanced options only once the user needs them.
+- Progressive onboarding: Teaching features in context as users reach them, not all up front.
+- Contextual help: Help placed right where the user is stuck, not in a separate docs page.
+- Lazy registration: Letting people use the product before asking them to create an account.
+- Social login: Signing up with an existing Google, Apple or work account instead of a password.
+- Friction: Any step, field or wait that slows users down or makes them give up.
+- Drop-off: The step in a flow where users abandon it.
+- Activation rate: Share of new signups who reach the activation event.
+- Day 1 retention: Share of new users who come back the day after signing up.
+- Feature adoption: Share of users who start using a given feature.
+- Invite flow: Steps that prompt a new user to bring in teammates.
+- Behavioral email: An email triggered by what a user did or didn't do in the product.
+- Drip campaign: A series of automated emails sent on a schedule after signup.

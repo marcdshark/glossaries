@@ -1,0 +1,43 @@
+# Application Security
+- Injection: Untrusted input gets run as code or a command instead of treated as data.
+- SQL injection: Input that changes the meaning of a database query built from strings.
+- Parameterized query: A query where user values are sent apart from the SQL, never spliced in.
+- Cross-site scripting (XSS): Attacker script runs in another user's browser on your site.
+- Stored XSS: XSS where the malicious script is saved on the server and shown to others.
+- Reflected XSS: XSS where the script comes from the request and is echoed straight back.
+- DOM-based XSS: XSS caused by page JavaScript writing untrusted data into the page.
+- Output encoding: Escaping data for the exact place it lands: HTML, attribute, URL or JS.
+- Cross-site request forgery (CSRF): Another site makes a logged-in user's browser send a request.
+- CSRF token: A secret value per session or form that a forged request cannot know.
+- SameSite cookie: Cookie setting that stops the browser sending it on cross-site requests.
+- Broken access control: A user can reach data or actions their role should not allow.
+- IDOR: Changing an ID in a request gives access to someone else's record.
+- Server-side request forgery (SSRF): Tricking the server into fetching a URL the attacker chose.
+- Path traversal: Using "../" in a file name to read or write outside the allowed folder.
+- Command injection: Input that ends up running extra shell commands on the server.
+- Server-side template injection (SSTI): Input evaluated as code by a server template engine.
+- Insecure deserialization: Rebuilding objects from untrusted data, which can run attacker code.
+- XML external entity (XXE): An XML parser fetching files or URLs named inside the document.
+- Mass assignment: Binding all request fields to a model, so users can set fields like "isAdmin".
+- Open redirect: A link on your domain that forwards users to any site the attacker names.
+- Allowlist: Accepting only known-good values, instead of trying to block known-bad ones.
+- Content Security Policy (CSP): Header listing which sources a page may load scripts and more from.
+- CORS: Headers that tell browsers which other origins may read your responses.
+- Same-origin policy: Browser rule that one site's scripts cannot read another site's data.
+- HSTS: Header that forces browsers to use HTTPS for your domain from then on.
+- Clickjacking: Hiding your page in an invisible frame so users click it unknowingly.
+- Race condition (TOCTOU): A check and its use happen apart, so state changes in between.
+- Prototype pollution: Injecting properties into a JavaScript base object that all objects inherit.
+- Rate limiting: Capping how many requests one client can make in a time window.
+- Secrets management: Keeping keys and passwords out of code, in a vault, injected at runtime.
+- Least privilege: Each component gets only the access it needs to do its job.
+- Defense in depth: Several independent layers of protection, so one failure is not fatal.
+- SAST: Scanning source code for vulnerable patterns without running it.
+- DAST: Testing the running app from outside by sending attack-like requests.
+- SCA: Checking third-party dependencies for known vulnerabilities and licenses.
+- SBOM: A full list of the components and versions a piece of software is built from.
+- CVE: A public ID for one known vulnerability in a specific product.
+- CVSS: A 0 to 10 score of how severe a vulnerability is.
+- Fuzzing: Feeding a program huge amounts of random or malformed input to find crashes.
+- Dependency confusion: A public package with an internal package's name gets installed instead.
+- Subresource Integrity (SRI): A hash on a script tag so the browser rejects altered files.

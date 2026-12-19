@@ -1,0 +1,40 @@
+# Lighting
+- Key light: Main light on the subject, which sets the look.
+- Fill light: Softer light that lifts the shadows the key light leaves.
+- Backlight: Light from behind that outlines the subject and separates it from the background.
+- Kicker: Light from behind and to the side that grazes the edge of the face or body.
+- Three-point lighting: Key, fill and backlight together; the standard basic setup.
+- Hard light: Light from a small source, casting crisp, sharp-edged shadows.
+- Soft light: Light from a large source, casting gentle, gradual shadows.
+- Lighting ratio: Brightness of key versus fill; a higher ratio means more contrast.
+- High-key: Bright, low-contrast lighting with few shadows.
+- Low-key: Dark, high-contrast lighting with deep shadows.
+- Chiaroscuro: Strong contrast of light and dark that sculpts form.
+- Motivated lighting: Light that seems to come from a source in the scene, like a window.
+- Practical: A lamp or light visible in the shot that is really switched on.
+- Rembrandt lighting: Key high and to the side, leaving a triangle of light on the shadow cheek.
+- Butterfly lighting: Key high and straight ahead, casting a small shadow under the nose.
+- Loop lighting: Key slightly to the side, casting a small nose shadow toward the cheek.
+- Split lighting: Key from the side, lighting exactly half the face.
+- Short lighting: Key on the side of the face turned away from camera.
+- Broad lighting: Key on the side of the face turned toward camera.
+- Wrap: How far soft light bends around a subject's form.
+- Falloff: How quickly light dims across the subject or with distance from the source.
+- Inverse square law: Light intensity drops with the square of the distance from the source.
+- Catchlight: Reflection of a light source seen in the subject's eyes.
+- Bounce: Light reflected off a surface to make it softer.
+- Book light: Light bounced into a surface, then through diffusion, for very soft light.
+- Diffusion: Material in front of a light that softens and spreads it.
+- Negative fill: Black surface placed near the subject to deepen shadows.
+- Flag: Black panel that blocks light from part of the scene.
+- Cookie: Cutout panel that casts a patterned shadow, like leaves or blinds.
+- Barn doors: Hinged flaps on a light that shape and cut its beam.
+- Scrim: Mesh that dims a light without much change to its quality.
+- Spill: Light landing where it is not wanted.
+- Gel: Colored sheet placed over a light to change its color.
+- Color temperature: Warmth of light in Kelvin; about 3200K tungsten, 5600K daylight.
+- CTO: Orange gel that warms daylight toward tungsten.
+- CTB: Blue gel that cools tungsten toward daylight.
+- Golden hour: Time after sunrise or before sunset with low, warm sunlight.
+- Blue hour: Twilight time with soft, cool, even light.
+- Day for night: Shooting in daylight and darkening it to look like night.

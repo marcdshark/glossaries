@@ -1,0 +1,34 @@
+# Forms
+- Label: The visible text naming what a field is for, always shown.
+- Placeholder: Hint text inside an empty field that disappears on typing; not a label.
+- Helper text: A short note under a field explaining what to enter.
+- Inline validation: Checking a field and showing errors next to it as the user goes.
+- Validate on blur: Checking a field when the user leaves it, not while they type.
+- Premature validation: Showing an error before the user has finished typing.
+- Error message: Text saying what went wrong with a field and how to fix it.
+- Error summary: A list of all errors at the top of a form, linking to each field.
+- Required indicator: A mark, often an asterisk, showing a field must be filled.
+- Optional label: Marking the few optional fields instead of every required one.
+- Single-column layout: One field per row, top to bottom, which is fastest to fill.
+- Field width: Sizing a field to the length of the expected answer.
+- Fieldset: A group of related fields, named by a legend.
+- Radio buttons: A list where only one option can be chosen.
+- Checkbox: A box for turning one option on or off, or picking several.
+- Toggle switch: An on/off control that takes effect right away.
+- Select: A dropdown list for picking one option from many.
+- Combobox: A text field with a list of suggestions that filters as you type.
+- Segmented control: A row of joined buttons for picking one of a few options.
+- Stepper: A number field with plus and minus buttons.
+- Date picker: A calendar control for choosing a date.
+- Input type: The field's data type, like email or tel, which sets the keyboard.
+- inputmode: An attribute that picks the on-screen keyboard, like numeric.
+- autocomplete: An attribute telling the browser what a field holds, so it can autofill.
+- Input mask: A fixed pattern that formats input as typed, like a phone number.
+- Forgiving format: Accepting input in many forms, like spaces or dashes, and tidying it.
+- Smart defaults: Pre-filling fields with the most likely answer.
+- Floating label: A label that sits in the field, then moves above it on focus.
+- Character counter: A count of characters used or left.
+- Password reveal: A button to show the password as plain text.
+- Multi-step form: A long form split into steps, with progress shown.
+- Disabled submit: Greying out the submit button until valid; often hides why.
+- Form abandonment: People leaving a form before finishing it.

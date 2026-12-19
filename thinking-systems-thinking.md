@@ -1,0 +1,36 @@
+# Systems Thinking
+- Feedback loop: A chain of cause and effect where a change circles back to affect itself.
+- Reinforcing loop: Feedback that amplifies change, driving growth or collapse.
+- Balancing loop: Feedback that pulls a system back toward a goal or limit.
+- Stock: An amount that builds up or drains over time, like water in a tub.
+- Flow: The rate at which a stock fills or drains.
+- Delay: The lag between an action and its effect, a common cause of overshoot.
+- Leverage point: A place where a small change shifts how the whole system behaves.
+- Emergence: Behavior of the whole that none of its parts show on their own.
+- System boundary: The line deciding what's inside the model and what's left out.
+- Causal loop diagram: A sketch of variables joined by arrows showing what drives what.
+- Stock and flow diagram: A model drawing stocks as boxes and flows as pipes between them.
+- Behavior over time graph: A chart of how a key variable changes, used to spot patterns.
+- Iceberg model: Visible events sit on top of patterns, structures and beliefs beneath.
+- System archetype: A recurring structure that produces the same behavior across systems.
+- Fixes that fail: A quick fix eases a symptom but feeds the problem later.
+- Shifting the burden: Leaning on a symptom fix until the real fix withers away.
+- Limits to growth: Growth that slows as it runs into a constraint.
+- Tragedy of the commons: A shared resource overused because each user gains by taking more.
+- Escalation: Two sides each reacting to the other, pushing both ever higher.
+- Success to the successful: The winner gets more resources, making it likelier to win again.
+- Eroding goals: Lowering the target instead of closing the gap to it.
+- Policy resistance: A system pushing back against an intervention until it cancels out.
+- Unintended consequences: Effects of an action that nobody planned for.
+- Overshoot and collapse: Going past a limit because of delays, then crashing.
+- Oscillation: Swinging above and below a target because feedback arrives late.
+- Tipping point: A threshold where a small push flips the system into a new state.
+- Nonlinearity: When effects are not proportional to their causes.
+- Equilibrium: A state where opposing forces balance and nothing changes.
+- Homeostasis: Self-regulation that keeps a system's condition steady.
+- Resilience: The ability to absorb shocks and keep working.
+- Path dependence: Where a system can go is shaped by choices it already made.
+- Self-organization: Order arising from parts interacting, with no one in charge.
+- Complex adaptive system: A system of many agents that keep adapting to each other.
+- Requisite variety: A controller needs at least as many responses as the system has states.
+- Cynefin: A framework sorting situations as clear, complicated, complex or chaotic.

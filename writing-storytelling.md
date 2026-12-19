@@ -1,0 +1,39 @@
+# Storytelling
+- Inciting incident: The event that upsets the hero's normal life and starts the story.
+- Stakes: What the character stands to lose if they fail.
+- Conflict: The force working against what the character wants.
+- Character arc: How a character changes inside from start to end.
+- Want vs need: What the character chases versus what they truly need to change.
+- Three-act structure: Setup, confrontation, resolution: the standard story shape.
+- Hero's journey: A common pattern: call, departure, trials, return home changed.
+- Beat: The smallest unit of story change: one action and reaction.
+- Rising action: The run of growing complications leading to the climax.
+- Midpoint: The center turn where the hero shifts from reacting to acting.
+- Climax: The peak confrontation where the main conflict is decided.
+- Denouement: The short wind-down after the climax that ties off loose ends.
+- Dark night of the soul: The low point after a major loss, right before the final push.
+- Show, don't tell: Let actions and details reveal things instead of stating them.
+- Subtext: Meaning beneath what is said, left for the audience to read.
+- Exposition: Background information the audience needs to follow the story.
+- Info-dump: Exposition delivered in one heavy block that stalls the story.
+- In medias res: Starting in the middle of the action, then filling in the past.
+- Cold open: A scene before the title or intro that grabs attention at once.
+- Point of view: Whose eyes the story is told through, and in which person.
+- Close third person: Third-person narration that stays inside one character's head.
+- Unreliable narrator: A narrator whose account the audience cannot fully trust.
+- Setup and payoff: Planting a detail early so it matters later.
+- Chekhov's gun: Anything prominent early on must come into play later.
+- Foreshadowing: Early hints of what is to come.
+- Callback: A later return to an earlier line or moment, for effect.
+- Reversal: A turn where a situation flips to its opposite.
+- Dramatic irony: The audience knows something a character does not.
+- Pacing: The speed at which the story moves through events.
+- Tension: The audience's sense of uncertainty about what will happen.
+- Cliffhanger: An ending at a moment of unresolved danger or question.
+- Red herring: A false clue that misleads the audience on purpose.
+- MacGuffin: An object everyone chases that matters only because it drives the plot.
+- Deus ex machina: A sudden, unearned outside fix for the story's problem.
+- Frame story: A story that holds another story inside it.
+- Logline: The whole story in one or two sentences: hero, goal, obstacle.
+- Theme: The underlying idea or question the story explores.
+- Ordinary world: The hero's normal life shown before the story disrupts it.

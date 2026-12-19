@@ -1,0 +1,38 @@
+# Marketing
+- Positioning: Where a product sits in buyers' minds compared with alternatives.
+- Value proposition: Clear statement of what the customer gains and why from you.
+- Messaging: The words used to express the positioning to each audience.
+- Messaging hierarchy: Ordered structure of core message, supporting pillars and proof points.
+- Segmentation: Splitting a market into groups with shared needs.
+- Jobs to be done: Seeing demand as the progress a customer "hires" a product to make.
+- Pain point: Specific problem a customer feels strongly enough to pay to solve.
+- Go-to-market: Plan for who to sell to, through which channels, at what price.
+- Product-led growth: Growth driven by the product itself through free use and self-serve upgrades.
+- ABM: Account-based marketing: campaigns aimed at a named list of target companies.
+- Funnel: Stages a buyer moves through, from awareness to purchase.
+- TOFU / MOFU / BOFU: Top, middle and bottom of funnel: content matched to buyer readiness.
+- Conversion rate: Share of people who take the desired action.
+- CTA: Call to action: the one action you ask the reader to take next.
+- Landing page: Page built for one campaign with one goal.
+- Above the fold: Part of a page visible without scrolling.
+- Social proof: Testimonials, logos and numbers showing others already use you.
+- Lead magnet: Free resource offered in exchange for contact details.
+- Lead nurturing: Sending useful content to leads until they are ready to buy.
+- Drip campaign: Automated series of emails sent on a schedule or trigger.
+- Search intent: The goal behind a search query: learn, compare or buy.
+- Retargeting: Showing ads to people who already visited your site or app.
+- Lookalike audience: Ad audience of new people who resemble your existing customers.
+- Frequency cap: Limit on how often one person sees the same ad.
+- CTR: Click-through rate: clicks divided by impressions.
+- CPM: Cost per thousand ad impressions.
+- CPC: Cost per click on an ad.
+- CPA: Cost per acquisition: ad spend divided by conversions.
+- ROAS: Return on ad spend: revenue earned per dollar spent on ads.
+- A/B test: Showing two versions to split traffic to see which performs better.
+- UTM parameters: Tags added to a link to track which campaign sent the visitor.
+- Attribution: Assigning credit for a conversion to the touchpoints that led to it.
+- Multi-touch attribution: Splitting conversion credit across every touchpoint, not just the last.
+- Incrementality: Conversions marketing caused that would not have happened anyway.
+- Holdout group: People deliberately not shown a campaign, to measure its real effect.
+- Share of voice: Your share of all advertising or media mentions in your market.
+- Category creation: Defining a new market category that your product leads.

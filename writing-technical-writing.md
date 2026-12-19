@@ -1,0 +1,40 @@
+# Technical Writing
+- Diátaxis: A framework splitting docs into tutorials, how-to guides, reference and explanation.
+- Tutorial: A lesson that walks a beginner through a task to build skill.
+- How-to guide: Steps to reach one specific goal, for a reader who already knows the basics.
+- Reference: Dry, complete facts to look up, like API fields and options.
+- Explanation: Prose on why things work as they do, for understanding.
+- Quickstart: The shortest path from nothing to a first working result.
+- Procedure: A numbered list of steps, one action per step.
+- Prerequisites: What the reader must have or know before starting.
+- Admonition: A boxed note, tip, caution or warning set apart from the text.
+- Imperative mood: Instructions written as commands: "Run the script."
+- Second person: Addressing the reader as "you".
+- Parallel structure: Listing items in the same grammatical form.
+- Front-loading: Putting the key word or point at the start of a sentence or heading.
+- Scannability: Layout that lets readers find what they need without reading everything.
+- Progressive disclosure: Showing basics first and details only when needed.
+- Minimalism: Writing only what users need to act, cutting the rest.
+- Plain language: Clear wording the intended reader understands on first read.
+- Controlled language: A restricted vocabulary and grammar, like Simplified Technical English.
+- Style guide: The rules for wording, terms and format a doc set follows.
+- Topic-based authoring: Writing self-contained units that can be reused and recombined.
+- Every page is page one: Writing each page so a reader landing from search can use it.
+- Single sourcing: Writing content once and publishing it to many outputs.
+- Content reuse: Pulling one shared snippet into many pages instead of copying it.
+- Conditional text: Content shown only for certain products, versions or audiences.
+- Docs-as-code: Writing docs in plain text with the same tools and review as code.
+- Information architecture: How docs are organized, grouped and navigated.
+- Audience analysis: Working out who reads the doc, what they know and what they need.
+- Code sample: A short, runnable example of how to use something.
+- Placeholder: A stand-in value the reader must replace, like YOUR_API_KEY.
+- API reference: Complete listing of endpoints, parameters, responses and errors.
+- Changelog: A dated list of every change, release by release.
+- Release notes: A reader-facing summary of what changed and why it matters.
+- Migration guide: Steps to move from an old version or system to a new one.
+- Deprecation notice: Warning that a feature will be removed, with what to use instead.
+- Troubleshooting: Symptoms paired with causes and fixes.
+- Known issues: A list of current bugs and their workarounds.
+- Runbook: Step-by-step operating instructions for a routine task or incident.
+- Glossary: A list of defined terms used across the docs.
+- Docs linter: A tool, like Vale, that checks prose against the style guide.

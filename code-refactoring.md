@@ -1,0 +1,35 @@
+# Refactoring
+- Refactoring: Changing code's structure without changing what it does.
+- Code smell: A surface sign that the design may have a deeper problem.
+- Extract function: Move a block of code into its own named function.
+- Inline function: Replace calls to a function with its body, then delete it.
+- Extract variable: Give a part of an expression a name by storing it in a variable.
+- Inline variable: Replace a variable with the expression it holds.
+- Rename: Give a variable, function or type a clearer name everywhere it is used.
+- Move function: Move a function to the module whose data it uses most.
+- Extract class: Split part of a class out into a new class of its own.
+- Introduce parameter object: Group parameters that always travel together into one object.
+- Replace conditional with polymorphism: Swap a type switch for subclasses that each handle one case.
+- Guard clause: An early return that handles an edge case at the top of a function.
+- Decompose conditional: Pull a complex condition and its branches into named functions.
+- Replace magic number with constant: Give an unexplained literal value a name.
+- Pull up method: Move a method shared by subclasses into their parent class.
+- Replace inheritance with delegation: Hold an instance of a class instead of subclassing it.
+- Encapsulate field: Hide direct access to data behind methods.
+- DRY: "Don't repeat yourself": each piece of knowledge lives in one place.
+- Rule of three: Wait until code repeats three times before abstracting it.
+- Dead code: Code that never runs, or whose result is never used.
+- Long method: A function doing too much to understand at a glance.
+- God class: One class that knows and does far too much.
+- Feature envy: A method that uses another class's data more than its own.
+- Primitive obsession: Using raw strings and numbers where a small type would fit.
+- Data clump: Values that always appear together but are never grouped.
+- Shotgun surgery: One change forces small edits in many places.
+- Divergent change: One module gets changed for many unrelated reasons.
+- Speculative generality: Abstractions added for needs that never came.
+- Cyclomatic complexity: The number of independent paths through a function.
+- Characterization test: A test capturing what code does today, before you change it.
+- Parallel change: Add the new form, move callers over, then remove the old one.
+- Branch by abstraction: Put an interface in front of old code, then swap what's behind it.
+- Strangler fig: Replace old code gradually, routing to new code piece by piece.
+- Technical debt: Future cost created by shortcuts taken in the code now.

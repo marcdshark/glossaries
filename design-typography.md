@@ -1,0 +1,42 @@
+# Typography
+- Kerning: Space adjusted between one specific pair of letters.
+- Tracking: Space added evenly across a whole run of letters.
+- Leading: Vertical distance from one line of text to the next; line height.
+- Measure: Length of a line of text, best kept around 45 to 75 characters.
+- Weight: How thick a typeface's strokes are, from thin to black.
+- Type scale: A fixed set of text sizes, each a set ratio larger than the last.
+- Typeface: A family of letter designs; a font is one weight or style of it.
+- Body text: The main reading text, set for long comfortable reading.
+- Display type: Type designed to be used large, for headlines.
+- Pairing: Choosing typefaces that work together, often one for headings, one for body.
+- Serif: Small stroke finishing the ends of a letter's main lines.
+- Sans-serif: A typeface without serifs.
+- Monospace: A typeface where every character takes the same width.
+- Baseline: The invisible line letters sit on.
+- Baseline grid: Evenly spaced lines that all text in a layout sits on.
+- x-height: Height of lowercase letters like x, without the parts that rise or drop.
+- Cap height: Height of capital letters above the baseline.
+- Ascender: Part of a lowercase letter that rises above the x-height, as in h or d.
+- Descender: Part of a letter that drops below the baseline, as in g or p.
+- Tabular figures: Digits all the same width, so numbers line up in columns.
+- Proportional figures: Digits with natural widths, for numbers inside running text.
+- Oldstyle figures: Digits that rise and drop like lowercase letters, to blend into text.
+- Rag: The uneven edge of left- or right-aligned text.
+- Justified: Text spaced out so both edges form straight lines.
+- Rivers: White gaps that line up down a block of justified text.
+- Widow: A paragraph's last line left alone at the top of a new column or page.
+- Orphan: A paragraph's first line left alone at the bottom of a column or page.
+- Runt: A single short word left alone on a paragraph's last line.
+- Hanging punctuation: Quotes and bullets set outside the text edge so letters align.
+- Smart quotes: Curly quotation marks and apostrophes instead of straight ones.
+- En dash: Dash the width of an n, used for ranges like 9–5.
+- Em dash: Long dash the width of an m, used to break off a thought.
+- Ligature: Two or more letters joined into one shape, like fi.
+- Small caps: Capital letters drawn at about lowercase height.
+- Glyph: One drawn shape in a font: a letter, number, mark or symbol.
+- Counter: The enclosed or partly enclosed space inside a letter, like in o or e.
+- Optical size: A version of a typeface tuned to read well at a given size.
+- Variable font: One font file holding a smooth range of weights, widths or other axes.
+- Font stack: A list of fonts tried in order until one is available.
+- FOUT: Flash of fallback text before a web font loads and swaps in.
+- Em: A unit equal to the current font size.

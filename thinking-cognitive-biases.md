@@ -1,0 +1,42 @@
+# Cognitive Biases
+- Confirmation bias: Favoring evidence that supports what you already believe.
+- Anchoring: Leaning too hard on the first number or idea you encounter.
+- Availability heuristic: Judging how likely something is by how easily examples come to mind.
+- Sunk cost fallacy: Sticking with something because of what's already been spent on it.
+- Survivorship bias: Drawing conclusions only from the winners who are still visible.
+- Hindsight bias: Believing after the fact that the outcome was predictable.
+- Overconfidence: Being more certain than your accuracy justifies.
+- Planning fallacy: Underestimating how long and how much a task will take.
+- Dunning-Kruger effect: People with low skill overrating how skilled they are.
+- Framing effect: Choosing differently depending on how the same facts are worded.
+- Loss aversion: Losses feel worse than equal gains feel good.
+- Status quo bias: Preferring that things stay as they are.
+- Base rate neglect: Ignoring how common something is in favor of vivid specifics.
+- Selection bias: Drawing conclusions from a sample that doesn't represent the whole.
+- Motivated reasoning: Reasoning toward the conclusion you want to reach.
+- Halo effect: One good trait coloring your judgment of everything else about someone.
+- Fundamental attribution error: Blaming others' actions on character rather than circumstance.
+- Self-serving bias: Crediting yourself for success and circumstances for failure.
+- Recency bias: Giving the latest events more weight than they deserve.
+- Bandwagon effect: Adopting a belief because many others hold it.
+- Authority bias: Overtrusting the views of people with status or titles.
+- Escalation of commitment: Investing more in a failing course to justify past choices.
+- Narrative fallacy: Forcing random events into a tidy cause-and-effect story.
+- Curse of knowledge: Forgetting what it's like not to know what you know.
+- Optimism bias: Expecting good outcomes more often than they happen.
+- Negativity bias: Bad things weighing more than equally good ones.
+- Endowment effect: Valuing something more simply because you own it.
+- IKEA effect: Overvaluing things you helped build.
+- Not invented here: Rejecting ideas because they came from outside the group.
+- Gambler's fallacy: Thinking past random results change the odds of the next one.
+- Clustering illusion: Seeing meaningful patterns in random data.
+- Conjunction fallacy: Judging a detailed combined event likelier than one of its parts.
+- Illusion of control: Believing you steer outcomes that are mostly chance.
+- Present bias: Overvaluing rewards now against bigger ones later.
+- Zero-risk bias: Preferring to wipe out a small risk over cutting a large one more.
+- Ambiguity aversion: Preferring known odds over unknown ones.
+- Scope insensitivity: Concern that doesn't grow with the size of the problem.
+- Omission bias: Judging harm from acting as worse than equal harm from not acting.
+- Peak-end rule: Judging an experience by its most intense moment and how it ended.
+- Decoy effect: Preferences shifting when a clearly worse third option is added.
+- Bias blind spot: Spotting biases in others but not in yourself.

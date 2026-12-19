@@ -1,0 +1,44 @@
+# Music theory
+- Interval: Distance in pitch between two notes, like a third or a fifth.
+- Scale degree: A note's position in the key, numbered up from the home note.
+- Tonic: Home note of a key, where the music feels at rest.
+- Dominant: Fifth note of the key, or the chord built on it, which pulls back home.
+- Triad: Three-note chord stacked in thirds: root, third and fifth.
+- Seventh chord: Triad with a fourth note added a seventh above the root.
+- Extension: Chord note above the seventh: the 9th, 11th or 13th.
+- Inversion: Chord played with a note other than its root in the bass.
+- Voicing: Which chord notes are played, in which octave and order.
+- Voice leading: How each note of one chord moves to the next, ideally by small steps.
+- Cadence: Chord move that ends a phrase, like V to I.
+- Roman numerals: Chords named by scale degree, so I–IV–V means the same shape in any key.
+- Diatonic: Using only the notes of the current key.
+- Chromatic: Using notes from outside the current key.
+- Mode: Scale made by starting the major scale on another note, like Dorian or Lydian.
+- Relative minor: Minor key with the same notes as a major key, starting a minor third lower.
+- Parallel minor: Minor key that shares the same home note as a major key.
+- Modulation: Changing the home key partway through a piece.
+- Borrowed chord: Chord taken from the parallel key, like a minor iv in a major key.
+- Secondary dominant: Dominant chord of a chord other than the tonic, written like V/V.
+- Leading tone: Seventh note of the scale, a half step below the tonic, pulling up to it.
+- Tritone: Interval of three whole steps; sounds tense and wants to resolve.
+- Resolution: Tense note or chord moving to a stable one.
+- Suspension: Note held over from the last chord that clashes, then steps down to fit.
+- Passing tone: Note outside the chord that links two chord notes by step.
+- Pedal point: Note held or repeated in the bass while chords change above it.
+- Enharmonic: Same pitch spelled two ways, like C♯ and D♭.
+- Circle of fifths: Keys arranged a fifth apart; neighbors differ by one sharp or flat.
+- Transposition: Moving every note up or down by the same interval.
+- Time signature: Beats per bar and which note gets one beat, like 3/4 or 6/8.
+- Downbeat: First beat of a bar, usually the strongest.
+- Pickup: Notes before the first full bar that lead into it; also called anacrusis.
+- Syncopation: Accents placed off the beat or between beats.
+- Swing: Off-beat eighth notes played late, long-short instead of even.
+- Triplet: Three notes played in the time usually taken by two.
+- Polyrhythm: Two different beat groupings played at once, like 3 against 2.
+- Motif: Short melodic or rhythmic idea that is repeated and developed.
+- Sequence: Motif repeated starting on a higher or lower note.
+- Ostinato: Short pattern repeated over and over through a passage.
+- Counterpoint: Independent melodies played together that still fit as harmony.
+- Articulation: How each note starts and ends: staccato, legato, accented.
+- Dynamics: Loudness levels and changes, from pianissimo to fortissimo.
+- Rubato: Tempo pushed and pulled freely for expression.

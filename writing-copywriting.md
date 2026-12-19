@@ -1,0 +1,37 @@
+# Copywriting
+- Value proposition: The core promise of what the customer gets and why it beats the alternatives.
+- Call to action (CTA): The line or button that tells the reader the one next step to take.
+- Hook: The opening line built to stop the reader and pull them into the rest.
+- Benefit: What the customer gains from a feature, in their terms, not the product's.
+- Feature: A fact about what the product has or does.
+- Pain point: A specific problem or frustration the reader already feels.
+- Social proof: Evidence that others use and like it: reviews, logos, numbers, testimonials.
+- Headline: The main line that decides whether anyone reads further.
+- Subhead: The line under the headline that adds the detail it left out.
+- Body copy: The main running text below the headlines.
+- Microcopy: The tiny interface text: button labels, hints, errors, empty states.
+- Above the fold: What shows on screen before the reader scrolls.
+- Unique selling proposition (USP): The one claim only this product can make.
+- Positioning: The place a product claims in the buyer's mind against competitors.
+- Messaging hierarchy: The ranked order of what to say first, second and third.
+- Voice: The brand's fixed personality in words, the same everywhere.
+- Tone: How the voice shifts to suit the moment, reader and channel.
+- Tagline: A short line that sits with the brand name and sums it up.
+- Objection handling: Answering the reader's reasons not to buy before they leave.
+- Risk reversal: Removing the buyer's risk, as with a guarantee or free trial.
+- Urgency: A real reason to act now rather than later, like a deadline.
+- Scarcity: Limited supply or access used as a reason to act.
+- Proof point: A concrete fact or number that backs up a claim.
+- Specificity: Exact numbers and details in place of vague claims, so copy is believed.
+- AIDA: Attention, Interest, Desire, Action: a classic order for persuasive copy.
+- PAS: Problem, Agitate, Solve: name the pain, sharpen it, then offer the fix.
+- Before-after-bridge: Show life now, life after, then the product as the way across.
+- FAB: Features, Advantages, Benefits: turn each feature into what it means for the buyer.
+- Awareness levels: How much the reader already knows of the problem and product; sets the opening.
+- Big idea: The single central concept a whole campaign is built around.
+- Open loop: A question or tease left unanswered so the reader keeps going.
+- Bucket brigade: Short bridging phrases ("Here's the thing:") that keep the reader moving.
+- Reason why: Explaining why an offer exists, which makes it more believable.
+- Price anchoring: Showing a higher number first so the real price feels smaller.
+- Control: In direct response, the current best-performing version new copy must beat.
+- Swipe file: A saved collection of proven ads and copy kept for reference.

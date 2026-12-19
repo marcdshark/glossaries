@@ -1,0 +1,36 @@
+# Cloud
+- Region: Geographic area where a provider runs a group of data centers.
+- Availability zone: Isolated data center group inside a region, with its own power and network.
+- VPC: Private, isolated network you define inside a cloud provider.
+- Subnet: Slice of a VPC's address range, tied to one availability zone.
+- Security group: Stateful firewall rules attached to an instance or network interface.
+- IAM role: Identity with set permissions that a service or user takes on temporarily.
+- Least privilege: Granting only the permissions a task needs, nothing more.
+- Infrastructure as code: Servers and networks defined in versioned files, not clicked in a console.
+- Terraform state: File recording which real resources Terraform manages and their settings.
+- Drift: Gap between the real infrastructure and what the code says it should be.
+- Immutable infrastructure: Servers are replaced, never changed in place, when anything changes.
+- Autoscaling group: Set of identical instances that grows or shrinks with load.
+- Horizontal scaling: Handling more load by adding more machines.
+- Vertical scaling: Handling more load by giving one machine more CPU or memory.
+- Managed service: The provider runs, patches and backs up the software; you just use it.
+- Serverless: Running code without managing servers, billed per request or execution time.
+- Cold start: Extra delay when a serverless function runs on a fresh instance.
+- Object storage: Flat store of files addressed by key, like S3, rather than a disk.
+- Block storage: Network disk attached to one instance, like EBS.
+- Egress: Data leaving the provider's network, usually billed per gigabyte.
+- NAT gateway: Lets private instances reach the internet without being reachable from it.
+- Bastion host: Hardened server that is the single SSH entry point into a private network.
+- Secrets manager: Service that stores, serves and rotates passwords and API keys.
+- KMS: Managed service that creates and guards encryption keys.
+- Spot instance: Spare capacity sold cheap that the provider can take back at short notice.
+- Reserved capacity: Discount in exchange for committing to usage for one or three years.
+- Rightsizing: Matching instance size to actual usage to cut waste.
+- Tagging: Key-value labels on resources, used to track cost and ownership.
+- Ephemeral environment: Short-lived copy of the stack, created for one branch or test.
+- Multi-tenancy: One deployment serving many customers, with their data kept apart.
+- Landing zone: Preconfigured multi-account setup with baseline security and networking.
+- Instance metadata service: Endpoint inside a VM that serves its identity and temporary credentials.
+- Shared responsibility model: Split of security duties between the cloud provider and the customer.
+- Lift and shift: Moving an app to the cloud without redesigning it.
+- FinOps: Practice of tracking and optimizing cloud spending across teams.

@@ -1,0 +1,35 @@
+# Functional Programming
+- Pure function: The same input always gives the same output, with no side effects.
+- Side effect: Anything a function does besides returning a value, like I/O or mutation.
+- Immutability: Data that never changes after it is created.
+- Referential transparency: An expression can be swapped for its value without changing behavior.
+- Higher-order function: A function that takes or returns other functions.
+- First-class function: Functions are values you can store and pass around.
+- Closure: A function that keeps access to variables from where it was defined.
+- Map: Apply a function to each element, giving a new collection.
+- Filter: Keep only the elements that pass a test.
+- Fold: Combine a collection into one value, step by step; also called reduce.
+- Function composition: Chaining functions so each one's output feeds the next.
+- Pipeline: Data passed through a chain of transformations.
+- Currying: Turning a function of many arguments into a chain of one-argument functions.
+- Partial application: Fixing some arguments to get a function of the rest.
+- Point-free style: Defining functions by composing others, without naming arguments.
+- Pattern matching: Branching on the shape of data and pulling out its parts.
+- Algebraic data type: A type built by combining "this and that" and "this or that."
+- Option: A value that is either something or nothing, used instead of null; Maybe.
+- Result: A value that is either a success or an error; Either.
+- Total function: A function that returns a result for every possible input.
+- Tail call: A call made as a function's last step, which can reuse its stack frame.
+- Lazy evaluation: Values are computed only when first needed.
+- Persistent data structure: Updates return a new version and keep the old, sharing parts.
+- Functor: A container you can map a function over.
+- Applicative: A functor that can also apply wrapped functions to wrapped values.
+- Monad: A pattern for chaining steps that carry context, like failure or async.
+- flatMap: Map, then flatten, to chain steps that each return a wrapped value; bind.
+- Monoid: A type with a combine operation and an empty value.
+- Type class: An interface types implement separately, like Eq or Ord.
+- Combinator: A function that builds new functions from existing ones.
+- Lens: A composable getter and setter for a nested field.
+- Effect system: Types that track which side effects a function may perform.
+- Equational reasoning: Proving code correct by substituting equals for equals.
+- Functional core, imperative shell: Pure logic inside, I/O in a thin outer layer.

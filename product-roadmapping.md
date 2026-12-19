@@ -1,0 +1,31 @@
+# Product Roadmapping
+- Now, next, later: A roadmap grouped by time horizon, with no exact dates.
+- Outcome-based roadmap: A roadmap organized by goals or problems, not features.
+- Theme: A group of related work aimed at one goal.
+- Initiative: A large body of work toward a goal, often spanning several teams or quarters.
+- Epic: A large piece of work split into smaller stories.
+- Milestone: A fixed checkpoint, like a launch or a deadline.
+- RICE: Reach times impact times confidence, divided by effort, to rank ideas.
+- MoSCoW: Sorting work into must have, should have, could have and won't have.
+- Value vs. effort matrix: A 2x2 grid ranking work by value and effort; quick wins first.
+- Cost of delay: The value lost for each week something isn't shipped.
+- Weighted shortest job first: Cost of delay divided by job size; do the highest first.
+- Dependency: Work that can't start or finish until other work does.
+- Critical path: The chain of dependent tasks that sets the earliest possible finish.
+- Capacity allocation: Splitting team time across new features, tech debt and bugs.
+- Rolling wave planning: Detailing near-term work and keeping later work rough until it's closer.
+- Appetite: How much time a problem is worth, decided before designing the solution.
+- Shaping: Defining a rough solution and its limits before handing it to a team.
+- Pitch: A written, shaped proposal for a piece of work, put forward for a cycle.
+- Betting table: The meeting that picks which pitches get built next cycle.
+- Cool-down: A short break between cycles for bugs, cleanup and exploring.
+- Fixed time, variable scope: The deadline holds and scope gets cut to fit it.
+- Scope creep: Requirements growing after work has started.
+- Backlog refinement: Regularly clarifying, sizing and reordering items in the backlog.
+- Icebox: Ideas parked indefinitely, outside the active backlog.
+- Definition of done: The agreed checks a piece of work must pass to count as finished.
+- PRD: Product requirements document: the problem, goals and requirements for a feature.
+- Feature parity: Matching the features of a rival or an older version.
+- Public roadmap: A roadmap shared with customers, usually less detailed than the internal one.
+- Sunsetting: The planned removal of a feature, with notice and a path to migrate.
+- Tech debt: Shortcuts in the code that make future changes slower until they're fixed.

@@ -1,0 +1,32 @@
+# Product Discovery
+- Jobs to be done: The progress a customer is trying to make, which they "hire" a product for.
+- Opportunity solution tree: A map from one outcome to customer needs, then solutions, then tests.
+- Outcome: A change in customer behavior that drives results, as opposed to a feature shipped.
+- Opportunity: A customer need, pain or desire that, if met, moves a business outcome.
+- Problem space: The customer's needs and pains, understood before any solution is picked.
+- Solution space: The range of possible answers, explored once the problem is clear.
+- Riskiest assumption: The belief that sinks the idea if it's wrong, so you test it first.
+- Assumption mapping: Ranking beliefs by importance and evidence to choose what to test first.
+- Assumption test: A small experiment on one belief, far cheaper than building the whole idea.
+- Value risk: The risk that customers won't want it or won't pay for it.
+- Usability risk: The risk that users can't figure out how to use it.
+- Feasibility risk: The risk that the team can't build it with its time, skills and tech.
+- Viability risk: The risk that it doesn't work for the business: cost, legal, sales, brand.
+- Hypothesis: A testable statement of what you expect to happen and how you'll know.
+- Success criteria: The result, set before a test runs, that counts as the idea passing.
+- Continuous discovery: The building team talking to customers every week, not once per project.
+- Product trio: The product manager, designer and tech lead doing discovery together.
+- Dual-track agile: Discovery and delivery run side by side by the same team.
+- Prototype: A cheap stand-in for a solution, made to learn before building the real thing.
+- Fake door test: A button for a feature that doesn't exist yet, to measure who clicks it.
+- Smoke test: A landing page or ad that measures demand before anything is built.
+- Wizard of Oz test: A product that looks automated to users but is run by hand behind it.
+- Concierge MVP: Delivering the service by hand to a few customers to learn what they value.
+- Minimum viable product: The smallest thing that tests whether people want the product.
+- Spike: A short, time-boxed technical investigation to answer a feasibility question.
+- Problem-solution fit: Evidence that your solution really solves a problem customers have.
+- Product-market fit: Strong, pulling demand for a product from a well-defined market.
+- Value proposition: The specific benefit a product promises a specific customer.
+- Kano model: Sorting features into basics, performance and delighters by effect on satisfaction.
+- Story mapping: User steps laid out left to right, with the work for each step stacked below.
+- Design sprint: A five-day process from a problem to a prototype tested with real users.

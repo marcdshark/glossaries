@@ -1,0 +1,41 @@
+# Containers
+- Image: Read-only package of an app and its filesystem, used to start containers.
+- Layer: One filesystem change in an image, cached and shared between images.
+- Base image: The image your image starts from, like a minimal OS.
+- Multi-stage build: Building in one stage and copying only the output into a small final image.
+- Distroless image: Image holding only the app and its runtime, with no shell or package manager.
+- Image digest: Hash naming one exact image; unlike a tag, it never moves.
+- Registry: Server that stores and serves container images.
+- Manifest: YAML file declaring the desired state of Kubernetes objects.
+- Pod: Smallest Kubernetes unit: one or more containers sharing network and storage.
+- Deployment: Keeps a set number of identical pods running and rolls out updates.
+- StatefulSet: Like a Deployment, but each pod keeps a stable name and its own storage.
+- DaemonSet: Runs one copy of a pod on every node.
+- CronJob: Runs a pod to completion on a schedule.
+- Service: Stable address that load-balances across a changing set of pods.
+- Ingress: Rules routing outside HTTP traffic to services inside the cluster.
+- Namespace: Named partition of a cluster for grouping and isolating resources.
+- ConfigMap: Non-secret settings passed into pods as files or environment variables.
+- Secret: Object holding sensitive values; only base64-encoded, not encrypted, by default.
+- Resource requests: CPU and memory reserved for a container; the scheduler places pods by them.
+- Resource limits: Ceiling on CPU or memory; CPU gets throttled, memory overuse gets killed.
+- OOMKilled: Container killed for using more memory than its limit.
+- CrashLoopBackOff: Container keeps crashing; Kubernetes waits longer before each restart.
+- Liveness probe: Check that restarts a container when it stops responding.
+- Readiness probe: Check that holds back traffic until a container can serve it.
+- Graceful shutdown: App finishes in-flight work and exits cleanly on SIGTERM before being killed.
+- Node: Machine, physical or virtual, that runs pods.
+- Control plane: Components that store cluster state and decide where pods run.
+- Reconciliation loop: Controller constantly moving actual state toward desired state.
+- Taint: Node marking that keeps pods away, except pods with a matching toleration.
+- Affinity: Rules drawing pods to certain nodes, or near or away from other pods.
+- Horizontal Pod Autoscaler: Adds or removes pods based on CPU or other metrics.
+- PersistentVolumeClaim: A pod's request for durable storage that outlives the pod.
+- Sidecar: Helper container running beside the main one in a pod, like a proxy.
+- Init container: Container that runs to completion before the main containers start.
+- Drain: Moving all pods off a node before maintenance.
+- PodDisruptionBudget: Minimum pods that must stay up during planned disruptions like drains.
+- Helm chart: Package of templated Kubernetes manifests, installed with your values.
+- Operator: Controller that runs a complex app on Kubernetes, encoding its operations know-how.
+- Service mesh: Proxy layer handling traffic, retries and mTLS between services.
+- cgroups: Linux feature capping a process group's CPU and memory; limits rely on it.

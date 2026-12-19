@@ -1,0 +1,39 @@
+# Product Analytics and Metrics
+- Event: One tracked user action, like "Project Created".
+- Event property: A detail stored with an event, like the plan or button clicked.
+- User property: A trait stored on the user, like signup date or company size.
+- Tracking plan: The list of every event and property to log, with names and meanings.
+- Instrumentation: The code that records events from the product.
+- Identity resolution: Merging a user's anonymous and logged-in activity into one profile.
+- Active user: A user who did a meaningful action in the period, defined per product.
+- DAU/MAU: Daily active users over monthly active; a measure of how often people return.
+- Stickiness: How often users come back, often measured as DAU/MAU.
+- L28: A histogram of users by how many of the last 28 days they were active.
+- Cohort: A group of users who share a start point, like signup week.
+- Cohort analysis: Comparing cohorts over time to see whether behavior is getting better.
+- N-day retention: Share of a cohort active on exactly day N after starting.
+- Unbounded retention: Share of a cohort active on day N or any day after.
+- Churn rate: Share of customers or revenue lost in a period.
+- Net revenue retention: Revenue kept from existing customers after expansion, cuts and churn.
+- Gross revenue retention: Revenue kept from existing customers, counting losses only.
+- MRR: Monthly recurring revenue: predictable subscription revenue per month.
+- ARR: Annual recurring revenue: subscription revenue per year.
+- ARPU: Average revenue per user over a period.
+- Funnel analysis: Measuring how many users make it through each step of a flow.
+- Path analysis: The sequences of steps users actually take between two events.
+- Segmentation: Splitting users by trait or behavior to compare groups.
+- Input metric: A lever the team can move directly that drives the main metric.
+- Guardrail metric: A metric watched to make sure a change doesn't cause harm elsewhere.
+- Leading indicator: A metric that moves early and predicts a later result.
+- Lagging indicator: A metric that confirms a result only after it has happened.
+- Vanity metric: A number that looks good but doesn't guide any decision.
+- A/B test: Showing two versions to random groups to see which performs better.
+- Statistical significance: Confidence that a difference is real, not random chance.
+- Confidence interval: The range the true value likely falls in.
+- Minimum detectable effect: The smallest change a test is sized to reliably catch.
+- Sample ratio mismatch: Test groups ending up a different size than planned; a sign of a bug.
+- Novelty effect: A short-lived lift because something is new, not because it's better.
+- Holdout group: Users kept from a change long-term to measure its lasting effect.
+- Feature flag: A switch that turns a feature on or off for chosen users without a deploy.
+- Session replay: A playback of one user's clicks, scrolls and typing on the page.
+- Heatmap: A map of a page colored by where users click, move or scroll.

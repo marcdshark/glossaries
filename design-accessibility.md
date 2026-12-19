@@ -1,0 +1,35 @@
+# Accessibility
+- WCAG: The Web Content Accessibility Guidelines, the standard most laws point to.
+- AA: The WCAG level most products aim for and most laws require.
+- Contrast ratio: Brightness difference between text and background; 4.5:1 for body text.
+- Non-text contrast: Icons, borders and controls need at least 3:1 against their background.
+- Screen reader: Software that reads the screen aloud or to braille, like VoiceOver or NVDA.
+- Assistive technology: Tools people use to access computers, like screen readers or switches.
+- Alt text: A text description of an image, read by screen readers.
+- Decorative image: An image with empty alt text so screen readers skip it.
+- Semantic HTML: Using elements for their meaning, like button or nav, not just looks.
+- ARIA: Attributes that tell assistive technology what an element is and its state.
+- Accessible name: The name assistive technology announces for an element.
+- Landmark: A labeled page region, like main or navigation, users can jump to.
+- Heading structure: Headings in a logical order of levels, used to scan and navigate.
+- Keyboard navigation: Using everything with the keyboard alone, without a mouse.
+- Focus order: The order elements receive focus when pressing Tab.
+- Focus indicator: The visible outline showing which element has keyboard focus.
+- Focus trap: Keeping focus inside an open dialog until it closes.
+- Focus management: Moving focus on purpose when content changes, like opening a dialog.
+- Skip link: A hidden-until-focused link that jumps past navigation to the main content.
+- Roving tabindex: One Tab stop for a group, with arrow keys moving inside it.
+- Live region: An area whose changes screen readers announce without moving focus.
+- Target size: Minimum size of clickable areas, 24 by 24 pixels at WCAG AA.
+- Use of color: Never using color alone to carry meaning.
+- Reduced motion: Respecting the OS setting that asks for less movement.
+- Reflow: Content fits a 320-pixel width without scrolling sideways, at 400% zoom.
+- Text resize: Text can grow to 200% without content breaking.
+- Captions: On-screen text of spoken words and key sounds in a video.
+- Transcript: A full text version of audio or video content.
+- Programmatic label: A form label tied to its field in code, not just placed near it.
+- Error identification: Saying which field has an error and how to fix it, in text.
+- Forced colors: An OS mode that replaces site colors with the user's chosen palette.
+- POUR: Perceivable, operable, understandable, robust: the four WCAG principles.
+- Plain language: Short sentences and common words so more people understand.
+- Cognitive load: How much thinking a task demands of the user.

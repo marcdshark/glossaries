@@ -1,0 +1,37 @@
+# Performance
+- Profiling: Measuring where a program spends its time or memory.
+- Sampling profiler: Checks which code is running at regular intervals to estimate its cost.
+- Flame graph: Chart of stacked call stacks, where wider bars mean more time spent.
+- Hot path: The code that runs most often and dominates run time.
+- Bottleneck: The one slowest part that limits the speed of the whole system.
+- Latency: Time from a request to its response.
+- Throughput: How much work gets done per unit of time.
+- Tail latency: Response time of the slowest requests, like the slowest 1%.
+- p99: The value that 99% of measurements fall under.
+- Big O: How cost grows as the input grows.
+- Benchmark: A repeatable measurement of how fast a piece of code runs.
+- Microbenchmark: A benchmark of one tiny operation, easily misleading.
+- Warm-up: Runs done before measuring, so caches and the JIT settle.
+- Premature optimization: Speeding up code before measuring that it matters.
+- Caching: Storing a result so later requests skip the work.
+- Memoization: Caching a function's result for each set of arguments.
+- Cache hit rate: The share of lookups answered from the cache.
+- Cache invalidation: Deciding when cached data is stale and must be dropped.
+- Cache miss: A lookup the CPU cache can't answer, forcing a slow memory read.
+- Cache locality: Using memory near what was just used, so the CPU cache helps.
+- N+1 query: One query for a list, then one more query for each item.
+- Batching: Grouping many small operations into one to cut overhead.
+- Lazy loading: Loading something only when it is first needed.
+- Debounce: Running an action only after calls have stopped for a set time.
+- Throttle: Running an action at most once per set time interval.
+- Allocation: Requesting memory at runtime; many small ones add up.
+- Garbage collection pause: Time the program stops while the runtime frees memory.
+- Object pool: Reusing objects instead of creating and freeing them again and again.
+- Connection pooling: Reusing open database or network connections.
+- Cold start: Extra delay the first time code runs, before anything is loaded.
+- Vectorization: Doing the same operation on several values in one CPU instruction.
+- SIMD: CPU instructions that apply one operation to many values at once.
+- Branch misprediction: The CPU guesses the wrong side of an if and wastes work.
+- Amdahl's law: Speedup from parallelism is capped by the part that stays serial.
+- Backpressure: Slowing producers down when consumers can't keep up.
+- Performance budget: A set limit, like load time or bundle size, that changes must stay under.

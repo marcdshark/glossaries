@@ -1,0 +1,40 @@
+# Game feel
+- Juice: Extra feedback, like shake, flashes and sound, that makes actions feel punchy.
+- Responsiveness: How quickly and clearly the game reacts to player input.
+- Input latency: Delay between pressing a button and seeing the result.
+- Hitstop: Freezing both fighters for a few frames on impact to sell its weight.
+- Screen shake: Briefly jolting the camera to stress an impact.
+- Trauma: A shake value that decays over time and drives shake strength, often squared.
+- Coyote time: A short window to still jump after running off a ledge.
+- Input buffering: Remembering a press made slightly early and acting on it when allowed.
+- Jump buffer: Input buffering for jump, so pressing just before landing still jumps.
+- Variable jump height: Jump goes higher the longer the button is held.
+- Apex modifier: Lower gravity at the top of a jump for a floaty, controllable peak.
+- Fast fall: Stronger gravity when falling than rising, so jumps feel snappy.
+- Air control: How much the player can steer while in the air.
+- Acceleration: How fast a character reaches top speed after input starts.
+- Deceleration: How fast a character stops after input ends.
+- Corner correction: Nudging the player past a ceiling edge they barely clipped.
+- Easing: A curve that makes motion speed up or slow down instead of moving at one rate.
+- Tween: Code-driven animation of a value from one state to another over time.
+- Squash and stretch: Deforming a shape on impact or motion to show weight and speed.
+- Anticipation: A small wind-up before an action that signals it is coming.
+- Follow-through: Motion that continues and settles after the main action ends.
+- Knockback: Pushing a hit target away from the source of the hit.
+- Recoil: Kick a weapon or player takes back from firing.
+- Hit flash: Briefly tinting a struck sprite or model, often white.
+- Startup frames: Frames between pressing an attack and it being able to hit.
+- Active frames: Frames during which an attack can hit.
+- Recovery frames: Frames after an attack before the player can act again.
+- Animation canceling: Cutting an animation short by starting another action.
+- I-frames: Frames of invincibility, often during a dodge or after taking a hit.
+- Hitbox: The area that deals damage when it touches a target.
+- Hurtbox: The area where a character can be hit.
+- Camera lerp: Camera smoothly catching up to its target instead of snapping.
+- Look-ahead: Camera shifting toward where the player is moving or aiming.
+- Camera dead zone: Region the player can move in without the camera following.
+- Aim assist: Help that nudges or slows aim near targets.
+- Bullet magnetism: Shots bending slightly toward a target that was nearly hit.
+- Haptics: Controller vibration used as feedback.
+- Smear frame: A stretched, blurred frame that shows very fast motion.
+- Game feel: The tactile sense of control from input, response and feedback together.

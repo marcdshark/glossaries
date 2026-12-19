@@ -1,0 +1,39 @@
+# Compilers
+- Lexer: Splits source text into tokens like names, numbers and symbols.
+- Token: The smallest meaningful unit of source code.
+- Parser: Turns tokens into a tree, following the grammar.
+- Grammar: Rules defining which sequences of tokens are valid programs.
+- Abstract syntax tree: A tree of the program's structure, without punctuation details.
+- Recursive descent: A parser with one function for each grammar rule.
+- Semantic analysis: Checking meaning: that names resolve and types fit.
+- Symbol table: A map from each name to what it refers to.
+- Desugaring: Rewriting convenience syntax into simpler core constructs.
+- Front end: The compiler stages that parse and check the source.
+- Back end: The compiler stages that optimize and produce machine code.
+- Intermediate representation: An internal form of the code between source and machine code.
+- Lowering: Translating code into a simpler, lower-level form.
+- Pass: One run over the program doing one analysis or transformation.
+- SSA: A form of code where each variable is assigned exactly once.
+- Control flow graph: A graph of basic blocks and the jumps between them.
+- Basic block: Straight-line code with one way in and one way out.
+- Data flow analysis: Working out facts about values at each point in the program.
+- Constant folding: Computing constant expressions at compile time.
+- Dead code elimination: Removing code whose result is never used.
+- Inlining: Replacing a call with the body of the called function.
+- Loop unrolling: Repeating a loop's body to cut loop overhead.
+- Escape analysis: Finding whether a value outlives its function, to keep it on the stack.
+- Tail call optimization: Reusing the stack frame for a call at the end of a function.
+- Peephole optimization: Improving small windows of neighboring instructions.
+- Monomorphization: Making a separate copy of generic code for each type used.
+- Instruction selection: Choosing machine instructions for each IR operation.
+- Register allocation: Choosing which values live in CPU registers.
+- Code generation: Producing machine code or bytecode.
+- Calling convention: Rules for how functions pass arguments and return values.
+- Name mangling: Encoding extra info, like types, into symbol names for the linker.
+- Linker: Combines compiled pieces into one executable.
+- Bytecode: Compact instructions for a virtual machine to run.
+- Interpreter: Runs code directly, without compiling it to machine code first.
+- JIT compilation: Compiling code to machine code while the program runs.
+- AOT compilation: Compiling code fully before the program runs.
+- Macro: Code that generates code at compile time.
+- Bootstrapping: A compiler that compiles its own source code.

@@ -1,0 +1,31 @@
+# Product Strategy
+- North Star metric: The one metric that best captures the value customers get from the product.
+- Vision: The long-term future the product exists to create.
+- Where to play, how to win: The two core strategy choices: which market, and how to beat rivals there.
+- Strategy kernel: Diagnosis, guiding policy and coherent actions: the parts of a real strategy.
+- Positioning: How the product is framed against alternatives in the buyer's mind.
+- Differentiation: What makes the product meaningfully different from alternatives.
+- Ideal customer profile: The kind of customer who gets the most value and is best to serve.
+- Beachhead market: A narrow first segment to win completely before expanding.
+- Wedge: A narrow first product that gets you in the door for a bigger one later.
+- Adjacency: A nearby market you can reach with the strengths you already have.
+- Total addressable market: Total revenue possible if everyone who could buy did.
+- Serviceable addressable market: The part of the total market your product can actually serve.
+- Moat: A lasting advantage that rivals struggle to copy.
+- Switching costs: The cost or pain a customer faces to leave for a rival.
+- Counter-positioning: A model incumbents can't copy without hurting their own business.
+- Disruptive innovation: A cheaper, simpler product that starts at the low end and moves up.
+- Category creation: Defining a new market instead of competing in an existing one.
+- Blue ocean: A market space with no direct competition, made by offering something new.
+- Five forces: Porter's model of what drives competition and profit in an industry.
+- Wardley map: A map of the parts of a value chain by how mature each is, used to plan moves.
+- Three horizons: Splitting effort between the core business, adjacent bets and new ones.
+- Unit economics: Revenue and cost per customer, showing whether growth makes money.
+- OKRs: Objectives paired with measurable key results, usually set each quarter.
+- Key result: A measurable result that shows whether an objective was met.
+- Bet: An initiative framed as a wager, with an expected payoff and a known risk.
+- Kill criteria: Conditions set in advance under which a project gets stopped.
+- Product principles: Agreed rules the team uses to settle design trade-offs.
+- Non-goals: What the product deliberately won't do, written down.
+- Build, buy or partner: Deciding whether to make a capability, acquire it or get it from someone else.
+- Platform: A product others build on, whose value grows with what they build.

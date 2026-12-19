@@ -1,0 +1,33 @@
+# Agent Orchestration
+- Agent loop: The cycle of model call, tool call, result back, repeated until the task is done.
+- Harness: The code around the model that runs the loop, the tools and the context.
+- Workflow: LLM calls along a fixed path written in code, unlike an agent choosing its own.
+- Subagent: A helper agent started with a fresh context to do one part of the task.
+- Orchestrator-worker: One agent splits the task and hands the parts to worker agents.
+- Fan-out: Sending many subtasks out in parallel at once.
+- Fan-in: Gathering the results of parallel subtasks and merging them into one.
+- Handoff: Passing control, and the context needed, from one agent to another.
+- Routing: Classifying an input and sending it to the agent or prompt built for that case.
+- Plan-and-execute: One step writes a plan; later steps carry out each item of it.
+- Evaluator-optimizer: One model drafts, another critiques, looping until the draft passes.
+- ReAct: A loop that alternates reasoning, acting with a tool, and observing the result.
+- Supervisor: An agent that delegates to others and decides who acts next.
+- Context isolation: Keeping each subagent's reading and tool output out of the main context.
+- Human-in-the-loop: A person approves or steers the agent at set points.
+- Approval gate: A pause where a risky action waits for a human yes before it runs.
+- Stopping condition: The rule that ends the loop: goal met, budget spent or turn cap hit.
+- Max turns: A hard cap on loop iterations so a stuck agent cannot run forever.
+- Parallel tool calls: Several tool calls issued in one turn and run at the same time.
+- Checkpoint: Saved state that lets a run resume or roll back to a known point.
+- Durable execution: Running steps so that after a crash the run resumes at the last done step.
+- Idempotent: Safe to run twice with the same effect, so retries cause no harm.
+- Retry with backoff: Trying a failed call again after waits that grow each time.
+- Sandbox: An isolated environment where the agent can run code without touching the host.
+- Worktree isolation: Giving each parallel coding agent its own git worktree so edits don't clash.
+- Trajectory: The full sequence of an agent's thoughts, tool calls and results in one run.
+- Trace: A logged record of a run's steps, timings and costs, used to debug it.
+- Long-horizon task: A task that takes many steps, often hours, for the agent to finish.
+- Compounding error: Small mistakes at each step adding up over a long run.
+- Shared state: Data that several agents read and write to coordinate their work.
+- Background agent: An agent that runs on its own while you keep working, then reports back.
+- A2A: An open protocol for agents built by different vendors to talk to each other.

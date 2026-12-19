@@ -1,0 +1,40 @@
+# Databases
+- Schema: The defined tables, columns and types of a database.
+- Primary key: The column that uniquely identifies each row.
+- Foreign key: A column that points to a row in another table.
+- Constraint: A rule the database enforces, like unique or not null.
+- Index: A lookup structure that makes queries on a column fast.
+- Composite index: One index over several columns, used in column order.
+- Covering index: An index holding every column a query needs, so the table isn't read.
+- Query plan: The steps the database chooses to run a query.
+- EXPLAIN: Command that shows the query plan the database will use.
+- Full table scan: Reading every row because no index helps.
+- Cardinality: The number of distinct values in a column.
+- Join: Combining rows from tables on matching columns.
+- Normalization: Splitting data into tables so each fact is stored once.
+- Denormalization: Duplicating data on purpose to make reads faster.
+- Transaction: Several operations that succeed or fail together.
+- ACID: Atomic, consistent, isolated, durable: the guarantees of a transaction.
+- Isolation level: How much concurrent transactions see of each other's changes.
+- Serializable: Strictest isolation: as if transactions ran one at a time.
+- Dirty read: Reading another transaction's changes before they are committed.
+- Phantom read: A repeated query returns new rows that another transaction added.
+- Lost update: Two writes race and one silently overwrites the other.
+- Row-level lock: Locking only the rows being changed, not the whole table.
+- Deadlock: Two transactions each wait for a lock the other holds.
+- MVCC: Keeping several versions of a row so readers don't block writers.
+- Migration: A versioned script that changes the schema.
+- Upsert: Insert a row, or update it if it already exists.
+- Soft delete: Marking a row as deleted instead of removing it.
+- N+1 query: One query for a list, then one more query for each item.
+- ORM: A library that maps database rows to objects in code.
+- Connection pool: A set of open database connections reused across requests.
+- CTE: A named subquery defined with WITH at the top of a query.
+- Window function: A calculation across related rows that keeps each row, like a running total.
+- Materialized view: A stored query result that is refreshed instead of recomputed.
+- Write-ahead log: Changes are logged before being applied, so a crash can recover.
+- Replication: Copying data to other servers for safety or to scale reads.
+- Read replica: A copy that serves reads, often slightly behind the primary.
+- Sharding: Splitting data across servers by a key.
+- OLTP: Workloads of many small, fast reads and writes.
+- OLAP: Workloads of large analytical queries over many rows.

@@ -1,0 +1,32 @@
+# Writing for Agents
+- Context pointer: A line in context that names outside material and says when to go read it.
+- Progressive disclosure: Moving detail into separate files the agent loads only when needed.
+- Leading word: One familiar word, reused, that makes the agent recall a whole behavior.
+- Negation: Steering by "don't"; it plants the banned idea and makes it more likely.
+- Positive instruction: Stating the behavior you want instead of the one to avoid.
+- No-op: An instruction the model already follows by default; it costs tokens, changes nothing.
+- Completion criterion: The check that tells the agent a step is truly done.
+- Premature completion: Ending a step too early, pulled ahead by the steps still to come.
+- Legwork: The digging an agent does inside a step, set by how much the criterion demands.
+- Context load: The cost of always-loaded text: tokens and attention spent on every turn.
+- Cognitive load: The human's cost of knowing which docs exist and when to use each.
+- Information hierarchy: Ranking material by how soon the agent needs it: steps first.
+- Steps: The ordered actions the agent performs, as opposed to reference it looks up.
+- Reference: Rules, facts and definitions the agent consults on demand, in no fixed order.
+- Disclosed reference: Reference moved to its own file, reached only through a pointer.
+- Branch: A distinct case a document handles, so different runs take different paths.
+- Co-location: Keeping a concept's definition, rules and caveats together under one heading.
+- Sprawl: A document so long that attention thins, even if every line is still true.
+- Single source of truth: Each meaning lives in one place, so changing it is one edit.
+- Duplication: The same meaning written in two places; costs tokens and drifts apart.
+- Cache: Text restating what the project already shows, like config, that can go stale.
+- Sediment: Stale layers that pile up because adding feels safe and deleting feels risky.
+- Relevance: Whether a line still bears on what the document makes the agent do.
+- Variance: How much the agent's process differs from one run of the same doc to the next.
+- Guardrail: A hard rule that must hold every time, the one place a prohibition earns its line.
+- Context boundary: A hand-off to a fresh context, such as a subagent, that clears what came before.
+- Skill: A folder of instructions an agent loads when its description matches the task.
+- Description: A skill's always-loaded summary line; its wording decides when the skill fires.
+- Frontmatter: The block of fields at the top of a file, such as a skill's name and description.
+- AGENTS.md: A project file of standing instructions that coding agents load every session.
+- Brief: The self-contained task message given to a subagent, its only view of the job.

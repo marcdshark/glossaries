@@ -1,0 +1,36 @@
+# RAG and Retrieval
+- RAG: Retrieval-augmented generation: fetching relevant text and adding it to the prompt.
+- Embedding: A list of numbers that places a text so similar meanings sit close together.
+- Embedding model: The model that turns text into embeddings.
+- Vector store: A database that stores embeddings and finds the nearest ones to a query.
+- Chunking: Splitting documents into pieces small enough to embed and retrieve.
+- Chunk overlap: Repeating some text between neighboring chunks so ideas aren't cut in half.
+- Semantic search: Finding text by meaning rather than by matching words.
+- Lexical search: Finding text by matching exact words.
+- BM25: The standard keyword ranking formula, scoring word matches and their rarity.
+- Hybrid search: Combining keyword and semantic search to get the strengths of both.
+- Reciprocal rank fusion: Merging several ranked lists by summing each item's inverse rank.
+- Reranking: A second pass that reorders retrieved results more precisely.
+- Cross-encoder: A model that reads query and document together to score relevance.
+- Bi-encoder: A model that embeds query and document separately so they can be compared fast.
+- Top-k: The number of best-matching results passed on.
+- Cosine similarity: A score of how closely two embeddings point the same way.
+- Approximate nearest neighbor: Fast search that finds close vectors without checking every one.
+- HNSW: A graph-based index widely used for fast approximate nearest-neighbor search.
+- Metadata filtering: Narrowing results by fields like date, author or source before ranking.
+- Query rewriting: Rephrasing the user's question to retrieve better matches.
+- Query decomposition: Splitting a complex question into sub-queries retrieved separately.
+- HyDE: Embedding a made-up answer to the query and searching with that instead.
+- Multi-hop retrieval: Retrieving in rounds, where each answer shapes the next search.
+- Agentic RAG: An agent deciding when, where and how to search, using retrieval as a tool.
+- Contextual retrieval: Adding a short note on each chunk's place in its document before indexing.
+- Parent document retrieval: Matching on small chunks but returning the larger section around them.
+- GraphRAG: Retrieval over a knowledge graph of entities and their links, built from the corpus.
+- Late interaction: Matching query and document token by token, as ColBERT does.
+- Ingestion pipeline: The steps that load, clean, chunk, embed and index documents.
+- Recall@k: The share of all relevant documents found in the top k results.
+- Precision@k: The share of the top k results that are actually relevant.
+- MRR: Mean reciprocal rank: how high the first relevant result sits, on average.
+- NDCG: A ranking score that rewards relevant results placed near the top.
+- Faithfulness: Whether the answer sticks to what the retrieved text actually says.
+- Citation: Pointing each claim in the answer to the passage that supports it.

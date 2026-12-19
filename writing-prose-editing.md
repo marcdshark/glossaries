@@ -1,0 +1,38 @@
+# Prose Editing
+- Developmental edit: Editing the big picture: structure, argument, gaps and order.
+- Line edit: Editing sentence by sentence for flow, clarity and style.
+- Copyedit: Fixing grammar, spelling, consistency and house style.
+- Proofread: A final pass for remaining typos and layout errors.
+- House style: An organization's fixed choices on spelling, punctuation and format.
+- Style sheet: The editor's running list of choices made for one document.
+- Query: An editor's question to the author, left in the margin.
+- Stet: "Let it stand": undo a marked change.
+- Tightening: Cutting words without losing meaning.
+- Nominalization: A verb turned into a noun ("make a decision" for "decide").
+- Hedge: A word that softens a claim, like "somewhat" or "arguably".
+- Intensifier: A word that props up another, like "very" or "really".
+- Weasel word: A vague word that dodges commitment, like "some say".
+- Redundancy: Saying the same thing twice, as in "future plans".
+- Throat-clearing: Opening words that delay the point.
+- Buried lede: The most important point hidden deep in the text.
+- Expletive construction: A sentence opening with "there is" or "it is" that delays the subject.
+- Dangling modifier: A phrase that modifies a word missing from the sentence.
+- Misplaced modifier: A modifier placed next to the wrong word.
+- Ambiguous antecedent: A pronoun that could refer to more than one thing.
+- Comma splice: Two full sentences joined only by a comma.
+- Run-on sentence: Two full sentences joined with no punctuation or link.
+- Sentence fragment: An incomplete sentence punctuated as a full one.
+- Parallelism: Matching grammatical form across listed or paired items.
+- Given-new order: Starting a sentence with what's known and ending with what's new.
+- Stress position: The end of a sentence, where the reader expects the key point.
+- Topic sentence: The sentence that states what a paragraph is about.
+- Transition: A word or phrase that links one idea to the next.
+- Cadence: The rhythm of sentences as they sound when read.
+- Sentence variety: Mixing sentence lengths and shapes to avoid monotony.
+- Elegant variation: Swapping synonyms for one thing, which confuses the reader.
+- Echo: A word repeated too close to itself by accident.
+- Cliché: A worn-out phrase that no longer carries force.
+- Jargon: Specialist words the reader may not know.
+- Kill your darlings: Cutting passages you love that don't serve the piece.
+- Readability score: A formula, like Flesch-Kincaid, rating how hard text is to read.
+- Serial comma: The comma before "and" in a list of three or more.

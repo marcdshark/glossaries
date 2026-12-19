@@ -1,0 +1,40 @@
+# Cinematography
+- Coverage: All the angles shot of one scene, so the editor has choices.
+- Master shot: One take that covers a whole scene, usually wide.
+- Establishing shot: Wide shot that opens a scene and shows where it takes place.
+- Insert: Close shot of a detail, like a hand or a note, cut into a scene.
+- Over-the-shoulder: Shot past one person's shoulder onto the person they face.
+- Two-shot: Shot that frames two people together.
+- POV shot: Shot that shows what a character sees, from their eyes.
+- Push in: Camera moves slowly toward the subject to build intensity.
+- Dolly: Camera moves on a wheeled cart, toward, away from or beside the subject.
+- Tracking shot: Camera travels with a moving subject, following or beside it.
+- Pan: Camera turns left or right from a fixed point.
+- Tilt: Camera turns up or down from a fixed point.
+- Whip pan: Pan so fast the image smears into a blur.
+- Crane shot: Camera rises or drops on a long arm, often revealing the scene.
+- Handheld: Camera held by the operator, giving a loose, slightly shaky feel.
+- Steadicam: Body-worn stabilizer for smooth moving shots on foot.
+- Gimbal: Motorized mount that keeps the camera steady and level as it moves.
+- Dolly zoom: Camera dollies one way while zooming the other, so the background warps.
+- Long take: Unbroken shot held far longer than usual, often with camera movement.
+- Rack focus: Shifting focus from one subject to another during the shot.
+- Depth of field: Range of distance in the image that looks sharp.
+- Focal length: Lens setting in mm; short is wide-angle, long is telephoto.
+- Lens compression: Long-lens look where the background seems pulled close behind the subject.
+- Anamorphic: Lens that squeezes a wide image onto the sensor; gives oval bokeh and streak flares.
+- Bokeh: Look of the out-of-focus areas, especially blurred points of light.
+- Aspect ratio: Width-to-height shape of the frame, like 16:9 or 2.39:1.
+- Headroom: Space between the top of the subject's head and the frame edge.
+- Lead room: Space left in front of where a subject looks or moves.
+- Rule of thirds: Placing key elements on lines that split the frame into thirds.
+- Negative space: Empty area around the subject that gives it weight or isolation.
+- 180-degree rule: Keep the camera on one side of the action so screen directions stay consistent.
+- Eyeline: Where a character looks; it must match across cuts.
+- Low angle: Camera looks up at the subject, making it seem powerful.
+- High angle: Camera looks down at the subject, making it seem small or weak.
+- Dutch angle: Camera tilted sideways so the horizon slants, signaling unease.
+- Blocking: Planning where actors and camera move during a shot.
+- Parallax: Near objects slide past faster than far ones as the camera moves.
+- Shutter angle: Exposure time per frame, as part of 360°; 180° gives natural motion blur.
+- Overcranking: Shooting at a high frame rate so playback is slow motion.

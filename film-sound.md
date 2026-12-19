@@ -1,0 +1,38 @@
+# Sound
+- Diegetic sound: Sound that exists in the story world, which characters can hear.
+- Non-diegetic sound: Sound only the audience hears, like the score or narration.
+- Foley: Everyday sounds, like footsteps, re-performed in a studio in sync with picture.
+- ADR: Actors re-recording their lines in a studio to replace on-set dialogue.
+- Room tone: Recording of a location's silence, used to fill gaps in dialogue.
+- Ambience: Background sound of a place, like traffic, birds or air hum.
+- Walla: Indistinct crowd chatter used as background.
+- Hard effects: Sounds synced to specific on-screen actions, like a door slam.
+- Sound bridge: Sound that carries over a cut and links two scenes.
+- Pre-lap: The next scene's sound starting before the cut to it.
+- Underscore: Music played quietly beneath dialogue or action.
+- Stinger: Short, sharp musical hit that punctuates a moment.
+- Riser: Sound that climbs in pitch or volume toward a moment.
+- Hit point: Exact moment in picture that music or an effect lines up with.
+- Leitmotif: Recurring musical theme tied to a character, place or idea.
+- Mickey Mousing: Music that mimics on-screen action beat for beat.
+- Sweetening: Adding or layering sounds in post to make audio richer.
+- Stems: Separate submixes of dialogue, music and effects, delivered alongside the mix.
+- Ducking: Lowering one sound, like music, automatically while another, like voice, plays.
+- Compression: Narrowing the gap between loud and quiet parts.
+- Limiter: Hard ceiling that stops audio from going above a set level.
+- EQ: Boosting or cutting specific ranges of frequencies.
+- High-pass filter: Removes frequencies below a set point, like rumble or wind.
+- Reverb: Reflections that make a sound feel like it is in a space.
+- Panning: Placing a sound left or right in the stereo field.
+- Crossfade: One clip fading out as the next fades in, to avoid clicks or jumps.
+- LUFS: Unit of perceived loudness over time, used to hit delivery targets.
+- True peak: Highest level the waveform really reaches, including between samples.
+- Headroom: Gap between the loudest peaks and the point where audio distorts.
+- Clipping: Harsh distortion when a signal goes past the maximum level.
+- Noise floor: Level of background hiss beneath a recording.
+- Plosive: Burst of air from P and B sounds that thumps the mic.
+- Sibilance: Harsh S and SH sounds, tamed with a de-esser.
+- Lavalier: Small mic clipped to clothing near the speaker's chest.
+- Boom: Directional mic on a pole, held just out of frame above the actors.
+- Shotgun mic: Mic with a narrow pickup, aimed straight at the source.
+- Wild track: Sound recorded without picture, for use later in the edit.

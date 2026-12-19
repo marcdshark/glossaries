@@ -1,0 +1,42 @@
+# Animation
+- Keyframe: Frame where a pose or value is set; the software fills in between.
+- Easing: Gradual speed-up or slow-down at the start or end of a motion.
+- Slow in and slow out: More frames near the ends of a move, so it accelerates and settles.
+- Linear: Constant speed from start to end, with no easing; looks mechanical.
+- Cubic-bezier: Four-number curve that defines an easing, as in CSS.
+- Spring: Physics-based motion set by stiffness and damping instead of a fixed duration.
+- Damping: How fast a spring's bounce dies out.
+- Timing: Number of frames an action takes, which sets its speed and weight.
+- Spacing: How far an object moves between frames, which sets acceleration.
+- Stagger: Offsetting start times so several items move one after another.
+- Anticipation: Small move in the opposite direction that sets up the main action.
+- Follow-through: Parts that keep moving after the main body stops.
+- Overlapping action: Different parts moving at slightly different times.
+- Drag: A part trailing behind the motion that leads it.
+- Overshoot: Going past the target before settling back.
+- Settle: Small wobble as a motion comes to rest in its final pose.
+- Squash and stretch: Deforming a shape to show weight and give, while keeping its volume.
+- Arcs: Natural motion travels along curved paths, not straight lines.
+- Secondary action: Smaller action that supports the main one, like a tail swish.
+- Exaggeration: Pushing a pose or motion past realism so it reads clearly.
+- Line of action: Curve through a pose that gives it direction and energy.
+- Twinning: Both sides of a body moving the same way at once, which looks stiff.
+- Pose to pose: Setting the key poses first, then filling in between.
+- Straight ahead: Animating frame by frame in order, for fluid, loose motion.
+- Blocking: First pass with key poses only, to lock timing and staging.
+- Stepped keys: Values jump from key to key with no in-betweens; used for blocking.
+- Breakdown: Pose between two keys that decides how the motion travels.
+- Inbetween: Frames drawn or calculated between keys and breakdowns.
+- Hold: Pose kept still for several frames.
+- Moving hold: Hold with tiny drift, so the character stays alive.
+- Smear frame: Stretched, distorted frame that suggests very fast motion.
+- On twos: Each drawing held for two frames; on ones means a new drawing every frame.
+- Onion skinning: Showing faint previous and next frames while drawing the current one.
+- Graph editor: View of curves showing how each value changes over time.
+- Tangent handles: Handles on a key that shape how the curve eases in and out of it.
+- Cycle: Animation that loops seamlessly, like a walk cycle.
+- Rig: Set of bones and controls used to pose a character.
+- Inverse kinematics: Placing a hand or foot and letting the joints above it follow.
+- Forward kinematics: Rotating each joint in turn, from the root out to the tip.
+- Blend shape: Stored mesh shape mixed in to deform a model, often for faces.
+- Rotoscoping: Tracing over live-action footage frame by frame.

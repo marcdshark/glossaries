@@ -1,0 +1,38 @@
+# Photography
+- Exposure triangle: Aperture, shutter speed and ISO, which together set brightness.
+- Aperture: Size of the lens opening; wider lets in more light and blurs more background.
+- F-stop: Number for aperture size; a lower number means a wider opening.
+- Stop: One doubling or halving of the light.
+- Shutter speed: How long the sensor is exposed, like 1/250 s.
+- ISO: Sensor sensitivity; higher is brighter but noisier.
+- Exposure compensation: Telling the camera to expose brighter or darker than it measures.
+- Metering: How the camera measures light to choose an exposure.
+- Histogram: Graph of how many pixels sit at each brightness level.
+- Bracketing: Shooting the same scene several times at different exposures.
+- Blown highlights: Bright areas lost to pure white, with no detail left.
+- Dynamic range: Span from the darkest to the brightest detail a camera can hold.
+- RAW: Unprocessed sensor file that keeps the most room for editing.
+- White balance: Setting that neutralizes color cast so white looks white.
+- Depth of field: Range of distance in the image that looks sharp.
+- Bokeh: Look of out-of-focus areas, especially blurred points of light.
+- Hyperfocal distance: Focus point that keeps everything from half its distance to infinity sharp.
+- Focal length: Lens setting in mm; short is wide-angle, long is telephoto.
+- Prime lens: Lens with one fixed focal length.
+- Crop factor: How much a smaller sensor narrows the view compared to full frame.
+- Diffraction: Softening caused by stopping down to very small apertures.
+- Vignette: Darkening toward the corners of the frame.
+- Chromatic aberration: Color fringes along high-contrast edges, caused by the lens.
+- Converging verticals: Upright lines leaning together when the camera tilts up.
+- Tilt-shift: Lens that tilts the plane of focus or shifts to keep verticals straight.
+- Focus stacking: Merging shots focused at different distances so everything is sharp.
+- Long exposure: Slow shutter that blurs motion, like silky water or light trails.
+- Panning: Following a moving subject with a slow shutter so the background streaks.
+- Fill flash: Flash used in daylight to lift shadows on the subject.
+- Bounce flash: Flash aimed at a wall or ceiling so its light is softer.
+- Catchlight: Reflection of a light source seen in the subject's eyes.
+- Golden hour: Time after sunrise or before sunset with low, warm light.
+- Leading lines: Lines in the frame that guide the eye to the subject.
+- Negative space: Empty area around the subject that gives it room and weight.
+- Juxtaposition: Placing contrasting elements together in one frame.
+- Decisive moment: Instant when action and composition peak together.
+- Dodging and burning: Lightening and darkening selected parts of an image.

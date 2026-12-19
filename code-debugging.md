@@ -1,0 +1,35 @@
+# Debugging
+- Minimal reproduction: The smallest program or input that still shows the bug.
+- Repro steps: The exact steps that make the bug happen every time.
+- Root cause: The underlying fault, as opposed to the symptom you see.
+- Hypothesis: A specific, testable guess about what causes the bug.
+- Feedback loop: How fast you can try a change and see whether the bug is gone.
+- Stack trace: The chain of function calls that were active when an error happened.
+- Breakpoint: A marker that pauses the program at a line so you can inspect it.
+- Conditional breakpoint: A breakpoint that pauses only when an expression is true.
+- Watchpoint: Pauses the program when a given variable or memory address changes.
+- Step over: Run the current line without going into the functions it calls.
+- Step into: Go inside the function called on the current line.
+- Bisect: Binary search through commits or inputs to find where a bug starts.
+- Fault isolation: Narrowing down which component holds the bug.
+- Regression: Something that used to work and broke after a change.
+- Printf debugging: Adding print statements to see values and which code runs.
+- Logging: Recording messages about what the program does as it runs.
+- Log level: Severity tag on a log line, like debug, info, warn or error.
+- Structured logging: Logs written as key-value data instead of free text.
+- Tracing: Following one request across functions or services, with timings.
+- Instrumentation: Code added to measure or record what the program does.
+- Rubber duck debugging: Explaining the code line by line aloud to find the flaw.
+- Heisenbug: A bug that disappears or changes when you try to observe it.
+- Race condition: The result depends on the timing of things running at the same time.
+- Off-by-one error: A loop or index that goes one step too far or not far enough.
+- Null dereference: Reading through a pointer or reference that points to nothing.
+- Memory leak: Memory that is allocated and never freed, so usage keeps growing.
+- Use-after-free: Accessing memory after it has been freed.
+- Undefined behavior: Code whose result the language spec leaves undefined.
+- Sanitizer: Compiler option that catches memory or threading errors at runtime.
+- Core dump: A saved copy of a crashed program's memory, for later inspection.
+- Symbolication: Turning raw addresses in a crash report into function names and lines.
+- Source map: A file mapping compiled code back to the original source lines.
+- Delta debugging: Automatically shrinking a failing input to a minimal one.
+- Time-travel debugging: Recording a run so you can step backward through it.

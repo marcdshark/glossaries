@@ -1,0 +1,44 @@
+# Lean and Manufacturing
+- Value stream map: A diagram of every step from order to delivery, marking waste and waiting.
+- Muda: Waste: any activity that uses resources but adds no value for the customer.
+- Seven wastes: Overproduction, waiting, transport, overprocessing, inventory, motion, defects.
+- Mura: Unevenness in the work that causes stops and rushes.
+- Muri: Overburdening people or machines beyond what they can handle.
+- Kaizen: Continuous small improvements made by the people who do the work.
+- Pull system: Making only what the next step has asked for.
+- Kanban: A card or board signal that lets new work in only when there's capacity.
+- Just-in-time: Making exactly what's needed, when it's needed, in the amount needed.
+- Work in progress (WIP): Items started but not yet finished.
+- WIP limit: A cap on how many items may be in progress at once.
+- Takt time: The pace of production needed to match customer demand.
+- Cycle time: How long one unit takes to go through a step or process.
+- Lead time: Time from customer request to delivery.
+- Throughput: Units completed per unit of time.
+- Little's law: Average work in progress equals throughput times lead time.
+- Flow efficiency: The share of lead time spent actively working, not waiting.
+- Single-piece flow: Moving items one at a time through steps instead of in batches.
+- Batch size: How many items move together; smaller batches cut waiting and hidden defects.
+- Theory of constraints: Improving a system by finding and relieving its one limiting step.
+- Gemba walk: Going to where the work happens to watch it firsthand.
+- 5 Whys: Asking why repeatedly to trace a problem down to its root cause.
+- Root cause analysis: Finding the underlying cause so a problem doesn't come back.
+- Ishikawa diagram: A fishbone chart grouping a problem's possible causes by category.
+- Poka-yoke: A design that makes a mistake impossible or instantly obvious.
+- Jidoka: Stopping automatically when a defect appears so it can't pass downstream.
+- Andon: A signal any worker can trigger to flag a problem and stop the line.
+- Standard work: The current best way to do a task, written down as the baseline to improve.
+- 5S: Sort, set in order, shine, standardize, sustain: a method for an orderly workplace.
+- PDCA: Plan, do, check, act: a cycle for testing a change before adopting it.
+- A3: A one-page report on a problem, its cause, the fix and the follow-up.
+- SMED: Cutting the changeover time between products down to minutes.
+- Heijunka: Leveling the volume and mix of production to smooth out swings.
+- OEE: Share of planned time a machine makes good parts at full speed.
+- First pass yield: Share of units made right the first time, with no rework.
+- Six Sigma: A method that cuts process variation until defects are extremely rare.
+- DMAIC: Define, measure, analyze, improve, control: the Six Sigma improvement cycle.
+- Statistical process control: Using control charts to tell normal variation from real trouble.
+- Common cause variation: The built-in random variation of a stable process.
+- Special cause variation: Variation from a specific, findable event outside normal behavior.
+- Hoshin kanri: Linking company goals down through every level so efforts align.
+- Spaghetti diagram: A map tracing paths of people or parts to expose wasted movement.
+- Bullwhip effect: Small changes in demand swelling into big swings up a supply chain.

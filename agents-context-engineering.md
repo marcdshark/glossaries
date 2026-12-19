@@ -1,0 +1,29 @@
+# Context Engineering
+- Context window: All the tokens the model sees at once: instructions, history, tools, reply.
+- Context engineering: Choosing what goes into the window at each step, and what stays out.
+- Context rot: Recall and reasoning getting worse as the window fills up.
+- Lost in the middle: Models miss facts placed mid-context more than at the start or end.
+- Effective context length: How far into a long context the model still works well.
+- Attention budget: The limited focus a model spreads across everything in its window.
+- Compaction: Summarizing older history to free space so the run can continue.
+- Truncation: Cutting content, often the oldest, so the rest fits.
+- Tool result clearing: Removing old tool outputs from context once they have been used.
+- Just-in-time retrieval: Holding references like paths or IDs and loading content only when needed.
+- Progressive disclosure: Revealing detail in layers, loading deeper material only when needed.
+- Context isolation: Running work in a subagent so its tokens never reach the main context.
+- Memory: Facts saved outside the window that the agent can load in later sessions.
+- Structured note-taking: The agent writing progress notes to a file to reread after a reset.
+- Scratchpad: A working file or space for intermediate results kept out of the main context.
+- Prompt caching: Reusing a stored prompt prefix so repeated calls are cheaper and faster.
+- Stable prefix: Keeping the start of the prompt unchanged so the cache keeps matching.
+- Cache invalidation: An early change in the prompt that forces everything after it to reprocess.
+- Context poisoning: A wrong fact entering context and getting reused as if true.
+- Context distraction: A long history pulling the model to repeat past actions, not think anew.
+- Context confusion: Irrelevant material in the window steering the answer off course.
+- Context clash: Contradicting pieces of context the model cannot reconcile.
+- Tool loadout: Choosing which tool definitions to load for a task, leaving the rest out.
+- Needle in a haystack: A test that hides one fact in a long context and asks for it back.
+- Recency bias: The model giving extra weight to what came last in the context.
+- Token budget: The tokens you allow for a part of the context or for a whole run.
+- Token counting: Measuring a prompt's size in tokens before sending it.
+- Standing instructions: Always-loaded project guidance, like a CLAUDE.md, read every session.

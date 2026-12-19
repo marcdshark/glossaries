@@ -1,0 +1,44 @@
+# Data Engineering
+- ETL: Extract data, transform it, then load it into the target store.
+- ELT: Load raw data first, then transform it inside the warehouse.
+- Data warehouse: Central database built for analytics queries across the business.
+- Data lake: Cheap storage holding raw files in any format.
+- Lakehouse: Data lake plus table formats that add warehouse features like transactions.
+- DAG: Graph of tasks and their dependencies, run in order with no loops.
+- Orchestrator: Tool that schedules pipeline tasks and runs them in dependency order.
+- Idempotent: Safe to rerun; running it twice gives the same result as once.
+- Backfill: Rerunning a pipeline over past dates to fill or fix history.
+- Incremental load: Processing only rows that are new or changed since the last run.
+- Change data capture: Streaming each row-level change out of a database's log.
+- Upsert: Insert a row, or update it if it already exists.
+- Deduplication: Removing repeated records of the same event.
+- Grain: What one row of a table represents.
+- Fact table: Table of events or measurements, one row per occurrence.
+- Dimension table: Table of descriptive attributes, such as customers or products.
+- Star schema: Central fact table joined to the dimension tables around it.
+- Slowly changing dimension: Dimension whose attributes change over time, with or without history kept.
+- Surrogate key: Made-up ID used as a table's key instead of a business value.
+- Normalization: Splitting data into related tables so nothing is stored twice.
+- Denormalization: Copying data into wide tables so reads need fewer joins.
+- Partitioning: Splitting a table by a key, often date, so queries skip irrelevant parts.
+- Columnar storage: Storing data by column so a query reads only the columns it needs.
+- Parquet: Open, compressed columnar file format, the default for analytics files.
+- Materialized view: Query result saved as a table and refreshed on a schedule or change.
+- Schema evolution: Changing a table's structure without breaking readers or old data.
+- Data contract: Agreed schema and quality rules between a data producer and its users.
+- Data lineage: Map of where each dataset comes from and what depends on it.
+- Data freshness: How long ago the data was last updated.
+- Batch processing: Processing data in scheduled chunks.
+- Stream processing: Processing events continuously as they arrive.
+- Topic: Named, append-only log of messages that producers write and consumers read.
+- Consumer lag: How far a consumer is behind the newest messages.
+- At-least-once delivery: Every message arrives, but some may arrive more than once.
+- Exactly-once semantics: Each event affects the result one time, even after failures and retries.
+- Late-arriving data: Events that show up after their time window was already processed.
+- Watermark: Event-time cutoff that says how late data can arrive and still count.
+- Dead letter queue: Holding place for messages that failed processing.
+- Shuffle: Moving data between machines so rows with the same key land together.
+- Data skew: Uneven spread of data across partitions, so one worker does most of the work.
+- Compaction: Merging many small files into fewer large ones.
+- Time travel: Querying a table as it was at an earlier version or time.
+- Medallion architecture: Bronze, silver, gold layers going from raw to cleaned to business-ready.

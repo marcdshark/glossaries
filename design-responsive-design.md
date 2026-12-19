@@ -1,0 +1,33 @@
+# Responsive Design
+- Breakpoint: A screen width where the layout changes.
+- Mobile-first: Designing for small screens first, then adding for larger ones.
+- Viewport: The visible area of a page in the browser.
+- Media query: A CSS rule that applies styles only when conditions, like width, are met.
+- Container query: Styles that respond to a component's own width, not the screen's.
+- Fluid layout: A layout that stretches smoothly with the screen, using relative sizes.
+- Fixed layout: A layout with set pixel widths that don't change with the screen.
+- Adaptive design: Separate fixed layouts served for a few set screen sizes.
+- Fluid typography: Text size that scales smoothly between a minimum and a maximum.
+- clamp(): A CSS function that sets a value with a minimum, a preferred and a maximum.
+- rem: A unit relative to the root font size, so sizes follow the user's settings.
+- Viewport units: Units relative to screen size, like vw for width and vh for height.
+- Dynamic viewport height: The dvh unit, which adjusts as mobile browser bars show or hide.
+- Flexbox: CSS layout for placing items in one row or column.
+- CSS grid: CSS layout for placing items in rows and columns at once.
+- Intrinsic sizing: Letting content decide its own size, with min-content or max-content.
+- Aspect ratio: Width to height, kept fixed so media doesn't stretch.
+- Responsive images: Serving each screen an image of the right size with srcset.
+- Art direction: Serving a different crop of an image for different screen sizes.
+- Device pixel ratio: How many physical pixels make one CSS pixel, like 2x on retina.
+- Safe area: The part of the screen not covered by notches or rounded corners.
+- Touch target: The tappable area of a control, at least 44 by 44 points on mobile.
+- Pointer media query: Detecting a coarse finger or fine mouse to size controls.
+- Hover media query: Detecting whether the device can hover, to avoid hover-only features.
+- Reflow: Content rearranging to fit narrow screens without scrolling sideways.
+- Column drop: Columns stacking one under another as the screen narrows.
+- Off-canvas: Content kept off screen until opened, like a slide-in menu.
+- Priority+ navigation: Showing as many nav items as fit and putting the rest under More.
+- Layout shift: Content jumping as the page loads, measured as CLS.
+- Viewport meta tag: The HTML tag that makes mobile browsers use the device's real width.
+- Progressive enhancement: Building a base that works everywhere, then adding extras.
+- Content-out: Setting breakpoints where the content breaks, not at device widths.

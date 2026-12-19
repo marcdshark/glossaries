@@ -1,0 +1,40 @@
+# Startups and Fundraising
+- Runway: Months of cash left at the current burn rate.
+- Burn rate: Cash a company loses each month, after revenue.
+- Pre-money valuation: What the company is worth just before the new money comes in.
+- Post-money valuation: Pre-money valuation plus the new money invested.
+- Dilution: Drop in existing owners' percentage when new shares are issued.
+- Cap table: Ledger of who owns which shares, options and convertibles.
+- Fully diluted: Share count as if every option, warrant and convertible became shares.
+- SAFE: Agreement giving an investor future shares at the next priced round; not a loan.
+- Convertible note: Loan that turns into shares at the next priced round.
+- Valuation cap: Highest valuation at which a SAFE or note converts into shares.
+- Discount: Price cut a SAFE or note holder gets versus new investors when converting.
+- Priced round: Round where investors buy shares at a set price per share.
+- Term sheet: Non-binding summary of a deal's key terms, before the legal documents.
+- Lead investor: Investor who sets the round's terms and usually writes the biggest check.
+- Due diligence: Investor's check of a company's finances, legal status and claims.
+- Data room: Shared folder of company documents investors review during diligence.
+- Liquidation preference: Investors' right to get their money back first in a sale or shutdown.
+- Participating preferred: Shares that take their money back first, then also share the rest.
+- Pro rata rights: Right to invest in later rounds to keep one's ownership percentage.
+- Anti-dilution provision: Clause that reprices investor shares if a later round is cheaper.
+- Protective provisions: Investor veto rights over major company decisions.
+- Drag-along rights: Right of majority holders to force the minority to join a sale.
+- Information rights: Investor right to receive regular financial reports.
+- Option pool: Shares set aside to grant employees as stock options.
+- Option pool shuffle: Counting a new option pool in the pre-money, so founders bear its dilution.
+- Vesting: Earning one's shares gradually over time, often four years.
+- Cliff: First period, often one year, before any shares vest.
+- 409A valuation: Independent valuation of common stock used to price US employee options.
+- Down round: Round priced at a lower valuation than the previous one.
+- Bridge round: Small round to extend runway until the next main raise.
+- Secondary: Sale of existing shares to new buyers; no new money goes to the company.
+- Product-market fit: Point where a clear market wants the product and pulls it from you.
+- Traction: Evidence of demand: revenue, users, growth or retention.
+- MVP: Smallest product that tests a key assumption with real users.
+- Default alive: On current growth and burn, reaches profit before the cash runs out.
+- Pivot: Change of strategy that keeps what the team has learned.
+- TAM: Total revenue available if every possible customer bought.
+- SAM: Part of the total market your product can actually serve.
+- SOM: Part of the servable market you can realistically win soon.

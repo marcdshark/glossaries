@@ -1,0 +1,39 @@
+# API Design
+- Endpoint: A URL and HTTP method that clients call.
+- Resource: A thing the API exposes, like a user or an order, with its own URL.
+- REST: API style built on resources, URLs and the standard HTTP methods.
+- RPC: Calling a function on a remote server as if it were local.
+- Contract: The agreed shape and behavior between an API and its clients.
+- Schema: A formal description of the shape of requests and responses.
+- OpenAPI: Standard file format describing an HTTP API so machines can read it.
+- Status code: Three-digit HTTP number saying how a request went.
+- Problem details: Standard JSON format for HTTP error responses.
+- Idempotent: Calling it several times has the same effect as calling it once.
+- Idempotency key: A client-sent ID that lets the server ignore repeated requests.
+- Safe method: An HTTP method that only reads, like GET.
+- Partial update: Changing only some fields of a resource, as with PATCH.
+- Pagination: Returning a large list in pages.
+- Cursor pagination: Paging by an opaque marker for the last item, not by page number.
+- Sparse fieldset: The client lists which fields it wants returned.
+- Overfetching: Getting more data than the client needs.
+- Rate limiting: Capping how many requests a client can make per time window.
+- Versioning: Letting old clients keep working while the API changes.
+- Breaking change: A change that makes existing clients fail.
+- Backward compatible: A new version that still works for old clients.
+- Deprecation: Marking something as going away, with a timeline.
+- Hyrum's law: With enough users, every visible behavior gets depended on.
+- ETag: A version tag for a resource, used for caching and safe updates.
+- Conditional request: A request sent with an ETag so unchanged data isn't sent again.
+- Optimistic concurrency: An update fails if the resource changed since it was read.
+- Long-running operation: A request that returns a job to poll instead of the result.
+- Webhook: The server calls the client's URL when an event happens.
+- Content negotiation: Client and server agree on a format, like JSON, through headers.
+- Authentication: Proving who the caller is.
+- Authorization: Deciding what the caller is allowed to do.
+- OAuth: Standard for giving an app limited access without sharing a password.
+- API key: A secret token that identifies the calling app.
+- GraphQL: Query language where clients ask for exactly the fields they need.
+- gRPC: RPC framework using Protocol Buffers over HTTP/2.
+- Fluent interface: Methods that chain, each one returning the object.
+- Principle of least astonishment: The API behaves the way callers expect it to.
+- Pit of success: An API where the easiest way to use it is the correct way.

@@ -1,0 +1,36 @@
+# Formal Verification
+- Specification: A precise, mathematical statement of what a system must do.
+- Invariant: A property that must stay true in every state.
+- Precondition: What must be true before a function runs.
+- Postcondition: What a function guarantees once it returns.
+- Loop invariant: A property that holds before and after every pass of a loop.
+- Design by contract: Functions declare pre- and postconditions that get checked.
+- Safety property: A claim that something bad never happens.
+- Liveness property: A claim that something good eventually happens.
+- Fairness: An assumption that a process ready to run eventually gets to.
+- Counterexample: A concrete run showing exactly how a property is broken.
+- Model checking: Exploring every reachable state to check that a property holds.
+- State space explosion: The number of states grows too fast to explore them all.
+- Bounded model checking: Checking all behaviors, but only up to a fixed number of steps.
+- TLA+: A language for specifying and model checking concurrent and distributed systems.
+- Temporal logic: Logic for statements about how states change over time.
+- Linearizability: Each concurrent operation seems to take effect at one single instant.
+- Refinement: Showing that a detailed design correctly implements an abstract one.
+- Proof assistant: Interactive tool for writing machine-checked proofs, like Lean or Coq.
+- Tactic: A command in a proof assistant that moves a proof one step forward.
+- Lemma: A helper fact proved once and reused in bigger proofs.
+- Proof obligation: A statement the tool requires you to prove.
+- Verification condition: A logic formula that, once proved, shows the code is correct.
+- SMT solver: Tool that checks logic formulas over numbers, arrays and more automatically.
+- SAT solver: Tool that finds values making a true/false formula true, or proves none exist.
+- Hoare triple: {P} C {Q}: if P holds before C runs, Q holds after.
+- Weakest precondition: The least you must assume before code runs to get a given result.
+- Ranking function: A value that shrinks on every step, proving a loop ends.
+- Ghost code: Code that exists only for the proof and is erased at runtime.
+- Refinement type: A type with a logic condition attached, like "int greater than zero."
+- Separation logic: Logic for reasoning about programs that use pointers and heap memory.
+- Symbolic execution: Running code on symbolic values to cover many inputs at once.
+- Abstract interpretation: Analyzing code over simplified values to prove properties.
+- Static analysis: Checking code for properties without running it.
+- Soundness: The tool never claims a property holds when it doesn't.
+- Completeness: The tool can prove every property that does hold.

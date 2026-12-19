@@ -1,0 +1,33 @@
+# Negotiation
+- BATNA: Best alternative to a negotiated agreement: what you do if talks fail.
+- Reservation price: Worst deal you will accept before walking away.
+- Target point: Most ambitious outcome you realistically aim for.
+- ZOPA: Zone of possible agreement: the range where both sides' limits overlap.
+- Anchoring: Naming the first number to pull the final deal toward it.
+- Position: The demand a side states openly.
+- Interests: The underlying needs that make a side want its stated position.
+- Distributive negotiation: Splitting a fixed amount, where one side's gain is the other's loss.
+- Integrative negotiation: Creating value by trading on issues each side values differently.
+- Logrolling: Trading concessions on issues each side cares less about.
+- Concession: Something given up to move toward a deal.
+- Concession pattern: Shrinking size and pace of concessions, signaling you near your limit.
+- Conditional offer: Offer phrased "if you do X, then we'll do Y", so nothing is given free.
+- Package deal: Negotiating all issues together instead of settling them one by one.
+- MESO: Multiple equivalent simultaneous offers: several packages of equal value to you.
+- Contingent agreement: Deal whose terms depend on a future outcome both sides predict differently.
+- Bracketing: Opening so that your target sits midway between your offer and theirs.
+- Framing: Presenting the same offer as a gain or a loss to shift how it is judged.
+- Objective criteria: Independent standards, like market prices, used to settle terms fairly.
+- Principled negotiation: Harvard method: separate people from problem, focus on interests.
+- Pareto-efficient: Deal where no side can gain more without the other losing.
+- Leverage: Power that comes from what the other side needs or fears losing.
+- Higher authority: Claiming an absent person must approve, to gain time or room.
+- Exploding offer: Offer that expires soon, to force a fast decision.
+- Nibble: Small extra request made once the deal is nearly closed.
+- Flinch: Visible shock at an offer, to signal it is unacceptable.
+- Bogey: Pretending an issue matters to you, so you can trade it away later.
+- Split the difference: Settling at the midpoint between two offers.
+- Tactical empathy: Showing you understand the other side's view, to lower their guard.
+- Mirroring: Repeating the last few words they said, to draw them out.
+- Labeling: Naming the other side's emotion aloud: "It seems like...".
+- Calibrated question: Open "how" or "what" question that gets them solving your problem.

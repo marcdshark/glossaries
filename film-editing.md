@@ -1,0 +1,38 @@
+# Editing
+- Cut: Instant switch from one shot to the next.
+- J-cut: Next shot's sound starts before its picture appears.
+- L-cut: Current shot's sound carries on over the next shot's picture.
+- Match cut: Cut joining two shots through a shared shape, motion or idea.
+- Match on action: Cut in the middle of a movement so it flows across the two shots.
+- Jump cut: Cut within one continuous shot, so the subject jumps forward in time.
+- Smash cut: Abrupt cut to a jarringly different moment, often for shock or comedy.
+- Cutaway: Brief shot of something else before returning to the main action.
+- Cross-cutting: Alternating between actions happening at the same time in different places.
+- Reaction shot: Shot of a character responding to what was said or done.
+- B-roll: Supporting footage laid over the main footage, like an interview.
+- Montage: Run of short shots that compresses time or builds an idea.
+- Dissolve: One shot gradually blends into the next.
+- Fade to black: Image gradually darkens to black, often ending a scene.
+- Wipe: Transition where the new shot sweeps across the old one along an edge.
+- Pacing: Speed the edit feels, set by how long shots are held.
+- Cutting on the beat: Placing cuts in time with the music's rhythm.
+- Continuity editing: Cutting so time and space flow smoothly and cuts go unnoticed.
+- Kuleshov effect: Viewers read meaning into a shot from the shot placed next to it.
+- In point: Marked start of the part of a clip to use.
+- Out point: Marked end of the part of a clip to use.
+- Three-point edit: Placing a clip by setting three of its four in and out points.
+- Trim: Changing where a clip starts or ends.
+- Ripple edit: Trim that shifts every later clip so no gap opens or closes.
+- Roll edit: Moving a cut point, so one clip shortens as its neighbor lengthens.
+- Slip edit: Changing which part of a clip plays without moving it or changing its length.
+- Slide edit: Moving a clip along the timeline while its neighbors adjust to fit.
+- Handles: Extra frames kept beyond a clip's in and out points, for later adjustment.
+- Freeze frame: One frame held on screen as a still.
+- Speed ramp: Smoothly changing playback speed within a single clip.
+- Assembly cut: First rough string of all scenes in script order.
+- Rough cut: Early version with the structure in place but timing unpolished.
+- Fine cut: Version with timing refined, just before picture lock.
+- Picture lock: Point when the edit is final and no more timing changes are made.
+- Proxy: Low-resolution copy of footage edited in place of the heavy originals.
+- Conform: Rebuilding the edit with full-quality originals after editing proxies.
+- EDL: Edit decision list; text list of every cut, used to move an edit between systems.

@@ -1,0 +1,39 @@
+# CI/CD
+- Pipeline: Ordered stages that build, test and deploy each change.
+- Continuous integration: Merging small changes often, each one built and tested automatically.
+- Continuous delivery: Every change is kept releasable; a person chooses when to deploy.
+- Continuous deployment: Every change that passes the pipeline goes to production automatically.
+- Trunk-based development: Everyone merges small changes into main often, with no long branches.
+- Build artifact: Packaged output of a build, like a binary or image, deployed as is.
+- Artifact promotion: Moving the same tested build through each environment, never rebuilding it.
+- Artifact registry: Versioned store for built packages and images.
+- Pipeline as code: Pipeline defined in a file in the repo, versioned with the code.
+- Runner: Machine that executes CI jobs.
+- Matrix build: Running the same job across many versions or platforms in parallel.
+- Build cache: Reusing outputs from earlier builds to skip unchanged work.
+- Required status check: CI result that must pass before a pull request can merge.
+- Merge queue: Tests pull requests against the latest main in order, so main never breaks.
+- Flaky test: Test that passes or fails at random on the same code.
+- Smoke test: Quick check that a fresh deploy starts and its main paths respond.
+- Preview environment: Temporary deploy of one pull request for review.
+- Deployment gate: Check that must pass before the pipeline moves on, such as an approval.
+- Feature flag: Switch that turns code on or off at runtime, without a deploy.
+- Dark launch: Shipping code to production hidden from users, to test it under real load.
+- Blue-green deployment: Two identical environments; traffic switches from old to new at once.
+- Canary release: Sending a small share of traffic to the new version first.
+- Rolling deployment: Replacing instances with the new version a few at a time.
+- Progressive delivery: Widening a release in steps, with automatic checks at each step.
+- Rollback: Returning to the previous version after a bad deploy.
+- Roll forward: Fixing a bad deploy by shipping a new fix instead of reverting.
+- GitOps: Git holds the desired state; an agent keeps the cluster matching it.
+- Database migration: Versioned script that changes the schema, run as part of a deploy.
+- Expand and contract: Changing a schema in compatible steps: add new, move over, remove old.
+- Lockfile: File pinning every dependency to an exact version for repeatable installs.
+- Hermetic build: Build that depends only on declared inputs, never the network or host.
+- Reproducible build: Same source always produces a bit-for-bit identical output.
+- Semantic versioning: MAJOR.MINOR.PATCH numbers signaling breaking changes, features and fixes.
+- OIDC federation: CI job trades a short-lived token for cloud credentials, with no stored keys.
+- SBOM: List of every component and dependency inside a build.
+- Shift left: Running tests and security checks earlier in the development process.
+- Change freeze: Period when no deploys are allowed, such as over a holiday.
+- DORA metrics: Deploy frequency, lead time, change failure rate and time to restore.

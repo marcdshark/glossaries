@@ -1,0 +1,30 @@
+# Prompting
+- System prompt: Instructions set before the conversation that frame every reply.
+- Few-shot prompting: Showing a few worked examples in the prompt so the model copies the pattern.
+- Zero-shot prompting: Asking with an instruction alone, no examples.
+- Chain of thought: Having the model reason step by step before it gives the answer.
+- Role prompting: Telling the model who to be, such as "You are a tax lawyer."
+- Prefill: Writing the first words of the model's reply so it continues from there.
+- XML tags: Tags that fence off parts of a prompt, like keeping documents apart from instructions.
+- Delimiter: Any marker, like tags or triple quotes, that separates sections of a prompt.
+- Structured output: Making the reply follow a fixed format or schema, such as JSON.
+- Prompt template: A reusable prompt with slots filled in at run time.
+- Prompt chaining: Splitting a task into prompts where each output feeds the next.
+- Decomposition: Breaking a hard problem into smaller sub-questions answered one by one.
+- Self-consistency: Sampling several answers and keeping the one most of them agree on.
+- Self-critique: Having the model review its own draft and then fix it.
+- Grounding: Tying the answer to supplied sources instead of the model's memory.
+- Hallucination: A confident statement the model made up.
+- Sycophancy: The model agreeing with the user instead of saying what is true.
+- Instruction hierarchy: The order in which instructions win: system, then user, then tool output.
+- Prompt injection: Text hidden in data that tries to pass itself off as instructions.
+- Jailbreak: A prompt crafted to get the model past its safety rules.
+- Refusal: The model declining to do what was asked.
+- Extended thinking: Letting the model reason privately, within a token budget, before answering.
+- Temperature: A setting for randomness; low gives steady answers, high gives varied ones.
+- Stop sequence: A string that ends generation as soon as the model writes it.
+- Max tokens: The cap on how long the model's reply can be.
+- Prompt sensitivity: Output that swings with small, meaningless changes in wording.
+- Meta-prompting: Using a model to write or improve a prompt.
+- Tree of thoughts: Exploring several reasoning paths at once and dropping the weak ones.
+- Persona drift: The model slowly losing its assigned role over a long conversation.

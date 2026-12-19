@@ -1,0 +1,37 @@
+# Motion
+- Easing: How speed changes over an animation, instead of moving at one constant pace.
+- Ease-out: Starts fast and slows to a stop; the default for things entering.
+- Ease-in: Starts slow and speeds up; used for things leaving.
+- Ease-in-out: Slow at both ends, fast in the middle; for moves within the screen.
+- Linear: Constant speed from start to end; feels mechanical outside spinners and fades.
+- Duration: How long an animation lasts, usually 150 to 400 ms in interfaces.
+- Delay: Wait before an animation starts.
+- Stagger: Starting a set of items one after another with a small offset.
+- Cubic bezier: A curve, set by four numbers, that defines a custom easing.
+- Spring: Motion driven by physics instead of a fixed duration, so it settles naturally.
+- Stiffness: How strongly a spring pulls toward its target; higher is snappier.
+- Damping: How quickly a spring's bounce dies out; lower means more bounce.
+- Overshoot: Going slightly past the target before settling back.
+- Anticipation: A small move in the opposite direction before the main move.
+- Follow-through: Parts that keep moving briefly after the main motion stops.
+- Squash and stretch: Deforming a shape as it moves to suggest weight and speed.
+- Keyframe: A point in time where a property's value is set; frames between are filled in.
+- Interpolation: Filling in the values between two keyframes.
+- Transition: Animation between two states, like hidden and shown.
+- Enter and exit: The animations as an element appears and disappears.
+- Fade: Animating opacity in or out.
+- Crossfade: One element fading out while another fades in, in the same place.
+- Shared element transition: One element moving and morphing to link two screens.
+- Morph: One shape smoothly changing into another.
+- Choreography: Ordering several animations so they read as one clear sequence.
+- Transform origin: The point an element scales or rotates around.
+- Parallax: Layers moving at different speeds while scrolling to suggest depth.
+- Scroll-driven animation: Animation whose progress follows the scroll position.
+- Scrubbing: Moving through an animation by dragging, forward or back.
+- Interruptible: An animation that can be reversed or redirected midway without a jump.
+- Reduced motion: An OS setting asking apps to cut or soften movement.
+- Jank: Stutter from dropped frames when an animation cannot keep up.
+- Frame rate: How many frames are drawn per second, usually 60 or 120.
+- Compositing: Animating only transform and opacity, so the GPU moves it smoothly.
+- FLIP: Measure first and last positions, then animate the difference with transforms.
+- Loop: An animation that repeats, either restarting or playing back and forth.

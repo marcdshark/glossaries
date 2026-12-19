@@ -1,0 +1,36 @@
+# Brand
+- Brand identity: Visible elements of a brand: name, logo, colors, type and voice.
+- Brand image: How people actually perceive the brand.
+- Brand positioning: The distinct place a brand aims to hold in customers' minds.
+- Brand promise: The experience a brand commits to deliver every time.
+- Brand essence: The single core idea a brand stands for, in a few words.
+- Brand pillars: The few core themes every brand message supports.
+- Brand personality: Human traits people attribute to a brand.
+- Brand archetype: One of 12 character types, like Hero or Sage, used to shape a brand.
+- Brand voice: A brand's consistent personality in words.
+- Tone of voice: How the voice shifts by context while staying recognizable.
+- Brand guidelines: Rulebook for using the logo, colors, type and voice.
+- Wordmark: Logo made only of the name, set in styled type.
+- Logomark: Logo symbol that works without the name.
+- Lockup: Fixed arrangement of symbol and name used together.
+- Clear space: Minimum empty area kept around a logo.
+- Mood board: Collage of images that sets a brand's intended look and feel.
+- Distinctive brand assets: Colors, shapes or sounds so tied to a brand they signal it alone.
+- Brand touchpoint: Any place where people encounter the brand.
+- Brand consistency: Same look, voice and promise at every touchpoint.
+- Brand equity: Value a brand name adds beyond the product itself.
+- Mental availability: How easily a brand comes to mind when people are ready to buy.
+- Category entry points: Situations or needs that lead buyers to think of a category.
+- Unaided awareness: Share of people who name your brand without being prompted.
+- Brand lift: Rise in awareness or preference a campaign causes, measured against a control.
+- Share of search: Brand's share of searches in its category, a proxy for market share.
+- Brand architecture: How a company's brands and sub-brands relate to each other.
+- Branded house: One master brand across all products, as with Google.
+- House of brands: Separate standalone brands under one parent, as with P&G.
+- Endorsed brand: Sub-brand visibly backed by its parent, like Courtyard by Marriott.
+- Brand extension: Using an existing brand name to enter a new category.
+- Brand dilution: Weakening of a brand through overextension or inconsistent use.
+- Co-branding: Two brands presenting one product or campaign together.
+- Brand refresh: Updating a brand's look while keeping its core identity.
+- Rebrand: Changing a brand's name, identity or positioning at its core.
+- Trademark clearance: Checking a name is legally free to register and use.
