@@ -34,6 +34,7 @@
 - Echo: A word repeated too close to itself by accident.
 - Cliché: A worn-out phrase that no longer carries force.
 - Jargon: Specialist words the reader may not know.
+- Register: The variety of language a setting calls for, like a surgeon's or a lawyer's.
 - Kill your darlings: Cutting passages you love that don't serve the piece.
 - Readability score: A formula, like Flesch-Kincaid, rating how hard text is to read.
 - Serial comma: The comma before "and" in a list of three or more.

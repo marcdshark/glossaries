@@ -3,6 +3,8 @@
 - Few-shot prompting: Showing a few worked examples in the prompt so the model copies the pattern.
 - Zero-shot prompting: Asking with an instruction alone, no examples.
 - In-context learning: The model picking up a task from the prompt alone, with no weight updates.
+- Priming: Words early in the context that pull the model toward a domain, style or behavior.
+- Conditioning: The model's output depends on all its context; every word shifts what comes next.
 - Chain of thought: Having the model reason step by step before it gives the answer.
 - Role prompting: Telling the model who to be, such as a tax lawyer or a security reviewer.
 - Prefill: Writing the first words of the model's reply so it continues from there.

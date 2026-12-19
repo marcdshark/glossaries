@@ -6,6 +6,7 @@
 - Attention: How each token weighs every earlier token to decide what matters to it.
 - Autoregressive: Generating one token at a time, each based on all tokens before it.
 - Next-token prediction: The training goal: guess the next token given all before it.
+- Latent space: The model's internal map of meaning, where related concepts sit close together.
 - Logits: The raw scores the model gives every possible next token.
 - Softmax: The function that turns logits into probabilities that sum to one.
 - Logprobs: The log probabilities of tokens, a window into how sure the model was.
@@ -40,3 +41,4 @@
 - Speculative decoding: A small model drafts tokens and the big model checks them in one pass.
 - Knowledge cutoff: The date after which the model saw no training data.
 - Scaling laws: The predictable gains in loss as model size, data and compute grow.
+- Activation steering: Adding a vector to the model's internal activations to shift its behavior.
