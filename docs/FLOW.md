@@ -1,6 +1,6 @@
 # User flow
 
-Status: draft, being settled in the grilling session. Where this differs from issue #1, this file is newer.
+Status: flow agreed on 2026-12-22. Branding is still open. Where this differs from issue #1, this file is newer.
 
 ## The idea
 
@@ -49,7 +49,7 @@ How see-through and how fast are tuned by eye in the running app.
 Switching must take as few clicks as possible, and the app you are dictating to keeps focus.
 
 - **One click:** a small row at the top holds the glossaries you used recently. It fills itself.
-- **No click (proposed):** swipe sideways with two fingers on the panel to move to the next one.
+- **No click:** swipe sideways with two fingers on the panel to move to the next one.
 - **Everything else:** open the full list, grouped by area.
 
 Before designing this, study how the best current apps handle quick switching.
@@ -94,7 +94,7 @@ It listens for the key you chose in setup. It works with any dictation app and n
 
 ## Look
 
-Liquid Glass where macOS has it (26 and later). Older versions get the standard macOS blur, with the same layout and behavior.
+Liquid Glass where macOS has it (26 and later). Older versions, back to macOS 14, get the standard macOS blur, with the same layout and behavior.
 
 ## Changed from issue #1
 
@@ -108,5 +108,4 @@ Liquid Glass where macOS has it (26 and later). Older versions get the standard 
 
 ## Open questions
 
-- What is the oldest macOS version we support? Proposed: macOS 14.
 - Name and personality. The ghost is a word we like for the fading; whether it belongs in the brand is decided in the branding step, and the first instinct is no.
