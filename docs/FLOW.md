@@ -1,0 +1,87 @@
+# User flow
+
+Status: draft, being settled in the grilling session. Where this differs from issue #1, this file is newer.
+
+## The idea
+
+An exam where you may bring your notes. While you dictate to an AI, a glass panel shows the glossary for your topic, so you say the expert's word instead of describing it. It does not record, transcribe or use AI. It shows Markdown files at the right moment.
+
+The test for every decision: can you find the right word in about a second, mid-sentence, without the panel getting in your way?
+
+## Rules
+
+1. **You keep working while you talk.** Many people press to start and press to stop, and they click, type and switch apps in between. The panel never takes your keyboard, except in search.
+2. **No shortcut conflicts.** The app ships with no global shortcuts. Everything works by click. Shortcuts are optional, chosen by the user, and refused if macOS already uses them. The app only listens to the dictation key; it never blocks it.
+3. **Plain words.** Every sentence in the app makes sense to someone who has never heard of Markdown, repos or permissions.
+4. **Your folder is yours.** Glossaries are plain files. The app never overwrites one you changed, and never goes online unless you click.
+
+## Flows
+
+### 1. First open
+
+1. **Choose your glossaries.** Two options:
+   - **Use ours**: copies the glossaries from the public repo into a folder you own. A link lets you look at them first.
+   - **Make your own**: copies a message to send to your agent. The agent asks which topics you want and whether you already have notes to point it at. It turns them into glossaries, which appear here as it writes them.
+2. **Press your dictation key.** Then say whether you hold it while you talk, or press once to start and once to stop.
+3. **Allow the permission.** One macOS permission, with one sentence on why.
+4. **Try it.** "Start dictating and say something." The panel appears, and setup is done.
+
+### 2. Dictate (almost all use)
+
+1. Press your dictation key. The panel fades in.
+2. Glance, talk, keep working in other apps.
+3. Press it again, or let go if you hold it. The panel fades out.
+
+### 3. Switch topic
+
+Click a chip. The app you are dictating to keeps focus.
+
+### 4. Find a glossary or a term
+
+Click search, type, pick. Search takes the keyboard and gives it back as soon as you pick or close it.
+
+### 5. Browse without dictating
+
+Click the menu bar icon. The panel opens and stays until you close it.
+
+### 6. Make your own
+
+"Add or edit your glossaries" opens a small sheet with one "Copy prompt" button. The prompt contains your real folder path, and tells the agent to ask for existing notes it can turn into glossaries. New and changed files appear without a restart.
+
+### 7. Get the latest glossaries
+
+Click "Get latest" in Settings:
+
+- New glossaries are added.
+- Ones you never touched are updated.
+- Ones you changed or deleted are left alone, and the app says which.
+
+### 8. When something is wrong
+
+One sentence and one button each: folder missing, folder empty, no internet during a download, permission missing.
+
+## Settings
+
+- Glossaries folder, and Get latest
+- Dictation key, and hold or press
+- Text size
+- Optional shortcuts: show or hide, next and previous glossary, search
+- Open at login
+
+## How the panel knows you are dictating
+
+It listens for the key you chose in setup. It works with any dictation app and never asks which one you use.
+
+## Changed from issue #1
+
+- No built-in ⌥← / ⌥→: they move by word in every text field, and you may be typing while you talk.
+- No built-in ⌥Space: other apps use it, and it types a special space.
+- No Esc to hide: Esc belongs to the app you are working in.
+- Setup offers our glossaries or your own, instead of assuming a clone.
+
+## Open questions
+
+- What happens when dictation ends without the key?
+- Where does the panel appear, and how much does it show at once?
+- Pinned glossaries, or recently used ones?
+- Name and personality.
