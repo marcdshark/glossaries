@@ -35,7 +35,7 @@ The test for every decision: can you find the right word in about a second, mid-
 While it is open, the panel stays on top of every window. It starts on the right side of the screen, and remembers where you drag it:
 
 - **Solid** while you are only talking.
-- **Ghost** once you click into another window: almost see-through, still just readable.
+- **Ghost** once you move the mouse or click anywhere else: almost see-through, still just readable. A tiny nudge of the mouse does not count.
 - **Solid again** when your mouse moves over it.
 
 How see-through and how fast are tuned by eye in the running app.
@@ -98,7 +98,7 @@ Liquid Glass where macOS has it (26 and later). Older versions, back to macOS 14
 
 ## Changed from issue #1
 
-- The panel turns into a ghost when you click elsewhere.
+- The panel turns into a ghost when you move the mouse or click elsewhere.
 - Works on macOS versions without Liquid Glass.
 
 - No built-in ⌥← / ⌥→: they move by word in every text field, and you may be typing while you talk.
