@@ -13,7 +13,7 @@ The test for every decision: can you find the right word in about a second, mid-
 1. **You keep working while you talk.** Many people press to start and press to stop, and they click, type and switch apps in between. The panel never takes your keyboard, except in search.
 2. **No shortcut conflicts.** The app ships with no global shortcuts. Everything works by click. Shortcuts are optional, chosen by the user, and refused if macOS already uses them. The app only listens to the dictation key; it never blocks it.
 3. **Plain words.** Every sentence in the app makes sense to someone who has never heard of Markdown, repos or permissions.
-4. **Your folder is yours.** Glossaries are plain files. The app never overwrites one you changed, and never goes online unless you click.
+4. **Your folder is yours.** Glossaries are plain files. The app never overwrites one you changed, and changes nothing in your folder unless you click. It goes online only to check for and download our glossaries, and sends nothing about you or your files.
 
 ## Flows
 
@@ -68,7 +68,9 @@ Click the menu bar icon. The panel opens and stays until you close it.
 
 ### 7. Get the latest glossaries
 
-Click "Get latest" in Settings:
+If you chose "Use ours", the app checks quietly once a day. When there is something new, a small note says so, such as "10 new glossaries", with a button to add them. The note sits in the full list, never over a glossary you are reading while you talk. "Get latest" in Settings does the same by hand.
+
+When you click:
 
 - New glossaries are added.
 - Ones you never touched are updated.
@@ -106,5 +108,5 @@ Liquid Glass where macOS has it (26 and later). Older versions get the standard 
 
 ## Open questions
 
-- What is the oldest macOS version we support?
+- What is the oldest macOS version we support? Proposed: macOS 14.
 - Name and personality. The ghost is a word we like for the fading; whether it belongs in the brand is decided in the branding step, and the first instinct is no.
