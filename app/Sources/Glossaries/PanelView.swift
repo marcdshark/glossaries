@@ -68,7 +68,7 @@ private struct PermissionView: View {
     var body: some View {
         VStack(spacing: 14) {
             Text(Words.permissionTitle).font(.system(size: 18, weight: .bold))
-            Text(Words.permissionReason).foregroundStyle(.secondary)
+            Text(Words.permissionReason).foregroundStyle(.primary.opacity(0.7))
             Button(Words.permissionButton, action: ask).controlSize(.large)
         }
         .multilineTextAlignment(.center)
@@ -78,11 +78,14 @@ private struct PermissionView: View {
 
 /// Liquid Glass where macOS has it, the standard blur before that.
 private struct Glass: ViewModifier {
+    /// Clear glass turns mid grey over a white page, which leaves no room for quiet text. This keeps it readable.
+    private static let shade = Color(nsColor: .windowBackgroundColor).opacity(0.6)
+
     private let shape = RoundedRectangle(cornerRadius: 24)
 
     func body(content: Content) -> some View {
         if #available(macOS 26, *) {
-            content.glassEffect(.regular, in: shape)
+            content.background(Self.shade, in: shape).glassEffect(.regular, in: shape)
         } else {
             content.background(Blur().clipShape(shape))
         }

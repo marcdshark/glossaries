@@ -45,6 +45,18 @@ import Testing
         #expect(Glossary.read(folder: folder).map(\.id) == ["code/swift", "music/theory"])
     }
 
+    @Test func linkedFoldersAreRead() throws {
+        let files = FileManager.default
+        let base = files.temporaryDirectory.appending(path: UUID().uuidString)
+        defer { try? files.removeItem(at: base) }
+        let real = base.appending(path: "real"), link = base.appending(path: "link")
+        try files.createDirectory(at: real.appending(path: "music"), withIntermediateDirectories: true)
+        try Data("# Good\n- Term: Yes.\n".utf8).write(to: real.appending(path: "music/theory.md"))
+        try files.createSymbolicLink(at: link, withDestinationURL: real)
+        try files.createSymbolicLink(at: real.appending(path: "sound"), withDestinationURL: real.appending(path: "music"))
+        #expect(Glossary.read(folder: link).map(\.id) == ["music/theory", "sound/theory"])
+    }
+
     @Test func missingFolderIsEmpty() {
         #expect(Glossary.read(folder: URL(filePath: "/nowhere/at/all")).isEmpty)
     }

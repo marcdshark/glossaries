@@ -44,7 +44,7 @@ public struct Glossary: Identifiable, Equatable, Sendable {
 
     private static func visibleItems(in folder: URL) -> [URL] {
         let items = try? FileManager.default.contentsOfDirectory(
-            at: folder, includingPropertiesForKeys: nil, options: .skipsHiddenFiles)
+            at: folder.resolvingSymlinksInPath(), includingPropertiesForKeys: nil, options: .skipsHiddenFiles)
         return (items ?? []).sorted { $0.lastPathComponent < $1.lastPathComponent }
     }
 }

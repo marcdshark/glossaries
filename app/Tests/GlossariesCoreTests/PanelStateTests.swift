@@ -71,7 +71,16 @@ extension PanelState {
         panel.handle(.keyUp(rightOption))
         #expect(panel.appearance == .hidden)
         panel.down(rightOption)
-        panel.handle(.mouseDown)
+        panel.handle(.otherInput)
+        panel.handle(.keyUp(rightOption))
+        #expect(panel.appearance == .hidden)
+    }
+
+    @Test func modifierAddedToAKeyAlreadyHeldIsNotAPress() {
+        var panel = PanelState(key: DictationKey(code: rightOption), mode: .press)
+        panel.down(leftArrow, .fn)
+        panel.down(rightOption)
+        panel.down(leftArrow, [.option, .fn], isRepeat: true)
         panel.handle(.keyUp(rightOption))
         #expect(panel.appearance == .hidden)
     }
@@ -158,6 +167,24 @@ extension PanelState {
         #expect(panel.appearance == .hidden)
     }
 
+    @Test func modifierAddedToAKeyAlreadyHeldNeverOpens() {
+        var panel = PanelState(key: DictationKey(code: rightOption), mode: .hold)
+        panel.down(leftArrow, .fn)
+        panel.down(rightOption)
+        panel.down(leftArrow, [.option, .fn], isRepeat: true)
+        panel.handle(.heldLongEnough)
+        #expect(panel.appearance == .hidden)
+    }
+
+    @Test func clickScrollOrMediaKeyBeforeItOpensIsACombination() {
+        var panel = PanelState(key: DictationKey(code: rightOption), mode: .hold)
+        panel.down(rightOption)
+        panel.handle(.otherInput)
+        #expect(!panel.isWaitingForHold)
+        panel.handle(.heldLongEnough)
+        #expect(panel.appearance == .hidden)
+    }
+
     @Test func quickTapDoesNotOpen() {
         var panel = PanelState(key: DictationKey(code: fn), mode: .hold)
         panel.tap(fn)
@@ -165,12 +192,13 @@ extension PanelState {
         #expect(panel.appearance == .hidden)
     }
 
-    @Test func typingAndClickingWhileTalkingChangesNothing() {
+    @Test func typingClickingAndScrollingWhileTalkingChangesNothing() {
         var panel = PanelState(key: DictationKey(code: fn), mode: .hold)
         panel.down(fn)
         panel.handle(.heldLongEnough)
         panel.down(d, .fn)
-        panel.handle(.mouseDown)
+        panel.down(d, .fn, isRepeat: true)
+        panel.handle(.otherInput)
         #expect(panel.appearance == .solid)
         panel.handle(.keyUp(fn))
         #expect(panel.appearance == .hidden)

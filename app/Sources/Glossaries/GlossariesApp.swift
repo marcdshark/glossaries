@@ -8,6 +8,10 @@ struct GlossariesApp: App {
 
     var body: some Scene {
         MenuBarExtra {
+            if !model.isAllowed {
+                Button(Words.permissionMenuItem, action: model.open)
+                Divider()
+            }
             Picker(Words.key, selection: $model.keyCode) {
                 ForEach(Words.keys, id: \.code) { Text($0.name).tag($0.code) }
             }

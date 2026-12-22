@@ -45,7 +45,8 @@ public struct PanelState {
         /// The modifiers are the other ones held, not the key itself.
         case keyDown(UInt16, Modifiers, isRepeat: Bool)
         case keyUp(UInt16)
-        case mouseDown
+        /// A click, a scroll or a media key such as volume.
+        case otherInput
         /// The caller sends this a moment after `isWaitingForHold` turns true.
         case heldLongEnough
         /// Opened by hand, not by dictating.
@@ -73,7 +74,7 @@ public struct PanelState {
 
     public mutating func handle(_ event: Event) {
         switch event {
-        case .keyDown(_, _, isRepeat: true):
+        case .keyDown(key.code, _, isRepeat: true):
             break
         case .keyDown(key.code, let held, _):
             if key.isModifier {
@@ -84,7 +85,7 @@ public struct PanelState {
         case .keyDown(let code, _, _):
             // Fn also sends a Globe key of its own.
             if !(key.code == 63 && code == 179) { isAlone = false }
-        case .mouseDown:
+        case .otherInput:
             isAlone = false
         case .keyUp(key.code):
             if mode == .hold {

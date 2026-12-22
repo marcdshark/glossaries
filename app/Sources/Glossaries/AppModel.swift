@@ -38,6 +38,7 @@ final class AppModel {
         Task { await listen() }
     }
 
+    func open() { handle(.open) }
     func close() { handle(.close) }
 
     /// Adds the app to the Input Monitoring list, then opens that list.
@@ -60,15 +61,22 @@ final class AppModel {
 
     private func startListening() {
         guard KeyListener.isAllowed else { return }
-        listener = KeyListener { [weak self] in self?.handle($0) }
+        listener = KeyListener(
+            onEvent: { [weak self] in self?.handle($0) },
+            onGap: { [weak self] in
+                guard let self, !KeyListener.isDown(keyCode) else { return }
+                handle(.keyUp(keyCode))
+            })
         isAllowed = listener != nil
     }
 
     private func readFolder() { glossaries = Glossary.read(folder: folder) }
 
     private func resetState() {
+        // The permission message stays up while you choose your key.
+        let keepsMessage = !isAllowed && state.appearance != .hidden
         state = PanelState(key: DictationKey(code: keyCode), mode: mode)
-        handle(.close)
+        handle(keepsMessage ? .open : .close)
     }
 
     private func handle(_ event: PanelState.Event) {

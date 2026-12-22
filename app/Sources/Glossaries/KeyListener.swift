@@ -1,18 +1,24 @@
-import CoreGraphics
+import AppKit
 import GlossariesCore
 
-/// Watches keys and clicks in every app. Listen-only: it cannot block or change them.
+/// Watches keys, clicks and scrolling in every app. Listen-only: it cannot block or change them.
 @MainActor
 final class KeyListener {
     static var isAllowed: Bool { CGPreflightListenEventAccess() }
 
     private let onEvent: (PanelState.Event) -> Void
+    /// macOS paused the listener for a moment, so a key release may have been missed.
+    private let onGap: () -> Void
     private var tap: CFMachPort?
 
     /// Nil when macOS refuses. Only create this once `isAllowed`; macOS may show its own prompt otherwise.
-    init?(onEvent: @escaping (PanelState.Event) -> Void) {
+    init?(onEvent: @escaping (PanelState.Event) -> Void, onGap: @escaping () -> Void) {
         self.onEvent = onEvent
-        let types: [CGEventType] = [.flagsChanged, .keyDown, .keyUp, .leftMouseDown, .rightMouseDown, .otherMouseDown]
+        self.onGap = onGap
+        let types: [CGEventType] = [
+            .flagsChanged, .keyDown, .keyUp, Self.systemDefined,
+            .leftMouseDown, .rightMouseDown, .otherMouseDown, .scrollWheel,
+        ]
         tap = CGEvent.tapCreate(
             tap: .cgSessionEventTap,
             place: .headInsertEventTap,
@@ -46,10 +52,37 @@ final class KeyListener {
             }
         case .tapDisabledByTimeout, .tapDisabledByUserInput:
             if let tap { CGEvent.tapEnable(tap: tap, enable: true) }
+            onGap()
+        case .scrollWheel:
+            if Self.isScrolledByHand(event) { onEvent(.otherInput) }
+        case Self.systemDefined:
+            if Self.isMediaKeyDown(event) { onEvent(.otherInput) }
         default:
-            onEvent(.mouseDown)
+            onEvent(.otherInput)
         }
     }
+
+    static func isDown(_ code: UInt16) -> Bool {
+        // keyState is always false for most modifiers, so read their own bit.
+        guard let bit = flagBits[code] else { return CGEventSource.keyState(.combinedSessionState, key: code) }
+        return CGEventSource.flagsState(.combinedSessionState).rawValue & bit != 0
+    }
+
+    /// Not the momentum after the fingers left, and not fingers only resting on the trackpad.
+    private static func isScrolledByHand(_ event: CGEvent) -> Bool {
+        event.getIntegerValueField(.scrollWheelEventMomentumPhase) == 0
+            && (event.getIntegerValueField(.scrollWheelEventPointDeltaAxis1) != 0
+                || event.getIntegerValueField(.scrollWheelEventPointDeltaAxis2) != 0)
+    }
+
+    /// Volume, brightness and playback keys (NX_SUBTYPE_AUX_CONTROL_BUTTONS); 0xA in the second byte means down.
+    private static func isMediaKeyDown(_ event: CGEvent) -> Bool {
+        guard let event = NSEvent(cgEvent: event), event.subtype.rawValue == 8 else { return false }
+        return (event.data1 >> 8) & 0xFF == 0xA
+    }
+
+    /// NX_SYSDEFINED, which CGEventType has no name for.
+    private static let systemDefined = CGEventType(rawValue: 14)!
 
     /// The bit that says this exact modifier is down (NX_DEVICE… in IOLLEvent.h); left and right differ.
     private static let flagBits: [UInt16: UInt64] = [

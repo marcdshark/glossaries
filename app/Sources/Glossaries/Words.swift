@@ -16,6 +16,7 @@ enum Words {
         macOS asks you to allow this under “Input Monitoring”. The app only watches for your dictation key. \
         It never saves or sends what you type.
         """
+    static let permissionMenuItem = "Allow Your Dictation Key…"
     static let permissionButton = "Open Settings"
 
     static func noGlossaries(in folder: String) -> String { "There are no glossaries in \(folder)." }
