@@ -1,0 +1,32 @@
+/// Every word the app shows.
+enum Words {
+    static let appName = "Glossaries"
+    static let close = "Close"
+    static let quit = "Quit"
+
+    static let key = "Dictation Key"
+    static let mode = "How You Use It"
+    static let press = "Press to start, press to stop"
+    static let hold = "Hold while talking"
+    static let glossary = "Glossary"
+    static let chooseFolder = "Choose Folder…"
+
+    static let permissionTitle = "Let the panel notice your dictation key"
+    static let permissionReason = """
+        macOS asks you to allow this under “Input Monitoring”. The app only watches for your dictation key. \
+        It never saves or sends what you type.
+        """
+    static let permissionButton = "Open Settings"
+
+    static func noGlossaries(in folder: String) -> String { "There are no glossaries in \(folder)." }
+
+    static let keys: [(code: UInt16, name: String)] = [
+        (63, "Fn (🌐)"),
+        (61, "Right Option ⌥"),
+        (54, "Right Command ⌘"),
+        (62, "Right Control ⌃"),
+        (58, "Left Option ⌥"),
+        (55, "Left Command ⌘"),
+        (59, "Left Control ⌃"),
+    ]
+}

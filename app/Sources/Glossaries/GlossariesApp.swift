@@ -1,0 +1,43 @@
+import AppKit
+import GlossariesCore
+import SwiftUI
+
+@main
+struct GlossariesApp: App {
+    @State private var model = AppModel()
+
+    var body: some Scene {
+        MenuBarExtra {
+            Picker(Words.key, selection: $model.keyCode) {
+                ForEach(Words.keys, id: \.code) { Text($0.name).tag($0.code) }
+            }
+            Picker(Words.mode, selection: $model.mode) {
+                Text(Words.press).tag(PanelState.Mode.press)
+                Text(Words.hold).tag(PanelState.Mode.hold)
+            }
+            Menu(Words.glossary) {
+                ForEach(areas, id: \.self) { area in
+                    Picker(area.capitalized, selection: $model.glossaryID) {
+                        ForEach(model.glossaries.filter { $0.area == area }) { Text($0.name).tag($0.id) }
+                    }
+                }
+            }
+            Button(Words.chooseFolder, action: chooseFolder)
+            Divider()
+            Button(Words.quit) { NSApp.terminate(nil) }
+        } label: {
+            Image(systemName: "text.book.closed").accessibilityLabel(Words.appName)
+        }
+    }
+
+    private var areas: [String] { Set(model.glossaries.map(\.area)).sorted() }
+
+    private func chooseFolder() {
+        let chooser = NSOpenPanel()
+        chooser.canChooseDirectories = true
+        chooser.canChooseFiles = false
+        chooser.directoryURL = model.folder
+        NSApp.activate()
+        if chooser.runModal() == .OK, let folder = chooser.url { model.folder = folder }
+    }
+}
