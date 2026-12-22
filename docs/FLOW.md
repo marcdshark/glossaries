@@ -32,6 +32,14 @@ The test for every decision: can you find the right word in about a second, mid-
 2. Glance, talk, keep working in other apps.
 3. Press it again, or let go if you hold it. The panel fades out.
 
+While it is open, the panel stays on top of every window:
+
+- **Solid** while you are only talking.
+- **Ghost** once you click into another window: almost see-through, still just readable.
+- **Solid again** when your mouse moves over it.
+
+How see-through and how fast are tuned by eye in the running app.
+
 ### 3. Switch topic
 
 Click a chip. The app you are dictating to keeps focus.
@@ -72,7 +80,14 @@ One sentence and one button each: folder missing, folder empty, no internet duri
 
 It listens for the key you chose in setup. It works with any dictation app and never asks which one you use.
 
+## Look
+
+Liquid Glass where macOS has it (26 and later). Older versions get the standard macOS blur, with the same layout and behavior.
+
 ## Changed from issue #1
+
+- The panel turns into a ghost when you click elsewhere.
+- Works on macOS versions without Liquid Glass.
 
 - No built-in ⌥← / ⌥→: they move by word in every text field, and you may be typing while you talk.
 - No built-in ⌥Space: other apps use it, and it types a special space.
@@ -82,6 +97,7 @@ It listens for the key you chose in setup. It works with any dictation app and n
 ## Open questions
 
 - What happens when dictation ends without the key?
-- Where does the panel appear, and how much does it show at once?
+- Where does the panel first appear, and how much does it show at once?
+- What is the oldest macOS version we support?
 - Pinned glossaries, or recently used ones?
 - Name and personality.
