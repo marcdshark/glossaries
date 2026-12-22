@@ -7,11 +7,12 @@ Status: started 2026-12-22. Only what is listed under Decided is settled.
 - **Character:** the smart friend who slides you their notes. Friendly and funny, quick, never lectures.
 - **Shown as a drawn, human-like character.** The style is open.
 - **Landing page order:** first the idea, using your notes while you talk to your agents, the way you did in exams. Further down, the reason: agents work from your description, so the words you choose steer what they make.
+- **Landing page opening:** NOTREAL's staging in Port Research's drawing style. One full-screen scene that is alive by itself, with no scrolling needed: characters keep walking in and out while huge words sit over them and change color where someone passes underneath.
 
 ## Open
 
-- What the character looks like. Proposed style: hand-drawn with visible texture, closer to Port Research than to NOTREAL.
-- The landing page opening. Proposed: an exam room, where scrolling makes the friend slide you their notes and the paper becomes the panel.
+- What the character looks like. The style is hand-drawn, playful, with visible texture.
+- What happens in the opening scene. Proposed: an exam desk seen from above. You sit in the middle, talking. The friend keeps coming back in a different outfit, one per topic, and drops a note with the right word.
 - Name, icon, colors, type.
 - The headline. "It's not cheating" was tried and is not it.
 
