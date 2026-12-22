@@ -28,7 +28,7 @@ The test for every decision: can you find the right word in about a second, mid-
 
 ### 2. Dictate (almost all use)
 
-1. Press your dictation key. The panel fades in.
+1. Press your dictation key. The panel fades in on the glossary you had open last. The first time, it opens on the full list.
 2. Glance, talk, keep working in other apps.
 3. Press it again, or let go if you hold it. The panel fades out.
 
@@ -42,7 +42,13 @@ How see-through and how fast are tuned by eye in the running app.
 
 ### 3. Switch topic
 
-Click a chip. The app you are dictating to keeps focus.
+Switching must take as few clicks as possible, and the app you are dictating to keeps focus.
+
+- **One click:** a small row at the top holds the glossaries you used recently. It fills itself.
+- **No click (proposed):** swipe sideways with two fingers on the panel to move to the next one.
+- **Everything else:** open the full list, grouped by area.
+
+Before designing this, study how the best current apps handle quick switching.
 
 ### 4. Find a glossary or a term
 
@@ -99,5 +105,4 @@ Liquid Glass where macOS has it (26 and later). Older versions get the standard 
 - What happens when dictation ends without the key?
 - Where does the panel first appear, and how much does it show at once?
 - What is the oldest macOS version we support?
-- Pinned glossaries, or recently used ones?
-- Name and personality.
+- Name and personality. The ghost is a word we like for the fading; whether it belongs in the brand is decided in the branding step, and the first instinct is no.
