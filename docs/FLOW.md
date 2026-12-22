@@ -32,13 +32,17 @@ The test for every decision: can you find the right word in about a second, mid-
 2. Glance, talk, keep working in other apps.
 3. Press it again, or let go if you hold it. The panel fades out.
 
-While it is open, the panel stays on top of every window:
+While it is open, the panel stays on top of every window. It starts on the right side of the screen, and remembers where you drag it:
 
 - **Solid** while you are only talking.
 - **Ghost** once you click into another window: almost see-through, still just readable.
 - **Solid again** when your mouse moves over it.
 
 How see-through and how fast are tuned by eye in the running app.
+
+**What a glossary looks like:** every term with its explanation, always visible. Terms are large and bold, explanations small and quiet, so the eye runs down the terms and reads an explanation only when unsure. About 15 fit at once; scroll for the rest. The file's order is kept, because the most used terms come first.
+
+**If dictation ends without the key,** the panel stays open. The key always switches the panel on or off, and a small × closes it, so one click puts it back in step.
 
 ### 3. Switch topic
 
@@ -102,7 +106,5 @@ Liquid Glass where macOS has it (26 and later). Older versions get the standard 
 
 ## Open questions
 
-- What happens when dictation ends without the key?
-- Where does the panel first appear, and how much does it show at once?
 - What is the oldest macOS version we support?
 - Name and personality. The ghost is a word we like for the fading; whether it belongs in the brand is decided in the branding step, and the first instinct is no.
