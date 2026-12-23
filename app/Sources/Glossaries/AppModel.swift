@@ -21,19 +21,22 @@ final class AppModel {
     /// The panel says something instead of showing a glossary.
     var isMessage: Bool { !isAllowed || isSettingUp || isGreeting || glossaries.isEmpty || own.step != nil }
 
-    let own = OwnMaker()
+    private(set) var own = OwnMaker()
     let ours = Ours()
     /// You never chose a folder, so one that is missing is no problem yet.
     var isFirstFolder: Bool { defaults.string(forKey: "folder") == nil }
+    /// The folder you chose, or that the app made, is gone for now. Maybe its disk is not connected.
+    private var isOutOfReach: Bool { !isFirstFolder && !FileManager.default.fileExists(atPath: folder.path) }
 
     var folder: URL {
         didSet {
             defaults.set(folder.path, forKey: "folder")
             ours.follow(folder)
-            endOwn()
+            own.follow(folder)
             watch.stop()
             watch = Self.watch(folder)
             follow(watch)
+            if own.step == .moved { open() } else { show(state.appearance) }
         }
     }
     var keyCode: UInt16 { didSet { defaults.set(Int(keyCode), forKey: "keyCode"); resetState() } }
@@ -158,19 +161,33 @@ final class AppModel {
         ours.getLatest()
     }
 
+    /// Our glossaries, in a folder that is there.
+    func useOurs() { ours.install(leaving: isOutOfReach ? folder : nil) }
+
     /// Says how to add to your glossaries.
     func addOrEdit() {
+        if isOutOfReach { return sayOutOfReach() }
         own.offer()
+        open()
+    }
+
+    /// The panel says it once it has looked. It never makes another folder in the meantime, because yours may come back.
+    private func sayOutOfReach() {
+        own.end()
+        lookAgain()
         open()
     }
 
     /// Copies the message for your agent. If there is no folder yet that you chose or the app made, it makes one now.
     func makeOwn() {
-        if glossaries.isEmpty, library.folder == .missing || isFirstFolder {
+        if isOutOfReach { return sayOutOfReach() }
+        if glossaries.isEmpty, isFirstFolder {
             guard let new = try? ours.makeFolder() else { return own.fail() }
             folder = new
         }
-        own.copy(for: folder)
+        let board = NSPasteboard.general
+        board.clearContents()
+        if board.setString(AgentMessage.text(for: folder), forType: .string) { own.copied(for: folder, library) }
     }
 
     /// Back to your glossaries, or to the other choices.
@@ -181,8 +198,6 @@ final class AppModel {
 
     /// Shows what your agent made: that one, or the full list when there are more.
     private func welcomeOwn(_ made: [Glossary]) {
-        guard !made.isEmpty else { return }
-        own.end()
         turn(to: made.count == 1 ? .glossary(made[0].id) : .list)
         // Solid again, because you were in another app.
         if appearance != .hidden { handle(.open) }
@@ -323,7 +338,8 @@ final class AppModel {
         let isFirst = library.folder == .unread
         if library.folder != new.folder { ours.follow(folder) }
         ours.arrived()
-        let made = own.expects ? new.glossaries.filter { glossary($0.id) != $0 } : []
+        let isReading = appearance != .hidden && !isMessage
+        let made = own.changed(to: new, except: ours.written)
         library = new
         if !renamed.isEmpty { recents.follow(renamed) }
         let next = page.after(renamed: renamed, in: glossaries, backTo: isAway ? recents.last : nil)
@@ -338,7 +354,8 @@ final class AppModel {
         find()
         selected = results.place(of: result) ?? max(0, min(place, results.count - 1))
 
-        welcomeOwn(made)
+        // Nothing changes under your eyes while you read or dictate. Then it is only added to the names at the top.
+        if isReading { for one in made { recents.add(one.id, most: Tuning.recents) } } else if !made.isEmpty { welcomeOwn(made) }
         // A message has no place for search.
         if isMessage { endSearch() }
         show(state.appearance)
@@ -360,7 +377,7 @@ final class AppModel {
     private func handle(_ event: PanelState.Event) {
         let wasDictating = state.isDictating
         state.handle(event)
-        // You want your notes now, not how to make more.
+        // You want your notes now, not how to make more. Maybe you are answering your agent, so it still expects one.
         if state.isDictating, !wasDictating, !glossaries.isEmpty { own.end() }
         // Before anything else, so the keyboard is back before you say a word.
         if isSearching != state.isSearching {
@@ -388,7 +405,7 @@ final class AppModel {
         guard new != .hidden || appearance != .hidden else { return }
         defer { updateOurs() }
         if appearance == .hidden {
-            own.opened(isWaiting: isAllowed && glossaries.isEmpty)
+            own.opened(library, isFree: isAllowed)
             turn(to: lastPage)
             lookAgain()
         }

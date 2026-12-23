@@ -158,6 +158,17 @@ private final class Watching: @unchecked Sendable {
         #expect(await watching.sees("a/one", "a/two"))
     }
 
+    /// Too deep for a glossary, so it only matters as long as there is none.
+    @Test func aFileInTheWrongPlace() async throws {
+        let watching = Watching(try TestFolder())
+        #expect(await watching.sees { $0.folder == .found })
+        try watching.folder.write("food/drinks/tea.md", glossary("Tea", "Steep"))
+        #expect(await watching.sees { $0.hasStrays })
+        try watching.folder.write("food/tea.md", glossary("Tea", "Steep"))
+        #expect(await watching.sees("food/tea"))
+        #expect(!watching.library.hasStrays)
+    }
+
     @Test func aHundredAtOnce() async throws {
         let watching = Watching(try folder("a/one.md"))
         for number in 0..<100 { try watching.folder.write("many/\(number).md", glossary("Many \(number)", "x\(number)")) }

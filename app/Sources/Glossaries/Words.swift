@@ -45,7 +45,7 @@ enum Words {
 
     static let offerTitle = "Start with our glossaries"
     static func offer(at folder: String) -> String {
-        "They cover everything from film to fundraising. One click puts them in \(short(folder)), and from then on they’re yours to change."
+        "They cover everything from film to fundraising. One click puts them in \(short(folder)), and from then on they’re yours to change. Or make your own with your agent."
     }
     static let useOurs = "Use Our Glossaries"
     static let gettingTitle = "Getting your glossaries"
@@ -74,7 +74,9 @@ enum Words {
             case (let new, let updated): count(new, "new glossary", "new glossaries") + " and " + count(updated, "update", "updates")
             }
         case .getting: "Getting the latest…"
-        case .installed(let installed): "\(installed.count) glossaries, all yours to change. They’re in \(short(installed.folder.path))."
+        case .installed(let installed, let left?):
+            "You now see our glossaries in \(short(installed.folder.path)), and “\(chooseFolder)” in the menu bar takes you back to \(short(left.path))."
+        case .installed(let installed, nil): "\(installed.count) glossaries, all yours to change. They’re in \(short(installed.folder.path))."
         case .done(let outcome): done(outcome)
         case .failed(let trouble): self.trouble(trouble)
         }
@@ -121,7 +123,7 @@ enum Words {
 
     static let noGlossariesTitle = "No glossaries here"
     static func noGlossaries(in folder: String) -> String {
-        "Start with ours, or put your own in \(short(folder)) and they show up here."
+        "Start with ours, or make your own with your agent. What you put in \(short(folder)) yourself shows up here too."
     }
 
     static let noFolderTitle = "Your glossaries are out of reach"
@@ -140,9 +142,13 @@ enum Words {
     static let own = "Copy our message and paste it to your agent. It asks what you want, and can start from notes you already have."
     static let copyMessage = "Copy the Message"
     static let copiedTitle = "Copied. Now paste it to your agent"
-    static let copied = "Claude Code, Codex or any other agent that can save files on your Mac. It asks a few easy questions, and what it makes shows up here by itself."
+    static let copied = "Claude Code, Codex or any other agent that can save files on your Mac. It asks a few easy questions. You can close this, and find what it makes here later."
     static let waitingTitle = "Waiting for your first glossary"
-    static let waiting = "It shows up here as soon as your agent has made it. Lost the message? Copy it again and paste it to your agent."
+    static let waiting = "You can use it here as soon as your agent has made it. Lost the message? Copy it again and paste it to your agent."
+    static let straysTitle = "Your agent saved something else"
+    static let strays = "The app can’t show the files in your folder, so ask your agent to check where and how it saved them."
+    static let movedTitle = "Your folder changed"
+    static let moved = "The message you copied still names the old one, so copy it again and paste it to your agent."
     static let copyAgain = "Copy Again"
     static let noNewFolder = "The app can’t make a folder for your glossaries right now, so check whether your disk is full."
     static let back = "Back"

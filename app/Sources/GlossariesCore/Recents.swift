@@ -20,6 +20,13 @@ public struct Recents: Equatable, Sendable {
         row = row.filter(used.contains)
     }
 
+    /// One you did not open yet, for while you are reading another. That one stays the last you used.
+    public mutating func add(_ id: String, most: Int) {
+        guard !row.contains(id) else { return }
+        used = Array((used.prefix(1) + [id] + used.dropFirst()).prefix(most))
+        row = ([id] + row).filter(used.contains)
+    }
+
     /// Renamed glossaries keep their place.
     /// - Parameter renamed: from the old id to the new one.
     public mutating func follow(_ renamed: [String: String]) {
