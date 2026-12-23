@@ -1,7 +1,7 @@
 import AppKit
 import GlossariesCore
 
-/// Watches keys, clicks and scrolling in every app. Listen-only: it cannot block or change them.
+/// Watches keys, clicks, scrolling and, while the panel is open, the mouse. Listen-only: it cannot block or change them.
 @MainActor
 final class KeyListener {
     static var isAllowed: Bool { CGPreflightListenEventAccess() }
@@ -9,17 +9,33 @@ final class KeyListener {
     private let onEvent: (PanelState.Event) -> Void
     /// macOS paused the listener for a moment, so a key release may have been missed.
     private let onGap: () -> Void
+    /// Where the mouse is on the screen, and whether a button is down.
+    private let onMouse: (CGPoint, _ isDragging: Bool) -> Void
     private var tap: CFMachPort?
+    private var mouseTap: CFMachPort?
+
+    /// Off while the panel is hidden, so moving the mouse then costs nothing.
+    var followsMouse = false { didSet { enableTaps() } }
 
     /// Nil when macOS refuses. Only create this once `isAllowed`; macOS may show its own prompt otherwise.
-    init?(onEvent: @escaping (PanelState.Event) -> Void, onGap: @escaping () -> Void) {
+    init?(
+        onEvent: @escaping (PanelState.Event) -> Void, onGap: @escaping () -> Void,
+        onMouse: @escaping (CGPoint, _ isDragging: Bool) -> Void
+    ) {
         self.onEvent = onEvent
         self.onGap = onGap
-        let types: [CGEventType] = [
+        self.onMouse = onMouse
+        tap = listen(to: [
             .flagsChanged, .keyDown, .keyUp, Self.systemDefined,
             .leftMouseDown, .rightMouseDown, .otherMouseDown, .scrollWheel,
-        ]
-        tap = CGEvent.tapCreate(
+        ])
+        guard tap != nil else { return nil }
+        mouseTap = listen(to: [.mouseMoved, .leftMouseDragged, .rightMouseDragged, .otherMouseDragged])
+        enableTaps()
+    }
+
+    private func listen(to types: [CGEventType]) -> CFMachPort? {
+        let tap = CGEvent.tapCreate(
             tap: .cgSessionEventTap,
             place: .headInsertEventTap,
             options: .listenOnly,
@@ -32,8 +48,13 @@ final class KeyListener {
                 return Unmanaged.passUnretained(event)
             },
             userInfo: Unmanaged.passUnretained(self).toOpaque())
-        guard let tap else { return nil }
-        CFRunLoopAddSource(CFRunLoopGetMain(), CFMachPortCreateRunLoopSource(nil, tap, 0), .commonModes)
+        if let tap { CFRunLoopAddSource(CFRunLoopGetMain(), CFMachPortCreateRunLoopSource(nil, tap, 0), .commonModes) }
+        return tap
+    }
+
+    private func enableTaps() {
+        if let tap { CGEvent.tapEnable(tap: tap, enable: true) }
+        if let mouseTap { CGEvent.tapEnable(tap: mouseTap, enable: followsMouse) }
     }
 
     private func receive(_ type: CGEventType, _ event: CGEvent) {
@@ -51,14 +72,17 @@ final class KeyListener {
                 onEvent(.keyDown(code, held.subtracting(DictationKey.modifierKeys[code] ?? []), isRepeat: false))
             }
         case .tapDisabledByTimeout, .tapDisabledByUserInput:
-            if let tap { CGEvent.tapEnable(tap: tap, enable: true) }
+            enableTaps()
             onGap()
         case .scrollWheel:
             if Self.isScrolledByHand(event) { onEvent(.otherInput) }
         case Self.systemDefined:
             if Self.isMediaKeyDown(event) { onEvent(.otherInput) }
+        case .leftMouseDown, .rightMouseDown, .otherMouseDown:
+            onMouse(event.unflippedLocation, false)
+            onEvent(.clicked)
         default:
-            onEvent(.otherInput)
+            onMouse(event.unflippedLocation, type != .mouseMoved)
         }
     }
 

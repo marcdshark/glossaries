@@ -236,3 +236,137 @@ extension PanelState {
         #expect(panel.appearance == .hidden)
     }
 }
+
+@Suite struct Ghost {
+    /// Open, with the mouse somewhere else. Moving less than 30 is a nudge.
+    private func openPanel() -> PanelState {
+        var panel = PanelState(key: DictationKey(code: fn), mode: .press, nudge: 30)
+        panel.tap(fn)
+        return panel
+    }
+
+    @Test func movingTheMouseMakesItAGhost() {
+        var panel = openPanel()
+        for _ in 0..<2 { panel.handle(.mouseMoved(distance: 10, closer: 0)) }
+        #expect(panel.appearance == .solid)
+        panel.handle(.mouseMoved(distance: 10, closer: -10))
+        #expect(panel.appearance == .ghost)
+    }
+
+    @Test func nudgesDoNotAddUp() {
+        var panel = openPanel()
+        for _ in 0..<10 {
+            panel.handle(.mouseMoved(distance: 20, closer: 0))
+            panel.handle(.mouseRested)
+        }
+        #expect(panel.appearance == .solid)
+    }
+
+    @Test func headingForThePanelKeepsItSolid() {
+        var panel = openPanel()
+        for _ in 0..<40 { panel.handle(.mouseMoved(distance: 20, closer: 14)) } // 45 degrees
+        #expect(panel.appearance == .solid)
+        panel.handle(.mouseEntered)
+        panel.handle(.mouseRested)
+        #expect(panel.appearance == .solid)
+    }
+
+    @Test func stoppingShortOfThePanelMakesItAGhost() {
+        var panel = openPanel()
+        for _ in 0..<10 { panel.handle(.mouseMoved(distance: 20, closer: 20)) }
+        panel.handle(.mouseRested)
+        #expect(panel.appearance == .ghost)
+    }
+
+    @Test func turningAwayHalfwayMakesItAGhost() {
+        var panel = openPanel()
+        for _ in 0..<10 { panel.handle(.mouseMoved(distance: 20, closer: 20)) }
+        for _ in 0..<10 { panel.handle(.mouseMoved(distance: 20, closer: -20)) }
+        #expect(panel.appearance == .ghost)
+    }
+
+    @Test func clickingElsewhereMakesItAGhost() {
+        var panel = openPanel()
+        panel.handle(.clicked)
+        #expect(panel.appearance == .ghost)
+    }
+
+    @Test func typingAndScrollingKeepItSolid() {
+        var panel = openPanel()
+        panel.tap(d)
+        panel.handle(.otherInput)
+        #expect(panel.appearance == .solid)
+    }
+
+    @Test func solidWhileTheMouseIsOverIt() {
+        var panel = openPanel()
+        panel.handle(.clicked)
+        panel.handle(.mouseEntered)
+        #expect(panel.appearance == .solid)
+        panel.handle(.mouseMoved(distance: 200, closer: 0))
+        panel.handle(.clicked)
+        #expect(panel.appearance == .solid)
+        panel.handle(.mouseLeft)
+        #expect(panel.appearance == .ghost)
+    }
+
+    @Test func stayingOutsideIsNotLeaving() {
+        var panel = openPanel()
+        panel.handle(.mouseLeft)
+        #expect(panel.appearance == .solid)
+    }
+
+    @Test func alwaysOpensSolid() {
+        var panel = openPanel()
+        panel.handle(.clicked)
+        panel.tap(fn)
+        #expect(panel.appearance == .hidden)
+        panel.tap(fn)
+        #expect(panel.appearance == .solid)
+        panel.handle(.mouseMoved(distance: 20, closer: 0))
+        #expect(panel.appearance == .solid)
+    }
+
+    @Test func dictatingMakesAGhostOpenedByHandSolid() {
+        var panel = PanelState(key: DictationKey(code: fn), mode: .press)
+        panel.handle(.open)
+        panel.handle(.clicked)
+        panel.tap(fn)
+        #expect(panel.appearance == .solid)
+    }
+
+    @Test func closedUnderTheMouseIsForgotten() {
+        var panel = openPanel()
+        panel.handle(.mouseEntered)
+        panel.handle(.close)
+        panel.tap(fn)
+        panel.handle(.clicked)
+        #expect(panel.appearance == .ghost)
+    }
+
+    @Test func theMouseNeverOpensIt() {
+        var panel = PanelState(key: DictationKey(code: fn), mode: .press)
+        for event in [PanelState.Event.mouseMoved(distance: 500, closer: 0), .mouseRested, .clicked, .mouseEntered, .mouseLeft] {
+            panel.handle(event)
+            #expect(panel.appearance == .hidden)
+        }
+    }
+
+    @Test func aClickWithTheKeyIsACombination() {
+        var panel = PanelState(key: DictationKey(code: fn), mode: .press)
+        panel.down(fn)
+        panel.handle(.clicked)
+        panel.handle(.keyUp(fn))
+        #expect(panel.appearance == .hidden)
+    }
+
+    @Test func aGhostStillClosesWhenTheHeldKeyIsReleased() {
+        var panel = PanelState(key: DictationKey(code: fn), mode: .hold)
+        panel.down(fn)
+        panel.handle(.heldLongEnough)
+        panel.handle(.clicked)
+        #expect(panel.appearance == .ghost)
+        panel.handle(.keyUp(fn))
+        #expect(panel.appearance == .hidden)
+    }
+}

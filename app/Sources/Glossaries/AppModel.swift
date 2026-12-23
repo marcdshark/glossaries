@@ -11,6 +11,7 @@ final class AppModel {
 
     private(set) var glossaries: [Glossary] = []
     private(set) var isAllowed = false
+    private(set) var appearance = PanelState.Appearance.hidden
 
     var folder: URL { didSet { defaults.set(folder.path, forKey: "folder"); readFolder() } }
     var glossaryID: String { didSet { defaults.set(glossaryID, forKey: "glossary") } }
@@ -23,6 +24,8 @@ final class AppModel {
     @ObservationIgnored private let defaults = UserDefaults.standard
     @ObservationIgnored private var state: PanelState
     @ObservationIgnored private var holdTimer: Task<Void, Never>?
+    @ObservationIgnored private var restTimer: Task<Void, Never>?
+    @ObservationIgnored private var mouse = CGPoint.zero
     @ObservationIgnored private var listener: KeyListener?
     @ObservationIgnored private lazy var panel = Panel(model: self)
 
@@ -66,7 +69,8 @@ final class AppModel {
             onGap: { [weak self] in
                 guard let self, !KeyListener.isDown(keyCode) else { return }
                 handle(.keyUp(keyCode))
-            })
+            },
+            onMouse: { [weak self] in self?.mouseMoved(to: $0, isDragging: $1) })
         isAllowed = listener != nil
     }
 
@@ -75,13 +79,13 @@ final class AppModel {
     private func resetState() {
         // The permission message stays up while you choose your key.
         let keepsMessage = !isAllowed && state.appearance != .hidden
-        state = PanelState(key: DictationKey(code: keyCode), mode: mode)
+        state = PanelState(key: DictationKey(code: keyCode), mode: mode, nudge: Tuning.nudge)
         handle(keepsMessage ? .open : .close)
     }
 
     private func handle(_ event: PanelState.Event) {
         state.handle(event)
-        panel.setShown(state.appearance != .hidden)
+        show(state.appearance)
 
         if !state.isWaitingForHold {
             holdTimer?.cancel()
@@ -92,5 +96,45 @@ final class AppModel {
                 if !Task.isCancelled { handle(.heldLongEnough) }
             }
         }
+    }
+
+    private func show(_ new: PanelState.Appearance) {
+        guard new != appearance else { return }
+        let isOpening = appearance == .hidden
+        // The window comes first, so the view is there to be seen changing.
+        panel.setShown(new != .hidden)
+        appearance = new
+        listener?.followsMouse = new != .hidden
+        if isOpening {
+            mouse = NSEvent.mouseLocation
+            if panel.frame.contains(mouse) { handle(.mouseEntered) }
+        }
+    }
+
+    private func mouseMoved(to point: CGPoint, isDragging: Bool) {
+        // The panel can lag a little behind while you drag it.
+        if isDragging && state.isMouseOver { return }
+        let distance = hypot(point.x - mouse.x, point.y - mouse.y)
+        let closer = panel.frame.distance(to: mouse) - panel.frame.distance(to: point)
+        mouse = point
+        if panel.frame.contains(point) {
+            handle(.mouseEntered)
+        } else {
+            handle(.mouseLeft)
+            handle(.mouseMoved(distance: distance, closer: closer))
+        }
+
+        restTimer?.cancel()
+        guard appearance == .solid, !state.isMouseOver else { return }
+        restTimer = Task {
+            try? await Task.sleep(for: Tuning.rest)
+            if !Task.isCancelled { handle(.mouseRested) }
+        }
+    }
+}
+
+extension CGRect {
+    fileprivate func distance(to point: CGPoint) -> CGFloat {
+        hypot(max(minX - point.x, 0, point.x - maxX), max(minY - point.y, 0, point.y - maxY))
     }
 }

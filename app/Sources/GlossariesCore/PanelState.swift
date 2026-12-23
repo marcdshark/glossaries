@@ -45,8 +45,15 @@ public struct PanelState {
         /// The modifiers are the other ones held, not the key itself.
         case keyDown(UInt16, Modifiers, isRepeat: Bool)
         case keyUp(UInt16)
-        /// A click, a scroll or a media key such as volume.
+        /// A scroll or a media key such as volume.
         case otherInput
+        case clicked
+        /// How far the mouse went, and how much of that brought it closer to the panel.
+        case mouseMoved(distance: Double, closer: Double)
+        /// The caller sends this once the mouse has been still for a moment.
+        case mouseRested
+        case mouseEntered
+        case mouseLeft
         /// The caller sends this a moment after `isWaitingForHold` turns true.
         case heldLongEnough
         /// Opened by hand, not by dictating.
@@ -54,22 +61,29 @@ public struct PanelState {
         case close
     }
 
-    public enum Appearance { case hidden, solid }
+    public enum Appearance { case hidden, ghost, solid }
 
     public let key: DictationKey
     public let mode: Mode
+    /// How far the mouse may move before it counts as moving.
+    public let nudge: Double
 
     private var isOpen = false
+    private var isGhost = false
+    public private(set) var isMouseOver = false
+    /// What the mouse did since it last rested.
+    private var moved = (distance: 0.0, closer: 0.0)
     private var isDictating = false
     /// A modifier is down and nothing else was used with it so far, so it may still be a combination.
     private var isAlone = false
 
-    public init(key: DictationKey, mode: Mode) {
+    public init(key: DictationKey, mode: Mode, nudge: Double = 0) {
         self.key = key
         self.mode = mode
+        self.nudge = nudge
     }
 
-    public var appearance: Appearance { isOpen ? .solid : .hidden }
+    public var appearance: Appearance { !isOpen ? .hidden : isGhost && !isMouseOver ? .ghost : .solid }
     public var isWaitingForHold: Bool { mode == .hold && isAlone }
 
     public mutating func handle(_ event: Event) {
@@ -87,6 +101,22 @@ public struct PanelState {
             if !(key.code == 63 && code == 179) { isAlone = false }
         case .otherInput:
             isAlone = false
+        case .clicked:
+            isAlone = false
+            if !isMouseOver { isGhost = true }
+        case .mouseMoved(let distance, let closer):
+            moved.distance += distance
+            moved.closer += closer
+            // Heading for the panel: you want to use it, so it stays solid.
+            if moved.closer < moved.distance / 2 { countMovement() }
+        case .mouseRested:
+            countMovement()
+            moved = (0, 0)
+        case .mouseEntered:
+            isMouseOver = true
+        case .mouseLeft:
+            if isMouseOver { isGhost = true }
+            isMouseOver = false
         case .keyUp(key.code):
             if mode == .hold {
                 if isDictating { setDictating(false) }
@@ -100,15 +130,27 @@ public struct PanelState {
             if isWaitingForHold { setDictating(true) }
             isAlone = false
         case .open:
-            isOpen = true
+            setOpen(true)
         case .close:
-            isOpen = false
+            setOpen(false)
             isDictating = false
         }
     }
 
     private mutating func setDictating(_ dictating: Bool) {
         isDictating = dictating
-        isOpen = dictating
+        setOpen(dictating)
+    }
+
+    /// Every time it opens it starts solid.
+    private mutating func setOpen(_ open: Bool) {
+        if !isOpen { isMouseOver = false }
+        isOpen = open
+        isGhost = false
+        moved = (0, 0)
+    }
+
+    private mutating func countMovement() {
+        if !isMouseOver, moved.distance >= nudge { isGhost = true }
     }
 }

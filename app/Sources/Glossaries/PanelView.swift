@@ -3,6 +3,7 @@ import SwiftUI
 
 struct PanelView: View {
     let model: AppModel
+    let onDrag: (_ isDone: Bool) -> Void
 
     var body: some View {
         content
@@ -19,7 +20,11 @@ struct PanelView: View {
                 .accessibilityLabel(Words.close)
                 .padding(10)
             }
-            .modifier(Glass())
+            .modifier(Ghostly(appearance: model.appearance))
+            .gesture(
+                DragGesture(minimumDistance: 3, coordinateSpace: .global)
+                    .onChanged { _ in onDrag(false) }
+                    .onEnded { _ in onDrag(true) })
     }
 
     @ViewBuilder private var content: some View {
@@ -35,12 +40,14 @@ struct PanelView: View {
 
 private struct GlossaryView: View {
     let glossary: Glossary
+    @Environment(\.look) private var look
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             Text(glossary.name)
                 .font(.system(size: 13, weight: .medium))
                 .foregroundStyle(.secondary)
+                .opacity(look.quiet)
                 .padding(EdgeInsets(top: 16, leading: 20, bottom: 10, trailing: 48))
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 9) {
@@ -48,9 +55,11 @@ private struct GlossaryView: View {
                         VStack(alignment: .leading, spacing: 1) {
                             Text(term.name)
                                 .font(.system(size: 18, weight: .bold))
+                                .background { Halo() }
                             Text(term.explanation)
                                 .font(.system(size: 12))
                                 .foregroundStyle(.primary.opacity(0.7))
+                                .opacity(look.quiet)
                         }
                         .fixedSize(horizontal: false, vertical: true)
                     }
@@ -59,6 +68,19 @@ private struct GlossaryView: View {
                 .padding(EdgeInsets(top: 0, leading: 20, bottom: 20, trailing: 20))
             }
         }
+    }
+}
+
+/// A soft shade right behind a word, so it can be read when the panel itself is almost gone.
+private struct Halo: View {
+    @Environment(\.look) private var look
+
+    var body: some View {
+        Capsule()
+            .fill(Color(nsColor: .windowBackgroundColor))
+            .padding(EdgeInsets(top: -2, leading: -10, bottom: -2, trailing: -10))
+            .blur(radius: Tuning.haloBlur)
+            .opacity(look.halo)
     }
 }
 
@@ -74,32 +96,4 @@ private struct PermissionView: View {
         .multilineTextAlignment(.center)
         .padding(40)
     }
-}
-
-/// Liquid Glass where macOS has it, the standard blur before that.
-private struct Glass: ViewModifier {
-    /// Clear glass turns mid grey over a white page, which leaves no room for quiet text. This keeps it readable.
-    private static let shade = Color(nsColor: .windowBackgroundColor).opacity(0.6)
-
-    private let shape = RoundedRectangle(cornerRadius: 24)
-
-    func body(content: Content) -> some View {
-        if #available(macOS 26, *) {
-            content.background(Self.shade, in: shape).glassEffect(.regular, in: shape)
-        } else {
-            content.background(Blur().clipShape(shape))
-        }
-    }
-}
-
-private struct Blur: NSViewRepresentable {
-    func makeNSView(context: Context) -> NSVisualEffectView {
-        let view = NSVisualEffectView()
-        view.material = .popover
-        view.blendingMode = .behindWindow
-        view.state = .active
-        return view
-    }
-
-    func updateNSView(_ view: NSVisualEffectView, context: Context) {}
 }

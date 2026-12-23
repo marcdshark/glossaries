@@ -1,13 +1,22 @@
 import AppKit
+import GlossariesCore
 import SwiftUI
 
 /// The floating window. It never becomes key, so the keyboard stays with the app you are in.
 final class Panel: NSPanel {
     private static let size = NSSize(width: 480, height: 760)
     private static let margin: CGFloat = 16
-    private static let fade: TimeInterval = 0.15
 
     private var isShown = false
+    private var removal: Task<Void, Never>?
+    /// Where you hold the panel while you drag it, seen from its bottom left corner.
+    private var grip: CGPoint?
+
+    /// The top right corner where you left it. Nil until you drag it for the first time.
+    private var corner: CGPoint? {
+        get { UserDefaults.standard.string(forKey: "corner").map(NSPointFromString) }
+        set { UserDefaults.standard.set(newValue.map(NSStringFromPoint), forKey: "corner") }
+    }
 
     init(model: AppModel) {
         super.init(
@@ -19,37 +28,55 @@ final class Panel: NSPanel {
         isReleasedWhenClosed = false
         isOpaque = false
         backgroundColor = .clear
-        alphaValue = 0
-        contentView = FirstClickView(rootView: PanelView(model: model))
+        // The window's own shadow would draw a hard line around the soft edge.
+        hasShadow = false
+        animationBehavior = .none
+        contentView = FirstClickView(rootView: PanelView(model: model, onDrag: { [weak self] in self?.drag(isDone: $0) }))
+        NotificationCenter.default.addObserver(
+            self, selector: #selector(screensChanged), name: NSApplication.didChangeScreenParametersNotification, object: nil)
     }
 
     override var canBecomeKey: Bool { false }
     override var canBecomeMain: Bool { false }
 
+    /// Only the window. The view itself takes shape and dissolves.
     func setShown(_ shown: Bool) {
         guard shown != isShown else { return }
         isShown = shown
+        // While it dissolves, clicks already go to what is behind it.
+        ignoresMouseEvents = !shown
+        removal?.cancel()
         if shown {
-            moveToRightSide()
+            if !isVisible { putInPlace() }
             orderFrontRegardless()
-        }
-        NSAnimationContext.runAnimationGroup { context in
-            context.duration = Self.fade
-            animator().alphaValue = shown ? 1 : 0
-        } completionHandler: {
-            MainActor.assumeIsolated {
-                if !self.isShown { self.orderOut(nil) }
+        } else {
+            removal = Task {
+                try? await Task.sleep(for: .seconds(Tuning.dissolve * 1.5))
+                if !Task.isCancelled { orderOut(nil) }
             }
         }
     }
 
-    private func moveToRightSide() {
-        guard let area = NSScreen.main?.visibleFrame else { return }
-        let height = min(Self.size.height, area.height - 2 * Self.margin)
+    private func putInPlace() {
+        guard let current = NSScreen.main?.visibleFrame else { return }
         setFrame(
-            NSRect(x: area.maxX - Self.size.width - Self.margin, y: area.midY - height / 2,
-                   width: Self.size.width, height: height),
+            PanelPlace.frame(
+                size: Self.size, corner: corner, screens: NSScreen.screens.map(\.visibleFrame),
+                current: current, margin: Self.margin),
             display: true)
+    }
+
+    @objc private func screensChanged() {
+        if isShown { putInPlace() }
+    }
+
+    /// Follows the mouse itself, because the gesture's coordinates move along with the window.
+    private func drag(isDone: Bool) {
+        let mouse = NSEvent.mouseLocation
+        let grip = grip ?? CGPoint(x: mouse.x - frame.minX, y: mouse.y - frame.minY)
+        setFrameOrigin(CGPoint(x: mouse.x - grip.x, y: mouse.y - grip.y))
+        self.grip = isDone ? nil : grip
+        if isDone { corner = CGPoint(x: frame.maxX, y: frame.maxY) }
     }
 }
 
