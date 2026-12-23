@@ -28,6 +28,19 @@ import Testing
         #expect(recents("a", "b", "c", "a", "d").row == ["d", "c", "a"])
     }
 
+    /// Your agent made one while you read another.
+    @Test func oneYouDidNotOpenYetComesFirstToo() {
+        var recents = recents("a", "b", "c")
+        recents.add("d", most: 3)
+        #expect(recents.row == ["d", "c", "b"])
+        #expect(recents.last == "c")
+        recents.add("b", most: 3)
+        #expect(recents.row == ["d", "c", "b"])
+        var first = Recents()
+        first.add("a", most: 3)
+        #expect(first.row == ["a"])
+    }
+
     @Test func aShorterRowThanBeforeKeepsTheLastUsed() {
         var recents = recents("a", "b", "c", "d", most: 4)
         recents.use("b", most: 2)

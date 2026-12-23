@@ -19,7 +19,8 @@ final class Ours {
     enum Note: Equatable {
         case news(News)
         case getting
-        case installed(Installed)
+        /// - Parameter left: the folder you chose before, if the app could not find it.
+        case installed(Installed, left: URL?)
         case done(Outcome)
         case failed(Trouble)
     }
@@ -29,6 +30,8 @@ final class Ours {
     private(set) var note: Note?
     /// The app made this folder. For any other folder there is nothing to check or to get.
     private(set) var isOurs = false
+    /// The ids of what it added and updated since the app started. So they do not count as made by your agent.
+    private(set) var written: Set<String> = []
 
     /// The panel is open. Once you closed it on a failure, that makes way for the offer.
     var isOpen = false {
@@ -121,7 +124,8 @@ final class Ours {
     func makeFolder() throws -> URL { try glossaries.makeFolder(at: Self.place) }
 
     /// In the folder the app made for your own, or else in a new one.
-    func install() {
+    /// - Parameter left: the folder you chose before, if the app cannot find it.
+    func install(leaving left: URL?) {
         guard !isInstalling else { return }
         offer = .getting
         let folder = folder
@@ -132,8 +136,9 @@ final class Ours {
                     result = .done(outcome)
                 } else {
                     let installed = try await glossaries.install(at: Self.place)
-                    (new, result) = (installed.folder, .installed(installed))
+                    (new, result) = (installed.folder, .installed(installed, left: left))
                 }
+                written = await glossaries.written
                 if Task.isCancelled { return }
                 (offer, note) = (.arriving, result)
                 onInstalled(new)
@@ -150,6 +155,7 @@ final class Ours {
         work = Task {
             let result: Note
             do { result = .done(try await glossaries.update(folder)) } catch { result = .failed(Trouble(error)) }
+            written = await glossaries.written
             if Task.isCancelled { return }
             note = result
             await look()

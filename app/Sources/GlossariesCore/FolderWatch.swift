@@ -62,7 +62,7 @@ public final class FolderWatch: @unchecked Sendable {
             queue.async { [self] in if onChange != nil { look() } }
         }
         let renamed = current.take(contents, at: ProcessInfo.processInfo.systemUptime)
-        if current.glossaries != old.glossaries || current.folder != old.folder { onChange?(current, renamed) }
+        if current.glossaries != old.glossaries || current.folder != old.folder || current.hasStrays != old.hasStrays { onChange?(current, renamed) }
 
         timer?.cancel()
         timer = nil
@@ -85,7 +85,8 @@ public final class FolderWatch: @unchecked Sendable {
                 flags & UInt32(kFSEventStreamEventFlagRootChanged | kFSEventStreamEventFlagMustScanSubDirs) != 0
                     || FolderWatch.matters(path, isFile: flags & UInt32(kFSEventStreamEventFlagItemIsFile) != 0, in: watch.places)
             }
-            if matters { watch.look() }
+            // Without any glossary, one that was saved too deep matters too.
+            if matters || watch.current.glossaries.isEmpty && paths.contains(where: { $0.lowercased().hasSuffix(".md") }) { watch.look() }
         }
         // Also reports a folder that appears, or that moves together with a folder above it.
         let flags = kFSEventStreamCreateFlagUseCFTypes | kFSEventStreamCreateFlagFileEvents | kFSEventStreamCreateFlagWatchRoot

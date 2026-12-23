@@ -86,11 +86,17 @@ You send a message to your own agent, such as Claude Code or Codex, and it makes
 - **No glossaries yet:** one click on "Make Your Own" copies the message. Only then, and only if there is no folder yet that you chose or the app made, the app makes a new one: `~/Glossaries`, or "Glossaries 2" if there is anything with that name. If you want ours after that, they go in the same folder.
 - **You have some:** "Add or Edit Your Glossaries…", at the end of the full list and in the menu of the icon, opens a small sheet with one button, "Copy the Message".
 
-Then the panel says that it is copied and what to do: paste it to your agent. A second copy shows too. Close the panel and open it again before there is anything, and it says it is waiting for your first glossary. If you do have glossaries, you get those back when you close it, click "Back" or start dictating.
+Then the panel says that it is copied, what to do with it, and that you can close the panel in the meantime. A second copy shows too. Close it and open it again before there is anything, and it says it is waiting for your first glossary. If you do have glossaries, you get those back when you close it, click "Back" or start dictating, for example to answer your agent.
 
 The agent asks one question at a time: which topics, and whether you have notes or a folder it may read. It leaves your notes as they are, asks before it changes a glossary you have, and says in the end what it made and what it was not sure about.
 
-As soon as your agent has made the first one, the panel shows it by itself. If there are more at once, it shows the full list. If you closed the panel it stays closed, and the new glossary is there when you open it.
+As soon as your agent has made the first one, the panel shows it by itself. If there are more at once, it shows the full list. There are three exceptions:
+
+- **You closed the panel:** it stays closed, and the new glossary is there when you open it.
+- **You are reading or dictating:** nothing changes under your eyes. The new one is added to the names at the top.
+- **You never dictated with the app yet:** the panel first says that you are all set, and which key to press. The glossary is there when you do.
+
+If your agent saved something the app cannot show, in the wrong place or written in another way, the panel says so after about ten seconds, and to ask your agent to check it. If you choose another folder after copying, it says that the message still names the old one, with "Copy Again".
 
 New and changed files appear without a restart.
 
@@ -116,13 +122,13 @@ For a folder the app did not make, there is no checking and no "Get Latest Gloss
 
 ### 8. When something is wrong
 
-One sentence and one button each: folder missing, folder empty, a download that fails, permission missing. When there are no glossaries to show, the first button is "Use Our Glossaries" and "Choose Folder…" is a quieter second one. If a folder you chose is missing, it is the other way around. If the permission is taken away while the app runs, it says so within a few seconds.
+One sentence and one button each: folder missing, folder empty, a download that fails, permission missing. When there are no glossaries to show, "Use Our Glossaries" comes first, then "Make Your Own", and "Choose Folder…" is a quieter one below. If a folder you chose is missing, "Choose Folder…" comes first and "Use Our Glossaries" is the quieter one. If the permission is taken away while the app runs, it says so within a few seconds.
 
-- **Folder missing** (moved, renamed, or on a disk that is not connected): choose the folder again. About a second after it is back, so are your glossaries, on the one you were reading.
+- **Folder missing** (moved, renamed, or on a disk that is not connected): choose the folder again. About a second after it is back, so are your glossaries, on the one you were reading. The app never makes another folder in its place, so "Make Your Own" is not there. If you click "Use Our Glossaries", it says that you now see ours, and how to go back to your own folder.
 - **Folder not allowed:** your Mac does not let the app open it. Choose it again.
 - **Folder empty:** glossaries appear by themselves, or choose another folder.
 - **A download that fails** (no internet, too slow, disk full): it says which, with "Try Again". A new folder is there completely or not at all, and no glossary is ever half written.
-- **Folder missing or empty:** "Make Your Own" is there too. If the app cannot make a new folder, it says so, with "Try Again".
+- **No room for a new folder** when you click "Make Your Own": it says so, with "Try Again".
 - **Your home folder, or the whole disk:** the app does not accept these and says why, because too much changes in there.
 
 ## Settings

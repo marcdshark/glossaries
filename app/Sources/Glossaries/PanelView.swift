@@ -72,19 +72,19 @@ struct PanelView: View {
             case (.failed(let trouble), _):
                 MessageView(
                     title: Words.troubleTitle, text: Words.trouble(trouble),
-                    button: Words.tryAgain, action: model.ours.install, second: (Words.chooseFolder, model.chooseFolder))
+                    button: Words.tryAgain, action: model.useOurs, second: (Words.chooseFolder, model.chooseFolder))
             case (_, .found):
                 MessageView(
                     title: Words.noGlossariesTitle, text: Words.noGlossaries(in: model.folder.path),
-                    button: Words.useOurs, action: model.ours.install, makeOwn: model.makeOwn, second: (Words.chooseFolder, model.chooseFolder))
+                    button: Words.useOurs, action: model.useOurs, makeOwn: model.makeOwn, second: (Words.chooseFolder, model.chooseFolder))
             case (_, .missing) where model.isFirstFolder:
                 MessageView(
                     title: Words.offerTitle, text: Words.offer(at: model.folder.path),
-                    button: Words.useOurs, action: model.ours.install, makeOwn: model.makeOwn, second: (Words.chooseFolder, model.chooseFolder))
+                    button: Words.useOurs, action: model.useOurs, makeOwn: model.makeOwn, second: (Words.chooseFolder, model.chooseFolder))
             case (_, .missing):
                 MessageView(
                     title: Words.noFolderTitle, text: Words.noFolder(at: model.folder.path, why: .missing),
-                    button: Words.chooseFolder, action: model.chooseFolder, second: (Words.useOurs, model.ours.install))
+                    button: Words.chooseFolder, action: model.chooseFolder, second: (Words.useOurs, model.useOurs))
             case (_, .refused), (_, .failed):
                 MessageView(
                     title: Words.noFolderTitle, text: Words.noFolder(at: model.folder.path, why: model.library.folder),
@@ -107,6 +107,10 @@ struct PanelView: View {
                 title: Words.copiedTitle, text: Words.copied, button: Words.copyAgain, action: model.makeOwn, second: (Words.back, model.endOwn), isDone: true)
         case .waiting:
             MessageView(title: Words.waitingTitle, text: Words.waiting, button: Words.copyAgain, action: model.makeOwn, second: (Words.back, model.endOwn))
+        case .strays:
+            MessageView(title: Words.straysTitle, text: Words.strays, button: Words.copyAgain, action: model.makeOwn, second: (Words.back, model.endOwn))
+        case .moved:
+            MessageView(title: Words.movedTitle, text: Words.moved, button: Words.copyAgain, action: model.makeOwn, second: (Words.back, model.endOwn))
         case .failed:
             MessageView(title: Words.troubleTitle, text: Words.noNewFolder, button: Words.tryAgain, action: model.makeOwn, second: (Words.back, model.endOwn))
         }

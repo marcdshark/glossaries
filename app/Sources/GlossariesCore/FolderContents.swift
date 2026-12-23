@@ -18,6 +18,8 @@ public struct FolderContents: Sendable {
     public private(set) var folder = Folder.found
     /// Files that are there but do not read as a glossary, maybe because someone is still writing them.
     private(set) var unfinished: Set<String> = []
+    /// There is no glossary, but there are files that may have been meant as one: in the wrong place, or written in another way.
+    private(set) var hasStrays = false
     /// Areas and files that are there but could not be opened.
     private var closed: Set<String> = []
     /// What to watch: the folder, and whatever links in it lead to. As macOS spells them, without links and in the right upper and lower case.
@@ -36,13 +38,24 @@ public struct FolderContents: Sendable {
         for area in areas {
             follow(area)
             for file in files(in: area) {
-                let domain = file.deletingPathExtension().lastPathComponent
-                guard file.pathExtension.lowercased() == "md", domain.lowercased() != "readme" else { continue }
+                guard Self.isMarkdown(file) else { continue }
                 follow(file)
-                read(file, as: area.lastPathComponent + "/" + domain)
+                read(file, as: area.lastPathComponent + "/" + file.deletingPathExtension().lastPathComponent)
             }
         }
         glossaries.sort(by: Glossary.isBefore)
+        if glossaries.isEmpty, closed.isEmpty { hasStrays = !unfinished.isEmpty || Self.hasMarkdown(in: folder) }
+    }
+
+    private static func isMarkdown(_ file: URL) -> Bool {
+        file.pathExtension.lowercased() == "md" && file.deletingPathExtension().lastPathComponent.lowercased() != "readme"
+    }
+
+    /// Anywhere in it, but in a big folder it does not look forever.
+    private static func hasMarkdown(in folder: URL) -> Bool {
+        let items = FileManager.default.enumerator(
+            at: folder.resolvingSymlinksInPath(), includingPropertiesForKeys: nil, options: [.skipsHiddenFiles, .skipsPackageDescendants])
+        return items?.lazy.prefix(1000).contains { ($0 as? URL).map(isMarkdown) == true } == true
     }
 
     /// Whether this glossary may still be there, although it cannot be read now.

@@ -5,12 +5,16 @@ import Foundation
 public struct Library: Sendable {
     public private(set) var glossaries: [Glossary] = []
     public private(set) var folder = FolderContents.Folder.unread
+    /// There is no glossary, but for a while now there are files that may have been meant as one.
+    public private(set) var hasStrays = false
 
     /// How long a file must stay the same, in seconds.
     private let settle: Double
     /// How long a good version stays when its file no longer reads as a glossary.
     private let patience: Double
     private var waiting: [String: Change] = [:]
+    /// When the strays count. Until then your agent may still be writing them.
+    private var straysDue: Double?
 
     private struct Change {
         /// Nil when it is gone, or not finished.
@@ -25,15 +29,16 @@ public struct Library: Sendable {
     }
 
     /// When to look at the folder again, even if macOS reports nothing new.
-    var nextLook: Double? { waiting.values.map(\.due).min() }
+    var nextLook: Double? { (waiting.values.map(\.due) + [straysDue].compactMap { $0 }).min() }
 
     /// Takes over what changed for long enough. The first time that is everything, so starting the app never waits.
     /// - Returns: the renamed ones, from their old id to their new one.
     mutating func take(_ contents: FolderContents, at now: Double) -> [String: String] {
         guard folder != .unread else {
-            (glossaries, folder) = (contents.glossaries, contents.folder)
+            (glossaries, folder, hasStrays) = (contents.glossaries, contents.folder, contents.hasStrays)
             return [:]
         }
+        takeStrays(contents.hasStrays, at: now)
         let found = Dictionary(contents.glossaries.map { ($0.id, $0) }) { first, _ in first }
         let old = Dictionary(glossaries.map { ($0.id, $0) }) { first, _ in first }
         var shown = old
@@ -60,6 +65,12 @@ public struct Library: Sendable {
             let twins = glossaries.filter { $0.terms == glossary.terms }
             if twins.count == 1 { renamed[glossary.id] = twins[0].id }
         }
+    }
+
+    private mutating func takeStrays(_ areThere: Bool, at now: Double) {
+        guard areThere, !hasStrays else { (hasStrays, straysDue) = (areThere, nil); return }
+        let due = straysDue ?? now + patience
+        (hasStrays, straysDue) = now >= due ? (true, nil) : (false, due)
     }
 
     private mutating func isDue(_ id: String, _ glossary: Glossary?, isUnfinished: Bool = false, at now: Double) -> Bool {
