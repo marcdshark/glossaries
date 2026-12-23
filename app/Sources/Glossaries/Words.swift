@@ -8,6 +8,11 @@ enum Words {
     static let quit = "Quit"
     static let allGlossaries = "All Glossaries"
 
+    static let search = "Search"
+    static let searchHint = "Find a glossary or a term"
+    static func glossary(of terms: Int) -> String { "Glossary with \(terms) \(terms == 1 ? "term" : "terms")" }
+    static let nothingFound = "Nothing here goes by that name, so try another word."
+
     static let key = "Dictation Key"
     static let mode = "How You Use It"
     static let press = "Press to start, press to stop"

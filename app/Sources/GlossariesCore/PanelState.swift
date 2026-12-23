@@ -59,6 +59,9 @@ public struct PanelState {
         /// You hold an edge of the panel. The mouse may be just outside it.
         case resizeBegan
         case resizeEnded
+        case searchBegan
+        /// You picked something, closed search, or it lost the keyboard.
+        case searchEnded
         /// The caller sends this a moment after `isWaitingForHold` turns true.
         case heldLongEnough
         /// Opened by hand, not by dictating.
@@ -85,6 +88,8 @@ public struct PanelState {
     /// The last click began on the panel, so a drag moves the panel itself.
     private var isHeld = false
     public private(set) var isResizing = false
+    /// The search field is open and has the keyboard. It ends as soon as a press counts as dictating.
+    public private(set) var isSearching = false
     /// What the mouse did since it last rested.
     private var moved = (distance: 0.0, closer: 0.0)
     public private(set) var isDictating = false
@@ -98,7 +103,7 @@ public struct PanelState {
     }
 
     public var appearance: Appearance { !isOpen ? .hidden : isGhost && !staysSolid ? .ghost : .solid }
-    private var staysSolid: Bool { isMouseOver || isResizing || isGreeting }
+    private var staysSolid: Bool { isMouseOver || isResizing || isGreeting || isSearching }
     public var isWaitingForHold: Bool { mode == .hold && isAlone }
 
     public mutating func handle(_ event: Event) {
@@ -119,7 +124,7 @@ public struct PanelState {
         case .clicked:
             isAlone = false
             isHeld = isOpen && isMouseOver
-            if !isMouseOver { isGhost = true }
+            if !isMouseOver { (isGhost, isSearching) = (true, false) }
         case .mouseMoved(let distance, let closer):
             move(distance, closer)
         case .mouseDragged(let distance, let closer):
@@ -139,6 +144,14 @@ public struct PanelState {
             isResizing = isOpen
         case .resizeEnded:
             isResizing = false
+            isGhost = false
+            moved = (0, 0)
+        case .searchBegan:
+            isSearching = isOpen && !isGreeting
+        case .searchEnded:
+            // Not when a click elsewhere already ended it, because that makes a ghost.
+            guard isSearching else { break }
+            isSearching = false
             isGhost = false
             moved = (0, 0)
         case .keyUp(key.code):
@@ -179,6 +192,7 @@ public struct PanelState {
         isOpen = open
         isGhost = false
         isResizing = isResizing && open
+        isSearching = false
         isGreeting = false
         isGreetingOver = false
         moved = (0, 0)

@@ -62,7 +62,14 @@ The terms move along a little with your fingers, then the next glossary slides i
 
 ### 4. Find a glossary or a term
 
-Click search, type, pick. Search takes the keyboard and gives it back as soon as you pick or close it.
+Click the magnifying glass at the top, type, pick. The names in the line make room for what you type, and results replace the terms with every letter. Until you type, you keep seeing what you were reading.
+
+- **Best match first:** the whole name, then names that start with it, then a word that starts with it, then the middle of a word. Capitals, accents, hyphens and spaces do not matter. If nothing fits, one wrong letter is forgiven.
+- Each result is one line: the name, its explanation, and on the right the glossary it is from (or the area, for a glossary).
+- **Pick** with a click, or with the arrow keys and Return. The glossary opens with the term in view, marked for a moment.
+- **Close** with Esc or the magnifying glass. You are back where you were.
+
+Search is the only moment the panel takes the keyboard. Your own app stays in front, and gets the keyboard back as soon as you pick, close search, click in another app or dictate. So dictated text never lands in search. The panel stays solid while search is open.
 
 ### 5. Browse without dictating
 

@@ -55,8 +55,23 @@ final class AppModel {
     /// How far your fingers went sideways, while it is not yet enough to switch.
     private(set) var pull = 0.0
 
+    private(set) var isSearching = false
+    var query = "" {
+        didSet { find() }
+    }
+    /// Best first.
+    private(set) var results: [Finder.Match] = []
+    /// The place of the one Return picks.
+    private(set) var selected = 0
+    var selectedResult: Finder.Match? { results.indices.contains(selected) ? results[selected] : nil }
+    /// What you picked last, so its term can be shown and marked.
+    private(set) var picked: Finder.Match?
+    /// While you typed nothing yet, you keep seeing what you were reading.
+    var showsResults: Bool { isSearching && !query.trimmingCharacters(in: .whitespaces).isEmpty }
+
     @ObservationIgnored private let defaults = UserDefaults.standard
     @ObservationIgnored private var state: PanelState
+    @ObservationIgnored private var finder = Finder([]) { didSet { find() } }
     @ObservationIgnored private var holdTimer: Task<Void, Never>?
     @ObservationIgnored private var greetingTimer: Task<Void, Never>?
     @ObservationIgnored private var restTimer: Task<Void, Never>?
@@ -83,18 +98,31 @@ final class AppModel {
 
     func glossary(_ id: String) -> Glossary? { glossaries.first { $0.id == id } }
 
-    func turn(to new: Page) {
+    func turn(to new: Page, picked match: Finder.Match? = nil) {
+        picked = match
         if case .glossary(let id) = new { recents.use(id, most: Tuning.recents) }
         side = place(of: new) < place(of: page) ? -1 : 1
         page = new
         pull = 0
+        endSearch()
     }
 
     /// The full list stands before the first of the row.
     private func place(of page: Page) -> Int { row.firstIndex { .glossary($0.id) == page } ?? -1 }
 
     /// The full list, and with a second click back to what you were reading.
-    func toggleList() { turn(to: page == .list ? lastPage : .list) }
+    func toggleList() { turn(to: page == .list && !showsResults ? lastPage : .list) }
+
+    func toggleSearch() { handle(isSearching ? .searchEnded : .searchBegan) }
+
+    /// Gives the keyboard back to the app you were in.
+    func endSearch() { if isSearching { handle(.searchEnded) } }
+
+    func select(_ step: Int) { selected = max(0, min(selected + step, results.count - 1)) }
+
+    func pick(_ match: Finder.Match) { turn(to: .glossary(match.glossary.id), picked: match) }
+
+    private func find() { (results, selected) = (finder.find(query, most: Tuning.results), 0) }
 
     func swiped(_ answer: Swipe.Answer) {
         switch answer {
@@ -193,6 +221,7 @@ final class AppModel {
 
     private func readFolder() {
         glossaries = Glossary.read(folder: folder)
+        finder = Finder(glossaries)
         if case .glossary(let id) = page, glossary(id) == nil { page = .list }
     }
 
@@ -210,6 +239,12 @@ final class AppModel {
 
     private func handle(_ event: PanelState.Event) {
         state.handle(event)
+        // Before anything else, so the keyboard is back before you say a word.
+        if isSearching != state.isSearching {
+            isSearching = state.isSearching
+            if isSearching { (query, picked) = ("", nil) }
+            panel.setSearching(isSearching)
+        }
         if state.isDictating, isAllowed, isSettingUp, !glossaries.isEmpty { isSettingUp = false }
         // The words stay while it dissolves.
         if state.appearance != .hidden, isGreeting != state.isGreeting { isGreeting = state.isGreeting }

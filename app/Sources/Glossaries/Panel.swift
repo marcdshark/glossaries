@@ -2,7 +2,7 @@ import AppKit
 import GlossariesCore
 import SwiftUI
 
-/// The floating window. It never becomes key, so the keyboard stays with the app you are in.
+/// The floating window. It never becomes key, so the keyboard stays with the app you are in. Only its search field takes it.
 final class Panel: NSPanel {
     private let model: AppModel
     private var isMessage = false
@@ -12,6 +12,8 @@ final class Panel: NSPanel {
     private var grip: CGPoint?
     /// The edge you hold to resize the panel, with the frame and the mouse as they were when you took it.
     private var held: (edge: PanelEdge, frame: CGRect, mouse: CGPoint)?
+
+    private lazy var search = SearchField(model: model)
 
     private var swipe = Swipe(distance: Tuning.swipe)
     /// The start of a gesture that may still turn out to be scrolling.
@@ -33,6 +35,8 @@ final class Panel: NSPanel {
         level = .statusBar
         collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
         hidesOnDeactivate = false
+        // Command+H in search would hide it for good.
+        canHide = false
         isReleasedWhenClosed = false
         isOpaque = false
         backgroundColor = .clear
@@ -77,6 +81,10 @@ final class Panel: NSPanel {
         }
     }
 
+    func setSearching(_ searching: Bool) {
+        if searching { search.open(on: self) } else { search.close() }
+    }
+
     private func putInPlace() {
         guard let current = NSScreen.main?.visibleFrame else { return }
         let screens = NSScreen.screens.map(\.visibleFrame)
@@ -86,6 +94,7 @@ final class Panel: NSPanel {
                 size: Tuning.size, own: model.ownSize, least: Tuning.least,
                 corner: corner, screens: screens, current: current, margin: Tuning.margin)
         setFrame(place, display: true)
+        search.putInPlace(on: self)
         // Takes its new size at once. Otherwise the view would grow into it while it takes shape.
         contentView?.layoutSubtreeIfNeeded()
     }
@@ -111,7 +120,7 @@ final class Panel: NSPanel {
     private func isSwipe(_ event: NSEvent) -> Bool {
         // Fingers that only rest on the trackpad.
         if event.phase == .mayBegin { return true }
-        guard isShown, !isMessage else { return false }
+        guard isShown, !isMessage, !model.isSearching else { return false }
         guard let phase = Swipe.Phase(event) else { return isRowWheeled(event) }
         if phase == .began {
             waiting = nil
@@ -167,6 +176,7 @@ final class Panel: NSPanel {
         let mouse = NSEvent.mouseLocation
         let move = CGVector(dx: mouse.x - held.mouse.x, dy: mouse.y - held.mouse.y)
         setFrame(held.edge.resized(held.frame, by: move, least: Tuning.least, screen: screen), display: true)
+        search.putInPlace(on: self)
         showPointer(for: held.edge)
     }
 

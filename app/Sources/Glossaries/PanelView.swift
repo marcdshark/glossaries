@@ -52,12 +52,27 @@ struct PanelView: View {
 
 struct GlossaryView: View {
     let glossary: Glossary
+    /// The term you picked in search.
+    let picked: Int?
+    @State private var marked: Int?
     @Environment(\.look) private var look
 
     var body: some View {
+        ScrollViewReader { reader in
+            terms.task(id: picked) {
+                guard let picked else { return marked = nil }
+                reader.scrollTo(picked, anchor: .center)
+                withAnimation(.easeOut(duration: Tuning.switching)) { marked = picked }
+                try? await Task.sleep(for: .seconds(Tuning.marked))
+                if !Task.isCancelled { withAnimation(.smooth(duration: 0.8)) { marked = nil } }
+            }
+        }
+    }
+
+    private var terms: some View {
         ScrollView {
-            LazyVGrid(columns: [column], spacing: Tuning.gap.height) {
-                ForEach(Array(glossary.terms.enumerated()), id: \.offset) { _, term in
+            TermGrid {
+                ForEach(Array(glossary.terms.enumerated()), id: \.offset) { index, term in
                     VStack(alignment: .leading, spacing: 1) {
                         Text(term.name)
                             .font(.system(size: 18, weight: .bold))
@@ -68,16 +83,48 @@ struct GlossaryView: View {
                             .opacity(look.quiet)
                     }
                     .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background {
+                        RoundedRectangle(cornerRadius: 10)
+                            .fill(.primary.opacity(marked == index ? Tuning.mark * look.quiet : 0))
+                            .padding(EdgeInsets(top: -6, leading: -10, bottom: -7, trailing: -10))
+                    }
                 }
             }
             .padding(EdgeInsets(top: SoftEnds.top, leading: Tuning.edge, bottom: Tuning.edge, trailing: Tuning.edge))
         }
         .modifier(SoftEnds())
     }
+}
 
-    /// As many columns as fit. A block may be squeezed a little, for a scroll bar or a slightly smaller screen.
-    private var column: GridItem {
-        GridItem(.adaptive(minimum: Tuning.block * 0.9), spacing: Tuning.gap.width, alignment: .topLeading)
+/// As many columns as fit, row by row. Unlike LazyVGrid it knows where every term is, so search can go straight to one.
+private struct TermGrid: Layout {
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let width = proposal.width ?? Tuning.block
+        return CGSize(width: width, height: frames(of: subviews, in: width).map(\.maxY).max() ?? 0)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        for (view, frame) in zip(subviews, frames(of: subviews, in: bounds.width)) {
+            view.place(at: CGPoint(x: bounds.minX + frame.minX, y: bounds.minY + frame.minY), proposal: ProposedViewSize(width: frame.width, height: nil))
+        }
+    }
+
+    private func frames(of subviews: Subviews, in width: CGFloat) -> [CGRect] {
+        let gap = Tuning.gap
+        // A block may be squeezed a little, for a scroll bar or a slightly smaller screen.
+        let columns = max(1, Int((width + gap.width) / (Tuning.block * 0.9 + gap.width)))
+        let block = (width - gap.width * CGFloat(columns - 1)) / CGFloat(columns)
+        let heights = subviews.map { $0.sizeThatFits(ProposedViewSize(width: block, height: nil)).height }
+        var frames: [CGRect] = [], y = 0.0
+        for start in stride(from: 0, to: heights.count, by: columns) {
+            let row = heights[start..<min(start + columns, heights.count)]
+            for (column, height) in row.enumerated() {
+                frames.append(CGRect(x: CGFloat(column) * (block + gap.width), y: y, width: block, height: height))
+            }
+            y += (row.max() ?? 0) + gap.height
+        }
+        return frames
     }
 }
 

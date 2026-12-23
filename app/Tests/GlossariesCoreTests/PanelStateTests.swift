@@ -533,3 +533,116 @@ extension PanelState {
         #expect(panel.appearance == .solid)
     }
 }
+
+@Suite struct Searching {
+    private func searching(_ mode: PanelState.Mode = .press, key: UInt16 = fn, dictating: Bool = false) -> PanelState {
+        var panel = PanelState(key: DictationKey(code: key), mode: mode, nudge: 40)
+        if dictating { panel.tap(key) } else { panel.handle(.open) }
+        panel.handle(.mouseEntered)
+        panel.handle(.searchBegan)
+        return panel
+    }
+
+    @Test func opensOnlyInAnOpenPanel() {
+        #expect(searching().isSearching)
+        var panel = PanelState(key: DictationKey(code: fn), mode: .press)
+        panel.handle(.searchBegan)
+        #expect(!panel.isSearching)
+        panel.handle(.open)
+        #expect(!panel.isSearching)
+    }
+
+    @Test func notWhileItSaysItIsReady() {
+        var panel = PanelState(key: DictationKey(code: fn), mode: .press)
+        panel.handle(.greet)
+        panel.handle(.searchBegan)
+        #expect(!panel.isSearching)
+    }
+
+    @Test func staysSolidWhileYouType() {
+        var panel = searching()
+        panel.handle(.mouseLeft)
+        panel.handle(.mouseMoved(distance: 500, closer: 0))
+        panel.down(d)
+        #expect(panel.appearance == .solid)
+        #expect(panel.isSearching)
+    }
+
+    @Test func solidAfterPickingUntilTheMouseMoves() {
+        var panel = searching()
+        panel.handle(.mouseLeft)
+        panel.handle(.mouseMoved(distance: 500, closer: 0))
+        panel.handle(.searchEnded)
+        #expect(!panel.isSearching)
+        #expect(panel.appearance == .solid)
+        panel.handle(.mouseMoved(distance: 50, closer: 0))
+        #expect(panel.appearance == .ghost)
+    }
+
+    @Test func clickingElsewhereEndsItAndMakesAGhost() {
+        var panel = searching()
+        panel.handle(.clicked)
+        #expect(panel.isSearching)
+        panel.handle(.mouseLeft)
+        panel.handle(.clicked)
+        #expect(!panel.isSearching)
+        #expect(panel.appearance == .ghost)
+        // Closing the field makes macOS report that it lost the keyboard.
+        panel.handle(.searchEnded)
+        #expect(panel.appearance == .ghost)
+    }
+
+    @Test func closingThePanelEndsIt() {
+        var panel = searching()
+        panel.handle(.close)
+        #expect(!panel.isSearching)
+        panel.handle(.open)
+        #expect(!panel.isSearching)
+    }
+
+    @Test(arguments: [fn, rightOption]) func pressToStartEndsItAndKeepsThePanel(key: UInt16) {
+        var panel = searching(key: key)
+        panel.tap(key)
+        #expect(!panel.isSearching)
+        #expect(panel.isDictating)
+        #expect(panel.appearance == .solid)
+    }
+
+    @Test func pressToStopEndsItAndHidesThePanel() {
+        var panel = searching(dictating: true)
+        #expect(panel.isSearching)
+        panel.tap(fn)
+        #expect(!panel.isSearching)
+        #expect(panel.appearance == .hidden)
+    }
+
+    @Test func aNormalKeyEndsItAsItGoesDown() {
+        for mode in [PanelState.Mode.press, .hold] {
+            var panel = searching(mode, key: f5)
+            panel.down(f5)
+            #expect(!panel.isSearching)
+        }
+    }
+
+    @Test func holdingEndsItBeforeYouLetGo() {
+        var panel = searching(.hold)
+        panel.down(fn)
+        #expect(panel.isWaitingForHold)
+        panel.handle(.heldLongEnough)
+        #expect(!panel.isSearching)
+        #expect(panel.appearance == .solid)
+        panel.handle(.keyUp(fn))
+        #expect(panel.appearance == .hidden)
+    }
+
+    /// Fn+Delete and Command+A must keep working on what you typed, instead of landing in the app behind it.
+    @Test(arguments: [PanelState.Mode.press, .hold]) func aCombinationDoesNotEndIt(mode: PanelState.Mode) {
+        var panel = searching(mode)
+        panel.down(fn)
+        panel.down(leftArrow, .fn)
+        panel.handle(.heldLongEnough)
+        panel.handle(.keyUp(leftArrow))
+        panel.handle(.keyUp(fn))
+        #expect(panel.isSearching)
+    }
+}

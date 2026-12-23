@@ -33,6 +33,14 @@ enum Tuning {
     static let slide = 32.0
     static let switching = 0.22
 
+    // MARK: Search
+
+    /// The most it shows. The best ones come first.
+    static let results = 40
+    /// How long a term you picked stays marked, in seconds, and how dark the mark is.
+    static let marked = 1.6
+    static let mark = 0.1
+
     /// How long the panel says it is ready after the app starts.
     static let greeting: Duration = .seconds(3)
 

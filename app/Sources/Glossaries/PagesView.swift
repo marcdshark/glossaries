@@ -1,39 +1,64 @@
 import GlossariesCore
 import SwiftUI
 
-/// The row of recent glossaries, with below it the full list or one glossary.
+/// The line with the recent glossaries and search, with below it the full list, one glossary, or what search found.
 struct PagesView: View {
     let model: AppModel
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         VStack(spacing: 0) {
-            RecentRow(model: model)
+            TopLine(model: model)
             ZStack {
-                switch model.page {
-                case .list: ListView(model: model).transition(turn)
-                case .glossary(let id):
-                    if let glossary = model.glossary(id) { GlossaryView(glossary: glossary).id(id).transition(turn) }
+                // Stays where you scrolled to, for when you close search without picking anything.
+                page
+                    .animation(model.showsResults ? .leave : .arrive) { $0.opacity(model.showsResults ? 0 : 1) }
+                    .allowsHitTesting(!model.showsResults)
+                    .accessibilityHidden(model.showsResults)
+                if model.showsResults {
+                    ResultsView(model: model)
+                        .transition(.asymmetric(insertion: .opacity.animation(.arrive), removal: .opacity.animation(.leave)))
                 }
             }
-            .offset(x: reduceMotion ? 0 : model.pull * Tuning.give)
-            .animation(.smooth(duration: Tuning.switching), value: model.page)
-            .animation(.smooth(duration: Tuning.switching), value: model.pull)
         }
     }
 
-    /// The old page is nearly gone before the new one shows, so two texts never lie on top of each other.
+    private var page: some View {
+        ZStack {
+            switch model.page {
+            case .list: ListView(model: model).transition(turn)
+            case .glossary(let id):
+                if let glossary = model.glossary(id) {
+                    GlossaryView(glossary: glossary, picked: model.picked?.glossary.id == id ? model.picked?.term : nil)
+                        .id(id).transition(turn)
+                }
+            }
+        }
+        .offset(x: reduceMotion ? 0 : model.pull * Tuning.give)
+        .animation(.smooth(duration: Tuning.switching), value: model.page)
+        .animation(.smooth(duration: Tuning.switching), value: model.pull)
+    }
+
     private var turn: AnyTransition {
-        let half = Tuning.switching / 2
-        return .asymmetric(
-            insertion: .opacity.animation(.easeOut(duration: half).delay(half / 3))
-                .combined(with: .offset(x: reduceMotion ? 0 : model.side * Tuning.slide)),
-            removal: .opacity.animation(.easeOut(duration: half / 2)))
+        .asymmetric(
+            insertion: .opacity.animation(.arrive).combined(with: .offset(x: reduceMotion ? 0 : model.side * Tuning.slide)),
+            removal: .opacity.animation(.leave))
     }
 }
 
-/// One line with the recent glossaries. The open one is marked, and in the middle when there are more than fit.
-private struct RecentRow: View {
+extension Animation {
+    /// What was there is nearly gone before the next arrives, so two texts never lie on top of each other.
+    fileprivate static let leave = easeOut(duration: Tuning.switching / 4)
+    fileprivate static let arrive = easeOut(duration: Tuning.switching / 2).delay(Tuning.switching / 6)
+}
+
+/// The full list, search and the recent glossaries. The open one is marked, and in the middle when there are more than fit.
+struct TopLine: View {
+    private static let height = 28.0
+    private static let icon = 16.0
+    /// The icons line up with the terms, and × has its own place on the right.
+    private static let insets = EdgeInsets(top: Tuning.grab, leading: Tuning.edge - NameButton<Text>.side, bottom: 0, trailing: 48)
+
     /// The names fade over this distance where there are more than fit.
     private static let fade = 16.0
     let model: AppModel
@@ -41,42 +66,127 @@ private struct RecentRow: View {
 
     var body: some View {
         HStack(spacing: 0) {
-            NameButton(isOpen: model.page == .list, action: model.toggleList) {
-                Image(systemName: "square.grid.2x2").accessibilityLabel(Words.allGlossaries)
+            NameButton(isOpen: model.page == .list && !model.isSearching, action: model.toggleList) {
+                Image(systemName: "square.grid.2x2").frame(width: Self.icon).accessibilityLabel(Words.allGlossaries)
             }
-            ScrollViewReader { reader in
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 2) {
-                        ForEach(model.row) { glossary in
-                            NameButton(isOpen: model.page == .glossary(glossary.id)) {
-                                model.turn(to: .glossary(glossary.id))
-                            } label: {
-                                Text(glossary.name).fixedSize()
-                            }
-                        }
-                    }
+            HStack(spacing: 0) {
+                NameButton(isOpen: false, rest: model.isSearching ? 1 : 0.6, action: model.toggleSearch) {
+                    Image(systemName: "magnifyingglass").frame(width: Self.icon).accessibilityLabel(Words.search)
                 }
-                .contentMargins(.horizontal, Self.fade, for: .scrollContent)
-                .onAppear { show(model.page, in: reader) }
-                .onChange(of: model.page) { withAnimation(.smooth(duration: Tuning.switching)) { show(model.page, in: reader) } }
+                names
+                    .animation(model.isSearching ? .leave : .arrive) { $0.opacity(model.isSearching ? 0 : 1) }
+                    .allowsHitTesting(!model.isSearching)
+                    .accessibilityHidden(model.isSearching)
             }
-            .mask {
-                HStack(spacing: 0) {
-                    LinearGradient(colors: [.clear, .black], startPoint: .leading, endPoint: .trailing).frame(width: Self.fade)
-                    Color.black
-                    LinearGradient(colors: [.black, .clear], startPoint: .leading, endPoint: .trailing).frame(width: Self.fade)
-                }
+            // The text you type lies over this, in a window of its own.
+            .background {
+                Capsule().fill(.primary.opacity(model.isSearching ? 0.12 : 0)).frame(height: 24)
+                    .animation(.smooth(duration: Tuning.switching), value: model.isSearching)
             }
         }
         .font(.system(size: 13, weight: .medium))
-        .frame(height: 28)
-        // The icon lines up with the terms, and × has its own place on the right.
-        .padding(EdgeInsets(top: Tuning.grab, leading: Tuning.edge - NameButton<Text>.side, bottom: 0, trailing: 48))
+        .frame(height: Self.height)
+        .padding(Self.insets)
         .opacity(look.quiet)
+    }
+
+    /// Where the text you type goes, for a panel with this frame on the screen.
+    static func field(in panel: CGRect) -> CGRect {
+        let left = insets.leading + 2 * (icon + 2 * NameButton<Text>.side)
+        return CGRect(
+            x: panel.minX + left, y: panel.maxY - insets.top - height,
+            width: panel.width - left - insets.trailing - NameButton<Text>.side, height: height)
+    }
+
+    private var names: some View {
+        ScrollViewReader { reader in
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 2) {
+                    ForEach(model.row) { glossary in
+                        NameButton(isOpen: model.page == .glossary(glossary.id)) {
+                            model.turn(to: .glossary(glossary.id))
+                        } label: {
+                            Text(glossary.name).fixedSize()
+                        }
+                    }
+                }
+            }
+            .contentMargins(.horizontal, Self.fade, for: .scrollContent)
+            .onAppear { show(model.page, in: reader) }
+            .onChange(of: model.page) { withAnimation(.smooth(duration: Tuning.switching)) { show(model.page, in: reader) } }
+        }
+        .mask {
+            HStack(spacing: 0) {
+                LinearGradient(colors: [.clear, .black], startPoint: .leading, endPoint: .trailing).frame(width: Self.fade)
+                Color.black
+                LinearGradient(colors: [.black, .clear], startPoint: .leading, endPoint: .trailing).frame(width: Self.fade)
+            }
+        }
     }
 
     private func show(_ page: Page, in reader: ScrollViewProxy) {
         if case .glossary(let id) = page { reader.scrollTo(id, anchor: .center) }
+    }
+}
+
+/// What search found, best first, one line each. With where it is from on the right.
+private struct ResultsView: View {
+    let model: AppModel
+
+    var body: some View {
+        if model.results.isEmpty {
+            Text(Words.nothingFound)
+                .font(.system(size: 14))
+                .foregroundStyle(.secondary)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+        } else {
+            ScrollViewReader { reader in
+                ScrollView {
+                    LazyVStack(spacing: 0) {
+                        ForEach(Array(model.results.enumerated()), id: \.element.id) { index, match in
+                            ResultRow(match: match, isSelected: index == model.selected) { model.pick(match) }
+                        }
+                    }
+                }
+                .contentMargins(.horizontal, Tuning.edge - ResultRow.side, for: .scrollContent)
+                .contentMargins(.top, SoftEnds.top, for: .scrollContent)
+                .contentMargins(.bottom, Tuning.edge, for: .scrollContent)
+                .modifier(SoftEnds())
+                .onChange(of: model.query) { if let first = model.results.first { reader.scrollTo(first.id, anchor: .top) } }
+                .onChange(of: model.selected) { if let match = model.selectedResult { reader.scrollTo(match.id) } }
+            }
+        }
+    }
+}
+
+private struct ResultRow: View {
+    static let side = 10.0
+    let match: Finder.Match
+    let isSelected: Bool
+    let action: () -> Void
+    @State private var isHovered = false
+
+    var body: some View {
+        HStack(alignment: .firstTextBaseline, spacing: 12) {
+            Text(match.name).font(.system(size: 15, weight: .bold)).layoutPriority(1)
+            Text(match.term.map { match.glossary.terms[$0].explanation } ?? Words.glossary(of: match.glossary.terms.count))
+                .foregroundStyle(.primary.opacity(0.7))
+            Spacer(minLength: 0)
+            Text(match.term == nil ? match.glossary.area.capitalized : match.glossary.name)
+                .foregroundStyle(.secondary)
+                .layoutPriority(1)
+        }
+        .font(.system(size: 12))
+        .lineLimit(1)
+        .padding(.horizontal, Self.side)
+        .frame(height: 30)
+        .background(.primary.opacity(isSelected ? 0.12 : isHovered ? 0.06 : 0), in: .rect(cornerRadius: 10))
+        .contentShape(.rect)
+        // Not a real button, which would keep you from dragging the panel by it.
+        .onTapGesture(perform: action)
+        .onHover { isHovered = $0 }
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
     }
 }
 
