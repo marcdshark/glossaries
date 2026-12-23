@@ -77,7 +77,7 @@ public struct PanelState {
     private var isHeld = false
     /// What the mouse did since it last rested.
     private var moved = (distance: 0.0, closer: 0.0)
-    private var isDictating = false
+    public private(set) var isDictating = false
     /// A modifier is down and nothing else was used with it so far, so it may still be a combination.
     private var isAlone = false
 

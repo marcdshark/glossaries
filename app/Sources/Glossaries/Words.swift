@@ -1,3 +1,5 @@
+import GlossariesCore
+
 /// Every word the app shows.
 enum Words {
     static let appName = "Glossaries"
@@ -18,6 +20,15 @@ enum Words {
         """
     static let permissionMenuItem = "Allow Your Dictation Key…"
     static let permissionButton = "Open Settings"
+
+    static let readyTitle = "You’re all set"
+    static func ready(_ keyCode: UInt16, _ mode: PanelState.Mode) -> String {
+        let name = keys.first { $0.code == keyCode }?.name ?? "your dictation key"
+        return switch mode {
+        case .press: "Press \(name) and start talking. Your notes will be right here. Press it again and they’re gone."
+        case .hold: "Hold \(name) and start talking. Your notes will be right here. Let go and they’re gone."
+        }
+    }
 
     static func noGlossaries(in folder: String) -> String { "There are no glossaries in \(folder)." }
 

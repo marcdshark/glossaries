@@ -12,6 +12,8 @@ final class AppModel {
     private(set) var glossaries: [Glossary] = []
     private(set) var isAllowed = false
     private(set) var appearance = PanelState.Appearance.hidden
+    /// From the moment the permission is missing until the first dictation. Saved, because macOS restarts the app in between.
+    private(set) var isSettingUp: Bool { didSet { defaults.set(isSettingUp, forKey: "isSettingUp") } }
 
     var folder: URL { didSet { defaults.set(folder.path, forKey: "folder"); readFolder() } }
     var glossaryID: String { didSet { defaults.set(glossaryID, forKey: "glossary") } }
@@ -35,6 +37,7 @@ final class AppModel {
         glossaryID = defaults.string(forKey: "glossary") ?? ""
         keyCode = (defaults.object(forKey: "keyCode") == nil ? nil : UInt16(exactly: defaults.integer(forKey: "keyCode"))) ?? 63
         mode = defaults.string(forKey: "mode").flatMap(PanelState.Mode.init) ?? .press
+        isSettingUp = defaults.object(forKey: "isSettingUp") as? Bool ?? true
         state = PanelState(key: DictationKey(code: 0), mode: .press)
         resetState()
         readFolder()
@@ -51,15 +54,16 @@ final class AppModel {
     }
 
     /// Starts listening, or shows why it cannot and keeps trying until the permission is there.
+    /// While setting up, the panel stays open to say what to do next.
     private func listen() async {
         startListening()
-        if isAllowed { return }
-        handle(.open)
+        if !isAllowed { isSettingUp = true }
+        if isSettingUp { handle(.open) }
         while !isAllowed {
             try? await Task.sleep(for: .seconds(1))
             startListening()
         }
-        handle(.close)
+        listener?.followsMouse = appearance != .hidden
     }
 
     private func startListening() {
@@ -77,14 +81,15 @@ final class AppModel {
     private func readFolder() { glossaries = Glossary.read(folder: folder) }
 
     private func resetState() {
-        // The permission message stays up while you choose your key.
-        let keepsMessage = !isAllowed && state.appearance != .hidden
+        // The messages stay up while you choose your key.
+        let keepsMessage = isSettingUp && state.appearance != .hidden
         state = PanelState(key: DictationKey(code: keyCode), mode: mode, nudge: Tuning.nudge)
         handle(keepsMessage ? .open : .close)
     }
 
     private func handle(_ event: PanelState.Event) {
         state.handle(event)
+        if state.isDictating, isAllowed, isSettingUp { isSettingUp = false }
         show(state.appearance)
 
         if !state.isWaitingForHold {

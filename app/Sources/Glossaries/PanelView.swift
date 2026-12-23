@@ -20,16 +20,23 @@ struct PanelView: View {
                 .accessibilityLabel(Words.close)
                 .padding(10)
             }
-            .modifier(Ghostly(appearance: model.appearance))
+            .modifier(Ghostly(appearance: appearance))
             .gesture(
                 DragGesture(minimumDistance: 3, coordinateSpace: .global)
                     .onChanged { _ in onDrag(false) }
                     .onEnded { _ in onDrag(true) })
     }
 
+    /// A message never turns into a ghost.
+    private var appearance: PanelState.Appearance {
+        model.isSettingUp && model.appearance == .ghost ? .solid : model.appearance
+    }
+
     @ViewBuilder private var content: some View {
         if !model.isAllowed {
             PermissionView(ask: model.askPermission)
+        } else if model.isSettingUp {
+            ReadyView(keyCode: model.keyCode, mode: model.mode)
         } else if let glossary = model.glossary {
             GlossaryView(glossary: glossary).id(glossary.id)
         } else {
@@ -81,6 +88,20 @@ private struct Halo: View {
             .padding(EdgeInsets(top: -2, leading: -10, bottom: -2, trailing: -10))
             .blur(radius: Tuning.haloBlur)
             .opacity(look.halo)
+    }
+}
+
+private struct ReadyView: View {
+    let keyCode: UInt16
+    let mode: PanelState.Mode
+
+    var body: some View {
+        VStack(spacing: 14) {
+            Text(Words.readyTitle).font(.system(size: 18, weight: .bold))
+            Text(Words.ready(keyCode, mode)).foregroundStyle(.primary.opacity(0.7))
+        }
+        .multilineTextAlignment(.center)
+        .padding(40)
     }
 }
 

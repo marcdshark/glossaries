@@ -23,7 +23,7 @@ The test for every decision: can you find the right word in about a second, mid-
    - **Use ours**: copies the glossaries from the public repo into a folder you own. A link lets you look at them first.
    - **Make your own**: copies a message to send to your agent. The agent asks which topics you want and whether you already have notes to point it at. It turns them into glossaries, which appear here as it writes them.
 2. **Press your dictation key.** Then say whether you hold it while you talk, or press once to start and once to stop.
-3. **Allow the permission.** One macOS permission, with one sentence on why.
+3. **Allow the permission.** One macOS permission, with one sentence on why. macOS then quits and reopens the app; the window comes back by itself and goes on with step 4.
 4. **Try it.** "Start dictating and say something." The panel appears, and setup is done.
 
 ### 2. Dictate (almost all use)
