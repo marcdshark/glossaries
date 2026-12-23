@@ -40,7 +40,7 @@ While it is open, the panel stays on top of every window. It starts small, in th
 - **Ghost** once you move the mouse or click anywhere else: almost see-through. Only the terms are left (in the full list, the names of the glossaries), still just readable and in exactly the same place, each on a small patch of frosted glass that blurs the text behind it. A tiny nudge of the mouse does not count.
 - **Solid again** when your mouse moves over it.
 
-Drag an edge or a corner to make it your size. The edge lights up softly when you can take hold of it. The terms rearrange into as many columns as fit, and the app remembers it. “Back to Original Size” in the menu bar undoes that.
+Drag an edge or a corner to make it your size. The edge lights up softly when you can take hold of it. The terms rearrange into as many columns as fit, and the app remembers it. “Back to Original Size” undoes that. It is in the menu you get with a right click on the menu bar icon, once you have a size of your own.
 
 It also comes and goes like a ghost, and so does everything that changes inside it: see [How everything moves](#how-everything-moves).
 
@@ -73,14 +73,18 @@ Search is the only moment the panel takes the keyboard. Your own app stays in fr
 
 ### 5. Browse without dictating
 
-Click the menu bar icon. The panel opens and stays until you close it.
+Click the menu bar icon. The panel opens on the glossary you had open last, and stays until you close it: with ×, or with another click on the icon. If you start dictating while it is open, it hides when you stop.
+
+It turns into a ghost like always when your mouse goes elsewhere. A click on the icon closes a ghost too.
+
+A right click on the icon, or a click with Control, opens a short menu: "Add or Edit Your Glossaries…", "Back to Original Size" if you have a size of your own, "Settings…" and "Quit".
 
 ### 6. Make your own
 
 You send a message to your own agent, such as Claude Code or Codex, and it makes the glossaries with you. The app writes that message for you, with your real folder in it.
 
 - **No glossaries yet:** one click on "Make Your Own" copies the message. Only then, and only if there is no folder yet that you chose or the app made, the app makes a new one: `~/Glossaries`, or "Glossaries 2" if there is anything with that name. If you want ours after that, they go in the same folder.
-- **You have some:** "Add or Edit Your Glossaries…", at the end of the full list and in the menu bar, opens a small sheet with one button, "Copy the Message".
+- **You have some:** "Add or Edit Your Glossaries…", at the end of the full list and in the menu of the icon, opens a small sheet with one button, "Copy the Message".
 
 Then the panel says that it is copied and what to do: paste it to your agent. A second copy shows too. Close the panel and open it again before there is anything, and it says it is waiting for your first glossary. If you do have glossaries, you get those back when you close it, click "Back" or start dictating.
 
@@ -94,7 +98,7 @@ They do so within about two seconds, also while you read, search or dictate, and
 
 ### 7. Get the latest glossaries
 
-If you chose "Use ours", the app checks quietly once a day. When there is something new, a small note says so, such as "10 new glossaries", with a button to add them. The note is the first line of the full list, never over a glossary you are reading while you talk. It does not appear while you are looking at the list, but the next time you open it, so nothing moves under your mouse. "Get Latest Glossaries" does the same by hand. It is in the menu bar until there are settings.
+If you chose "Use ours", the app checks quietly once a day. When there is something new, a small note says so, such as "10 new glossaries", with a button to add them. The note is the first line of the full list, never over a glossary you are reading while you talk. It does not appear while you are looking at the list, but the next time you open it, so nothing moves under your mouse. "Get Latest Glossaries" in the settings does the same by hand, and says there what happened.
 
 When you click:
 
@@ -108,7 +112,7 @@ Then the note says in one sentence what happened, such as "Added 10 glossaries, 
 
 If we drop a glossary, you keep yours. If we move one to another area, yours stays where it is and still gets updates.
 
-For a folder the app did not make, there is no checking and no "Get Latest Glossaries". The same goes for a copy of the folder it made: that is yours. In a git repo it only keeps the folder fresh that it made in that very place, so your home folder may be in git. You can move or rename the folder it made, or put back a backup of it; choose it again and it still knows. While there are no glossaries in it, "Get Latest Glossaries" is not in the menu.
+For a folder the app did not make, there is no checking and no "Get Latest Glossaries". The settings say why: the folder is yours, and the app only reads it. The same goes for a copy of the folder it made: that is yours. In a git repo it only keeps the folder fresh that it made in that very place, so your home folder may be in git. You can move or rename the folder it made, or put back a backup of it; choose it again and it still knows.
 
 ### 8. When something is wrong
 
@@ -123,11 +127,18 @@ One sentence and one button each: folder missing, folder empty, a download that 
 
 ## Settings
 
-- Glossaries folder, and Get Latest Glossaries
-- Dictation key, and hold or press
-- Text size
-- Optional shortcuts: show or hide, next and previous glossary, search
-- Open at login
+One small window, from the menu of the icon or the last line of the full list. Every change works at once; there is nothing to save. It is a normal window, so it takes the keyboard. When you close it, you are back in the app you came from.
+
+- **Glossaries folder:** which one it is and how many glossaries are in it, "Show in Finder" and "Choose Folder…". Choosing a folder only reads it. "Get Latest Glossaries" is here too, if the app made the folder.
+- **Dictation key:** click it and press the key you want. It counts when you let go. Esc or "Cancel" leaves it as it was. The panel does not react to any key meanwhile. A key you type with, such as K by itself, is refused. Below it: hold or press.
+- **Text size:** small, normal, large or largest. The panel shows it straight away, and goes again with the settings if it was closed. Only your glossaries get bigger, not the line at the top or the messages. The blocks get wider too, so there may be fewer next to each other.
+- **Shortcuts:** none until you choose one, the same way as the dictation key.
+  - Show or hide your notes: the same as a click on the menu bar icon.
+  - Search: also opens the panel if it is closed.
+  - Previous and next glossary: along the line at the top. If the panel is closed, the first press opens it.
+- **Open at login:** shows what macOS really does, also if you changed it in System Settings. If you switched it off there, only you can switch it on there, and there is a button that takes you to it.
+
+A shortcut is refused, with the reason, if macOS uses it, if it is your dictation key or another shortcut, or if you need it in your apps: a key by itself, or with only ⌘ or only ⌥ (⇧ does not count). Function keys are fine by themselves. The app cannot always tell that another app uses it. Then both do something, and you pick a different one.
 
 ## How the panel knows you are dictating
 

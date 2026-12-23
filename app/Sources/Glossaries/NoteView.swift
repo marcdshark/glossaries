@@ -20,7 +20,7 @@ struct NoteView: View {
                 NameButton(isOpen: true, action: ours.getLatest) { Text(button).fixedSize() }
             }
         }
-        .font(.system(size: 13, weight: .medium))
+        .text(13, .medium)
         .frame(minHeight: 24)
         .padding(.bottom, 4)
         .accessibilityElement(children: .contain)

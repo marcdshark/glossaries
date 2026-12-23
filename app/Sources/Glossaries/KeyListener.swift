@@ -78,20 +78,23 @@ final class KeyListener {
         }
     }
 
-    private func receive(_ type: CGEventType, _ event: CGEvent) {
+    /// Nil when it is about something else than a key.
+    static func keyEvent(_ type: CGEventType, _ event: CGEvent) -> PanelState.Event? {
         let code = UInt16(event.getIntegerValueField(.keyboardEventKeycode))
         let held = Modifiers(event.flags)
         switch type {
-        case .keyDown:
-            onEvent(.keyDown(code, held, isRepeat: event.getIntegerValueField(.keyboardEventAutorepeat) != 0))
-        case .keyUp:
-            onEvent(.keyUp(code))
+        case .keyDown: return .keyDown(code, held, isRepeat: event.getIntegerValueField(.keyboardEventAutorepeat) != 0)
+        case .keyUp: return .keyUp(code)
         case .flagsChanged:
-            if let bit = Self.flagBits[code], event.flags.rawValue & bit == 0 {
-                onEvent(.keyUp(code))
-            } else {
-                onEvent(.keyDown(code, held.subtracting(DictationKey.modifierKeys[code] ?? []), isRepeat: false))
-            }
+            if let bit = flagBits[code], event.flags.rawValue & bit == 0 { return .keyUp(code) }
+            return .keyDown(code, held.subtracting(DictationKey.modifierKeys[code] ?? []), isRepeat: false)
+        default: return nil
+        }
+    }
+
+    private func receive(_ type: CGEventType, _ event: CGEvent) {
+        if let key = Self.keyEvent(type, event) { return onEvent(key) }
+        switch type {
         case .tapDisabledByTimeout, .tapDisabledByUserInput:
             restartStoppedTaps()
         case .scrollWheel:

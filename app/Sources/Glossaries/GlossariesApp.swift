@@ -1,39 +1,14 @@
 import AppKit
 import GlossariesCore
-import SwiftUI
 
+/// All windows are AppKit's, because they decide themselves whether they take the keyboard.
 @main
-struct GlossariesApp: App {
-    @NSApplicationDelegateAdaptor private var delegate: AppDelegate
-    private var model: AppModel { delegate.model }
-
-    var body: some Scene {
-        @Bindable var model = model
-        MenuBarExtra {
-            if !model.isAllowed {
-                Button(Words.permissionMenuItem, action: model.open)
-                Divider()
-            }
-            Picker(Words.key, selection: $model.keyCode) {
-                ForEach(Words.keys, id: \.code) { Text($0.name).tag($0.code) }
-            }
-            Picker(Words.mode, selection: $model.mode) {
-                Text(Words.press).tag(PanelState.Mode.press)
-                Text(Words.hold).tag(PanelState.Mode.hold)
-            }
-            // It answers in the full list, and that is not there without glossaries.
-            if model.ours.isOurs, !model.glossaries.isEmpty {
-                Button(Words.getLatest, action: model.getLatest).disabled(model.ours.note == .getting)
-            }
-            Button(Words.addOrEdit, action: model.addOrEdit)
-                .disabled(model.library.folder == .unread || model.ours.isInstalling)
-            Button(Words.chooseFolder, action: delegate.chooseFolder)
-            Button(Words.startingSize, action: model.backToStartingSize).disabled(model.ownSize == OwnSize())
-            Divider()
-            Button(Words.quit) { NSApp.terminate(nil) }
-        } label: {
-            Image(systemName: "text.book.closed").accessibilityLabel(Words.appName)
-        }
+enum GlossariesApp {
+    @MainActor static func main() {
+        let app = NSApplication.shared, delegate = AppDelegate()
+        app.delegate = delegate
+        // The app itself does not hold on to it.
+        withExtendedLifetime(delegate) { app.run() }
     }
 }
 
@@ -43,6 +18,8 @@ private final class AppDelegate: NSObject, NSApplicationDelegate, NSOpenSavePane
     /// The app you were in last. At the start that is the one with the menu bar, because this app may already be in front but never has one.
     private var yours = NSWorkspace.shared.menuBarOwningApplication
     private var isChoosing = false
+    private lazy var settings = SettingsWindow(model: model) { [weak self] in self?.giveBack() }
+    private var menuBar: MenuBar?
 
     override init() {
         super.init()
@@ -52,6 +29,12 @@ private final class AppDelegate: NSObject, NSApplicationDelegate, NSOpenSavePane
             NSWorkspace.shared.notificationCenter.addObserver(self, selector: #selector(lookAgain), name: name, object: nil)
         }
         model.chooseFolder = { [weak self] in self?.chooseFolder() }
+        model.openSettings = { [weak self] in self?.settings.open() }
+    }
+
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        NSApp.mainMenu = MenuBar.keys(for: model)
+        menuBar = MenuBar(model: model)
     }
 
     @objc private func lookAgain() { model.lookAgain() }
@@ -61,10 +44,10 @@ private final class AppDelegate: NSObject, NSApplicationDelegate, NSOpenSavePane
         if let app, app != .current { yours = app }
     }
 
-    /// Only choosing a folder needs this app to be the active one. Starting it, or opening it again, also makes it active,
-    /// and then the keyboard would go nowhere.
+    /// Only the settings and choosing a folder need this app to be the active one. Starting it, or opening it again, also makes
+    /// it active, and then the keyboard would go nowhere.
     func applicationDidBecomeActive(_ notification: Notification) {
-        if !isChoosing { giveBack() }
+        if !isChoosing, !settings.isOpen { giveBack() }
     }
 
     private func giveBack() {
@@ -85,7 +68,7 @@ private final class AppDelegate: NSObject, NSApplicationDelegate, NSOpenSavePane
         NSApp.activate()
         if chooser.runModal() == .OK, let folder = chooser.url { model.folder = folder }
         isChoosing = false
-        giveBack()
+        if !settings.isOpen { giveBack() }
     }
 
     /// macOS shows the sentence, and you can choose another one.

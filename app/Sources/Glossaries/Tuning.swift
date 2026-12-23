@@ -21,6 +21,16 @@ enum Tuning {
     /// For a message instead of a glossary. It sits in the same corner.
     static let messageSize = CGSize(width: 440, height: 270)
 
+    // MARK: Text size, which you choose in the settings
+
+    /// Next to normal, which is 1. The blocks get as much wider or narrower.
+    static let textSizes = (small: 0.88, large: 1.2, largest: 1.4)
+
+    // MARK: Settings
+
+    /// How often the open window looks whether you changed "Open at login" in System Settings.
+    static let loginLook: Duration = .seconds(2)
+
     // MARK: Switching to another glossary
 
     /// How many recent glossaries the row at the top keeps.

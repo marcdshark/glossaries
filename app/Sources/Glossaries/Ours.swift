@@ -41,13 +41,17 @@ final class Ours {
     /// The full list is on the screen. What the note says changes when it is not, so nothing moves under your mouse.
     var isShown = false {
         didSet {
-            guard oldValue, !isShown else { return }
-            let seen = note
-            whenOutOfSight { [self] in
-                guard !isShown else { return }
-                if note == seen, note != .getting { note = nil }
-                refresh()
-            }
+            if oldValue, !isShown { seen() }
+        }
+    }
+
+    /// You saw what the note says. Once it is out of sight, it makes way for what is new.
+    func seen() {
+        let seen = note
+        whenOutOfSight { [self] in
+            guard !isShown else { return }
+            if note == seen, note != .getting { note = nil }
+            refresh()
         }
     }
 
@@ -79,10 +83,14 @@ final class Ours {
     }
 
     private func look() async {
-        let folder = folder, new = await glossaries.news(in: folder, checkAfter: Tuning.check)
-        guard folder == self.folder else { return }
-        (news, isOurs) = (new, new != nil)
-        if !isShown { refresh() }
+        let folder = folder
+        // First what it knows without going online, because that can take a while.
+        for age in [.infinity, Tuning.check] {
+            let new = await glossaries.news(in: folder, checkAfter: age)
+            guard folder == self.folder else { return }
+            (news, isOurs) = (new, new != nil)
+            if !isShown { refresh() }
+        }
     }
 
     /// Shows the news, unless there is something you have not seen yet.

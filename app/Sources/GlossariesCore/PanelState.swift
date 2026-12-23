@@ -67,6 +67,8 @@ public struct PanelState {
         /// Opened by hand, not by dictating.
         case open
         case close
+        /// A click on the menu bar icon, or your shortcut for it.
+        case toggle
         /// The app has started: say for a moment that it is ready.
         case greet
         /// The caller sends this when that moment is over.
@@ -173,6 +175,8 @@ public struct PanelState {
         case .close:
             setOpen(false)
             isDictating = false
+        case .toggle:
+            handle(isOpen && !isGreeting ? .close : .open)
         case .greet:
             setOpen(true)
             isGreeting = true

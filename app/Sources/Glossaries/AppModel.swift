@@ -36,8 +36,20 @@ final class AppModel {
             follow(watch)
         }
     }
-    var keyCode: UInt16 { didSet { defaults.set(Int(keyCode), forKey: "keyCode"); resetState() } }
+    @ObservationIgnored private(set) lazy var keys = Keys(
+        defaults: defaults, onDictationKey: { [weak self] in self?.resetState() }, onShortcut: { [weak self] in self?.perform($0) })
     var mode: PanelState.Mode { didSet { defaults.set(mode.rawValue, forKey: "mode"); resetState() } }
+
+    /// The panel shows it straight away.
+    var textSize: TextSize {
+        didSet {
+            defaults.set(textSize.rawValue, forKey: "textSize")
+            isSample = isSample || appearance == .hidden || isGreeting
+            open()
+        }
+    }
+    /// The panel is only open to show the text size, so it goes together with the settings.
+    @ObservationIgnored private var isSample = false
 
     /// The size you gave the panel by dragging its edges.
     private(set) var ownSize: OwnSize {
@@ -91,6 +103,7 @@ final class AppModel {
     @ObservationIgnored private var watch: FolderWatch
     /// Lets you choose another folder.
     @ObservationIgnored var chooseFolder: () -> Void = {}
+    @ObservationIgnored var openSettings: () -> Void = {}
     @ObservationIgnored private var holdTimer: Task<Void, Never>?
     @ObservationIgnored private var greetingTimer: Task<Void, Never>?
     @ObservationIgnored private var restTimer: Task<Void, Never>?
@@ -103,7 +116,7 @@ final class AppModel {
             ?? Ours.place
         (self.folder, watch) = (folder, Self.watch(folder))
         recents = Recents(row: defaults.stringArray(forKey: "recentRow") ?? [], used: defaults.stringArray(forKey: "recentUsed") ?? [])
-        keyCode = (defaults.object(forKey: "keyCode") == nil ? nil : UInt16(exactly: defaults.integer(forKey: "keyCode"))) ?? 63
+        textSize = defaults.string(forKey: "textSize").flatMap(TextSize.init) ?? .normal
         mode = defaults.string(forKey: "mode").flatMap(PanelState.Mode.init) ?? .press
         isSettingUp = defaults.object(forKey: "isSettingUp") as? Bool ?? true
         ownSize = OwnSize(width: defaults.object(forKey: "width") as? CGFloat, height: defaults.object(forKey: "height") as? CGFloat)
@@ -116,6 +129,31 @@ final class AppModel {
 
     func open() { handle(.open) }
     func close() { handle(.close) }
+    /// For the menu bar icon.
+    func toggle() { handle(.toggle) }
+
+    private func perform(_ shortcut: Shortcut) {
+        // The keys you hold for it may include your dictation key, and this is no dictating.
+        handle(.otherInput)
+        let wasOpen = appearance != .hidden && !isGreeting
+        switch shortcut {
+        case .toggle: toggle()
+        case .search:
+            if !wasOpen { open() }
+            if !isMessage { toggleSearch() }
+        case .previous, .next:
+            // Solid, so you see which one it is. If it was closed, you first get the one you had open last.
+            open()
+            if wasOpen, !isMessage, let next = page.moved(by: shortcut == .next ? 1 : -1, in: row.map(\.id)) { turn(to: next) }
+        }
+    }
+
+    func settingsClosed() {
+        keys.cancel()
+        ours.seen()
+        if isSample, !state.isDictating { close() }
+        isSample = false
+    }
 
     func glossary(_ id: String) -> Glossary? { glossaries.first { $0.id == id } }
 
@@ -149,14 +187,6 @@ final class AppModel {
 
     /// The full list, and with a second click back to what you were reading.
     func toggleList() { turn(to: page == .list && !showsResults ? lastPage : .list) }
-
-    /// Shows the full list, because that is where it says what it did.
-    func getLatest() {
-        own.end()
-        open()
-        turn(to: .list)
-        ours.getLatest()
-    }
 
     /// Says how to add to your glossaries.
     func addOrEdit() {
@@ -276,14 +306,22 @@ final class AppModel {
     private func startListening() {
         guard KeyListener.isAllowed else { return }
         listener = KeyListener(
-            onEvent: { [weak self] in self?.handle($0) },
+            onEvent: { [weak self] in self?.heard($0) },
             onGap: { [weak self] in
-                guard let self, !KeyListener.isDown(keyCode) else { return }
-                handle(.keyUp(keyCode))
+                guard let self, !KeyListener.isDown(keys.dictation.code) else { return }
+                handle(.keyUp(keys.dictation.code))
             },
             onMouse: { [weak self] in self?.mouseMoved(to: $0, isDragging: $1) })
         listener?.followsMouse = appearance != .hidden
         isAllowed = listener != nil
+    }
+
+    /// While you choose a key, the panel does not react to any.
+    private func heard(_ event: PanelState.Event) {
+        switch event {
+        case .keyDown, .keyUp: if keys.choosing == nil { handle(event) } else { keys.heardAnywhere(event) }
+        default: handle(event)
+        }
     }
 
     /// The permission is gone. Whatever the panel showed, it now says so.
@@ -346,15 +384,15 @@ final class AppModel {
     }
 
     private func resetState() {
-        // The messages stay up while you choose your key.
+        // What you opened by hand stays, and so do the messages while you choose your key.
         let wasGreeting = state.isGreeting
-        let keepsMessage = isSettingUp && state.appearance != .hidden
+        let stays = state.appearance != .hidden && (isSettingUp || !state.isDictating)
         state = newState()
-        if wasGreeting { greet() } else { handle(keepsMessage ? .open : .close) }
+        if wasGreeting { greet() } else { handle(stays ? .open : .close) }
     }
 
     private func newState() -> PanelState {
-        PanelState(key: DictationKey(code: keyCode), mode: mode, nudge: Tuning.nudge)
+        PanelState(key: keys.dictation, mode: mode, nudge: Tuning.nudge)
     }
 
     private func handle(_ event: PanelState.Event) {
@@ -399,7 +437,10 @@ final class AppModel {
         guard new != appearance else { return }
         let isOpening = appearance == .hidden
         appearance = new
-        if new == .hidden { own.closed() }
+        if new == .hidden {
+            own.closed()
+            isSample = false
+        }
         listener?.followsMouse = new != .hidden
         if isOpening {
             mouse = NSEvent.mouseLocation

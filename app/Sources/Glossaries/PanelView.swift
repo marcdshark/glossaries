@@ -91,9 +91,9 @@ struct PanelView: View {
                     button: Words.chooseFolder, action: model.chooseFolder)
             }
         } else if model.isSettingUp {
-            MessageView(title: Words.readyTitle, text: Words.ready(model.keyCode, model.mode))
+            MessageView(title: Words.readyTitle, text: Words.ready(model.keys.dictation, model.mode))
         } else if model.isGreeting {
-            MessageView(title: Words.greetingTitle, text: Words.greeting(model.keyCode, model.mode))
+            MessageView(title: Words.greetingTitle, text: Words.greeting(model.keys.dictation, model.mode))
         }
     }
 
@@ -119,6 +119,7 @@ struct GlossaryView: View {
     let picked: Int?
     @State private var marked: Int?
     @Environment(\.look) private var look
+    @Environment(\.textScale) private var textScale
 
     var body: some View {
         ScrollViewReader { reader in
@@ -134,7 +135,7 @@ struct GlossaryView: View {
 
     private var terms: some View {
         ScrollView {
-            TermGrid {
+            TermGrid(block: Tuning.block * textScale) {
                 ForEach(Array(glossary.terms.enumerated()), id: \.offset) { index, term in
                     // A term that changes dissolves, and the new one takes shape in its place.
                     ZStack(alignment: .topLeading) { block(term, at: index).id(term).transition(.mist) }
@@ -151,10 +152,10 @@ struct GlossaryView: View {
     private func block(_ term: Term, at index: Int) -> some View {
         VStack(alignment: .leading, spacing: 1) {
             Text(term.name)
-                .font(.system(size: 18, weight: .bold))
+                .text(18, .bold)
                 .modifier(StaysInGhost(reach: Tuning.frostReach))
             Text(term.explanation)
-                .font(.system(size: 12))
+                .text(12)
                 .foregroundStyle(.primary.opacity(0.7))
                 .opacity(look.quiet)
         }
@@ -173,8 +174,11 @@ struct GlossaryView: View {
 
 /// As many columns as fit, row by row. Unlike LazyVGrid it knows where every term is, so search can go straight to one.
 private struct TermGrid: Layout {
+    /// The width of one term.
+    let block: Double
+
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
-        let width = proposal.width ?? Tuning.block
+        let width = proposal.width ?? block
         return CGSize(width: width, height: frames(of: subviews, in: width).map(\.maxY).max() ?? 0)
     }
 
@@ -187,7 +191,7 @@ private struct TermGrid: Layout {
     private func frames(of subviews: Subviews, in width: CGFloat) -> [CGRect] {
         let gap = Tuning.gap
         // A block may be squeezed a little, for a scroll bar or a slightly smaller screen.
-        let columns = max(1, Int((width + gap.width) / (Tuning.block * 0.9 + gap.width)))
+        let columns = max(1, Int((width + gap.width) / (block * 0.9 + gap.width)))
         let block = (width - gap.width * CGFloat(columns - 1)) / CGFloat(columns)
         let heights = subviews.map { $0.sizeThatFits(ProposedViewSize(width: block, height: nil)).height }
         var frames: [CGRect] = [], y = 0.0

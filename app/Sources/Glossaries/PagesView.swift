@@ -8,11 +8,16 @@ struct PagesView: View {
     var body: some View {
         VStack(spacing: 0) {
             TopLine(model: model)
-            ZStack {
-                // Stays where you scrolled to, for when you close search without picking anything.
-                page.dissolved(model.showsResults)
-                if model.showsResults { ResultsView(model: model).transition(.mist) }
-            }
+            // In another text size nearly everything gets another place, so all of it dissolves and takes shape again.
+            ZStack { pages.environment(\.textScale, model.textSize.scale).id(model.textSize).transition(.mist) }
+        }
+    }
+
+    private var pages: some View {
+        ZStack {
+            // Stays where you scrolled to, for when you close search without picking anything.
+            page.dissolved(model.showsResults)
+            if model.showsResults { ResultsView(model: model).transition(.mist) }
         }
     }
 
@@ -188,10 +193,12 @@ private struct ResultRow: View {
     let isSelected: Bool
     let action: () -> Void
     @State private var isHovered = false
+    @Environment(\.textScale) private var textScale
 
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: 12) {
-            Text(match.name).font(.system(size: 15, weight: .bold)).layoutPriority(1)
+            // In big text there is less room, and then the name comes before where it is from.
+            Text(match.name).text(15, .bold).layoutPriority(textScale > 1 ? 2 : 1)
             Text(match.term.map { match.glossary.terms[$0].explanation } ?? Words.glossary(of: match.glossary.terms.count))
                 .foregroundStyle(.primary.opacity(0.7))
             Spacer(minLength: 0)
@@ -199,10 +206,10 @@ private struct ResultRow: View {
                 .foregroundStyle(.secondary)
                 .layoutPriority(1)
         }
-        .font(.system(size: 12))
+        .text(12)
         .lineLimit(1)
         .padding(.horizontal, Self.side)
-        .frame(height: 30)
+        .frame(height: 30 * textScale)
         .background(.primary.opacity(isSelected ? 0.12 : isHovered ? 0.06 : 0), in: .rect(cornerRadius: 10))
         .contentShape(.rect)
         // Not a real button, which would keep you from dragging the panel by it.
@@ -217,6 +224,7 @@ private struct ResultRow: View {
 private struct ListView: View {
     let model: AppModel
     @Environment(\.look) private var look
+    @Environment(\.textScale) private var textScale
 
     var body: some View {
         ScrollView {
@@ -225,11 +233,11 @@ private struct ListView: View {
                 ForEach(areas, id: \.self) { area in
                     HStack(alignment: .top, spacing: 0) {
                         Text(area.capitalized)
-                            .font(.system(size: 12))
+                            .text(12)
                             .foregroundStyle(.secondary)
-                            .frame(width: 84, height: 24, alignment: .leading)
+                            .frame(width: 84, height: 24 * textScale, alignment: .leading)
                             .opacity(look.quiet)
-                        LazyVGrid(columns: [GridItem(.adaptive(minimum: 176), spacing: 0, alignment: .leading)], spacing: 0) {
+                        LazyVGrid(columns: [GridItem(.adaptive(minimum: 176 * textScale), spacing: 0, alignment: .leading)], spacing: 0) {
                             // By place, so names that move dissolve here and take shape there, instead of flying across.
                             ForEach(Array(model.glossaries.filter { $0.area == area }.enumerated()), id: \.offset) { _, glossary in
                                 ZStack { name(of: glossary).id(glossary.id).transition(.mist) }.transition(.mist)
@@ -237,11 +245,14 @@ private struct ListView: View {
                         }
                     }
                 }
-                NameButton(isOpen: false, action: model.addOrEdit) { Text(Words.addOrEdit).font(.system(size: 12)) }
-                    .padding(.leading, -NameButton<Text>.side)
-                    .opacity(look.quiet)
+                VStack(alignment: .leading, spacing: 0) {
+                    NameButton(isOpen: false, action: model.addOrEdit) { Text(Words.addOrEdit).text(12) }
+                    NameButton(isOpen: false, action: model.openSettings) { Text(Words.openSettings).text(12) }
+                }
+                .padding(.leading, -NameButton<Text>.side)
+                .opacity(look.quiet)
             }
-            .font(.system(size: 14, weight: .medium))
+            .text(14, .medium)
             // Also while it is empty. Otherwise the first names spread out from the middle.
             .frame(maxWidth: .infinity, alignment: .leading)
             .animation(.shape, value: model.glossaries.map(\.id))
@@ -256,7 +267,8 @@ private struct ListView: View {
         NameButton(isOpen: .glossary(glossary.id) == model.lastPage, rest: 0.85) {
             model.turn(to: .glossary(glossary.id))
         } label: {
-            Text(glossary.name).lineLimit(1).minimumScaleFactor(0.8)
+            // Never smaller than in the normal size.
+            Text(glossary.name).lineLimit(1).minimumScaleFactor(0.8 / max(textScale, 1))
                 .modifier(StaysInGhost(reach: Tuning.nameFrostReach))
         }
     }
@@ -277,12 +289,13 @@ struct NameButton<Label: View>: View {
     @ViewBuilder let label: Label
     @State private var isHovered = false
     @Environment(\.look) private var look
+    @Environment(\.textScale) private var textScale
 
     var body: some View {
         label
             .foregroundStyle(.primary.opacity(isOpen || isHovered ? 1 : 1 - (1 - rest) * look.quiet))
             .padding(.horizontal, Self.side)
-            .frame(height: 24)
+            .frame(height: 24 * textScale)
             .background(.primary.opacity((isOpen ? 0.12 : isHovered ? 0.06 : 0) * look.quiet), in: .capsule)
             .animation(isOpen ? .shape : .leave, value: isOpen)
             // So a name that is new in the row and marked at once stays in one piece while the row moves.
