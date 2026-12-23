@@ -37,9 +37,19 @@ struct PanelView: View {
 
     @ViewBuilder private var content: some View {
         if !model.isAllowed {
-            MessageView(title: Words.permissionTitle, text: Words.permissionReason, ask: model.askPermission)
+            MessageView(
+                title: Words.permissionTitle, text: Words.permissionReason,
+                button: Words.permissionButton, action: model.askPermission, hint: Words.permissionHint)
         } else if model.glossaries.isEmpty {
-            MessageView(title: Words.noGlossariesTitle, text: Words.noGlossaries(in: model.folder.path))
+            if model.library.isMissing {
+                MessageView(
+                    title: Words.noFolderTitle, text: Words.noFolder(at: model.folder.path),
+                    button: Words.chooseFolder, action: model.chooseFolder)
+            } else {
+                MessageView(
+                    title: Words.noGlossariesTitle, text: Words.noGlossaries(in: model.folder.path),
+                    button: Words.chooseFolder, action: model.chooseFolder)
+            }
         } else if model.isSettingUp {
             MessageView(title: Words.readyTitle, text: Words.ready(model.keyCode, model.mode))
         } else if model.isGreeting {
@@ -204,16 +214,16 @@ private struct EdgeGlow: View {
 private struct MessageView: View {
     let title: String
     let text: String
-    var ask: (() -> Void)?
+    var button: String?
+    var action: () -> Void = {}
+    var hint: String?
 
     var body: some View {
         VStack(spacing: 14) {
             Text(title).font(.system(size: 18, weight: .bold))
             Text(text).foregroundStyle(.primary.opacity(0.7))
-            if let ask {
-                Button(Words.permissionButton, action: ask).controlSize(.large)
-                Text(Words.permissionHint).font(.system(size: 12)).foregroundStyle(.primary.opacity(0.7))
-            }
+            if let button { Button(button, action: action).controlSize(.large) }
+            if let hint { Text(hint).font(.system(size: 12)).foregroundStyle(.primary.opacity(0.7)) }
         }
         .multilineTextAlignment(.center)
         .padding(EdgeInsets(top: 20, leading: 40, bottom: 20, trailing: 40))

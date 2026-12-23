@@ -29,22 +29,4 @@ public struct Glossary: Identifiable, Equatable, Sendable {
         self.name = name
         self.terms = terms
     }
-
-    /// Every glossary at `<folder>/<area>/<domain>.md`, sorted by area and file name. Only reads.
-    public static func read(folder: URL) -> [Glossary] {
-        visibleItems(in: folder).flatMap { area in
-            visibleItems(in: area).compactMap { file in
-                let domain = file.deletingPathExtension().lastPathComponent
-                guard file.pathExtension.lowercased() == "md", domain.lowercased() != "readme",
-                      let text = try? String(contentsOf: file, encoding: .utf8) else { return nil }
-                return Glossary(id: area.lastPathComponent + "/" + domain, text: text)
-            }
-        }
-    }
-
-    private static func visibleItems(in folder: URL) -> [URL] {
-        let items = try? FileManager.default.contentsOfDirectory(
-            at: folder.resolvingSymlinksInPath(), includingPropertiesForKeys: nil, options: .skipsHiddenFiles)
-        return (items ?? []).sorted { $0.lastPathComponent < $1.lastPathComponent }
-    }
 }

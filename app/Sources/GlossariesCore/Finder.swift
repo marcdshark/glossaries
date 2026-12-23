@@ -49,6 +49,13 @@ public struct Finder: Sendable {
     }
 }
 
+extension [Finder.Match] {
+    /// Where this match is now, after the files changed.
+    public func place(of match: Finder.Match?) -> Int? {
+        firstIndex { $0.glossary.id == match?.glossary.id && $0.name == match?.name && ($0.term == nil) == (match?.term == nil) }
+    }
+}
+
 /// A name with only its letters and digits, all small and without accents.
 private struct Spelling {
     var letters: [UInt8] = []

@@ -9,7 +9,8 @@ final class AppModel {
     /// How long a modifier must be held alone before it counts as dictating, so Fn+arrow does not flash the panel.
     private static let holdDelay: Duration = .milliseconds(250)
 
-    private(set) var glossaries: [Glossary] = []
+    private(set) var library: Library
+    var glossaries: [Glossary] { library.glossaries }
     private(set) var isAllowed = false
     private(set) var appearance = PanelState.Appearance.hidden
     /// From the moment the permission is missing until the first dictation. Saved, because macOS restarts the app in between.
@@ -23,8 +24,10 @@ final class AppModel {
     var folder: URL {
         didSet {
             defaults.set(folder.path, forKey: "folder")
-            readFolder()
-            show(state.appearance)
+            watch.stop()
+            watch = Self.watch(folder)
+            follow(watch)
+            changed(to: watch.library, Finder(watch.library.glossaries))
         }
     }
     var keyCode: UInt16 { didSet { defaults.set(Int(keyCode), forKey: "keyCode"); resetState() } }
@@ -42,6 +45,8 @@ final class AppModel {
 
     /// The full list, or one glossary.
     private(set) var page = Page.list
+    /// Counts the pages you went to. A glossary that is renamed while you read it is still the same visit.
+    private(set) var visit = 0
     private var recents: Recents {
         didSet {
             defaults.set(recents.row, forKey: "recentRow")
@@ -71,7 +76,10 @@ final class AppModel {
 
     @ObservationIgnored private let defaults = UserDefaults.standard
     @ObservationIgnored private var state: PanelState
-    @ObservationIgnored private var finder = Finder([]) { didSet { find() } }
+    @ObservationIgnored private var finder: Finder
+    @ObservationIgnored private var watch: FolderWatch
+    /// Lets you choose another folder.
+    @ObservationIgnored var chooseFolder: () -> Void = {}
     @ObservationIgnored private var holdTimer: Task<Void, Never>?
     @ObservationIgnored private var greetingTimer: Task<Void, Never>?
     @ObservationIgnored private var restTimer: Task<Void, Never>?
@@ -80,8 +88,12 @@ final class AppModel {
     @ObservationIgnored private lazy var panel = Panel(model: self)
 
     init() {
-        folder = defaults.string(forKey: "folder").map { URL(filePath: $0) }
+        let folder = defaults.string(forKey: "folder").map { URL(filePath: $0) }
             ?? .homeDirectory.appending(path: "Glossaries")
+        let watch = Self.watch(folder)
+        (self.folder, self.watch) = (folder, watch)
+        library = watch.library
+        finder = Finder(watch.library.glossaries)
         recents = Recents(row: defaults.stringArray(forKey: "recentRow") ?? [], used: defaults.stringArray(forKey: "recentUsed") ?? [])
         keyCode = (defaults.object(forKey: "keyCode") == nil ? nil : UInt16(exactly: defaults.integer(forKey: "keyCode"))) ?? 63
         mode = defaults.string(forKey: "mode").flatMap(PanelState.Mode.init) ?? .press
@@ -89,7 +101,7 @@ final class AppModel {
         ownSize = OwnSize(width: defaults.object(forKey: "width") as? CGFloat, height: defaults.object(forKey: "height") as? CGFloat)
         state = PanelState(key: DictationKey(code: 0), mode: .press)
         resetState()
-        readFolder()
+        follow(watch)
         Task { await start() }
     }
 
@@ -99,12 +111,20 @@ final class AppModel {
     func glossary(_ id: String) -> Glossary? { glossaries.first { $0.id == id } }
 
     func turn(to new: Page, picked match: Finder.Match? = nil) {
+        // Its file may be gone by now.
+        let new = new.after(renamed: [:], in: glossaries)
         picked = match
         if case .glossary(let id) = new { recents.use(id, most: Tuning.recents) }
-        side = place(of: new) < place(of: page) ? -1 : 1
-        page = new
+        go(to: new)
         pull = 0
         endSearch()
+    }
+
+    private func go(to new: Page) {
+        guard new != page else { return }
+        side = place(of: new) < place(of: page) ? -1 : 1
+        page = new
+        visit += 1
     }
 
     /// The full list stands before the first of the row.
@@ -219,10 +239,42 @@ final class AppModel {
         handle(.open)
     }
 
-    private func readFolder() {
-        glossaries = Glossary.read(folder: folder)
-        finder = Finder(glossaries)
-        if case .glossary(let id) = page, glossary(id) == nil { page = .list }
+    private static func watch(_ folder: URL) -> FolderWatch {
+        FolderWatch(folder, settle: Tuning.settle, patience: Tuning.patience)
+    }
+
+    private func follow(_ watch: FolderWatch) {
+        watch.start { [weak self] library, renamed in
+            // Takes a moment, so not while you may be scrolling.
+            let finder = Finder(library.glossaries)
+            DispatchQueue.main.async {
+                MainActor.assumeIsolated {
+                    // Not from the folder you had before.
+                    guard let self, self.watch === watch else { return }
+                    self.changed(to: library, finder, renamed: renamed)
+                }
+            }
+        }
+    }
+
+    /// For the moments macOS may not report what changed: after sleep, and when a disk comes or goes.
+    func lookAgain() { watch.check() }
+
+    /// Files changed, or you chose another folder. You stay where you are, unless that is gone.
+    private func changed(to new: Library, _ finder: Finder, renamed: [String: String] = [:]) {
+        library = new
+        if !renamed.isEmpty { recents.follow(renamed) }
+        let next = page.after(renamed: renamed, in: glossaries)
+        if next == .list { go(to: .list) } else if next != page { page = next }
+
+        let (result, place) = (selectedResult, selected)
+        self.finder = finder
+        find()
+        selected = results.place(of: result) ?? max(0, min(place, results.count - 1))
+
+        // A message has no place for search.
+        if isMessage { endSearch() }
+        show(state.appearance)
     }
 
     private func resetState() {
@@ -263,7 +315,10 @@ final class AppModel {
 
     private func show(_ new: PanelState.Appearance) {
         guard new != .hidden || appearance != .hidden else { return }
-        if appearance == .hidden { turn(to: lastPage) }
+        if appearance == .hidden {
+            turn(to: lastPage)
+            lookAgain()
+        }
         // The window comes first, so the view is there to be seen changing.
         panel.setShown(new != .hidden)
         if edge != nil, new != .solid || isMessage { edge = nil }

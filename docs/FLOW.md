@@ -79,6 +79,8 @@ Click the menu bar icon. The panel opens and stays until you close it.
 
 "Add or edit your glossaries" opens a small sheet with one "Copy prompt" button. The prompt contains your real folder path, and tells the agent to ask for existing notes it can turn into glossaries. New and changed files appear without a restart.
 
+They do so within about two seconds, also while you read, search or dictate, and nothing jumps: the glossary you are reading stays where you scrolled to, search keeps what you typed, and the line at the top keeps its order. If the glossary you are reading is deleted, you land on the full list. If its file only gets another name, you stay in it. A file that is still being written shows once it is quiet for a second; until then you keep seeing the good version.
+
 ### 7. Get the latest glossaries
 
 If you chose "Use ours", the app checks quietly once a day. When there is something new, a small note says so, such as "10 new glossaries", with a button to add them. The note sits in the full list, never over a glossary you are reading while you talk. "Get latest" in Settings does the same by hand.
@@ -92,6 +94,9 @@ When you click:
 ### 8. When something is wrong
 
 One sentence and one button each: folder missing, folder empty, no internet during a download, permission missing. If the permission is taken away while the app runs, it says so within a few seconds.
+
+- **Folder missing** (moved, renamed, or on a disk that is not connected): choose the folder again. As soon as it is back, so are your glossaries, on the one you were reading.
+- **Folder empty:** glossaries appear by themselves, or choose another folder.
 
 ## Settings
 

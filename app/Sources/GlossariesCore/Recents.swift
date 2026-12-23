@@ -19,6 +19,18 @@ public struct Recents: Equatable, Sendable {
         if !row.contains(id) { row.insert(id, at: 0) }
         row = row.filter(used.contains)
     }
+
+    /// Renamed glossaries keep their place.
+    /// - Parameter renamed: from the old id to the new one.
+    public mutating func follow(_ renamed: [String: String]) {
+        func follow(_ ids: [String]) -> [String] {
+            ids.reduce(into: []) { new, id in
+                let id = renamed[id] ?? id
+                if !new.contains(id) { new.append(id) }
+            }
+        }
+        (row, used) = (follow(row), follow(used))
+    }
 }
 
 /// What the panel shows. The full list comes first, then the row of recent glossaries.
@@ -31,5 +43,13 @@ public enum Page: Hashable, Sendable {
         let pages = [.list] + row.map(Page.glossary)
         let place = (pages.firstIndex(of: self) ?? 0) + step
         return pages.indices.contains(place) ? pages[place] : nil
+    }
+
+    /// Where you are after the files changed. A deleted glossary leads to the full list.
+    /// Without any glossaries there is no list either, and you stay, for when they come back.
+    public func after(renamed: [String: String], in glossaries: [Glossary]) -> Page {
+        guard case .glossary(let id) = self else { return self }
+        let new = renamed[id] ?? id
+        return glossaries.isEmpty || glossaries.contains { $0.id == new } ? .glossary(new) : .list
     }
 }

@@ -30,7 +30,7 @@ struct PagesView: View {
             case .glossary(let id):
                 if let glossary = model.glossary(id) {
                     GlossaryView(glossary: glossary, picked: model.picked?.glossary.id == id ? model.picked?.term : nil)
-                        .id(id).transition(turn)
+                        .id(model.visit).transition(turn)
                 }
             }
         }

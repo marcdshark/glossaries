@@ -45,8 +45,15 @@ enum Words {
 
     static let noGlossariesTitle = "No glossaries here"
     static func noGlossaries(in folder: String) -> String {
-        "There are none in \((folder as NSString).abbreviatingWithTildeInPath). Click the book in the menu bar to choose another folder."
+        "As soon as there are glossaries in \(short(folder)), they show up here."
     }
+
+    static let noFolderTitle = "Your glossaries are out of reach"
+    static func noFolder(at folder: String) -> String {
+        "The app can’t find \(short(folder)) right now, so choose your folder again if it moved."
+    }
+
+    private static func short(_ folder: String) -> String { (folder as NSString).abbreviatingWithTildeInPath }
 
     private static func keyName(_ code: UInt16) -> String { keys.first { $0.code == code }?.name ?? "your dictation key" }
 

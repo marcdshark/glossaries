@@ -42,7 +42,7 @@ import Testing
             try write(path, good)
         }
         try write("code/broken.md", Data([0xFF, 0xFE, 0x00, 0xD8]))
-        #expect(Glossary.read(folder: folder).map(\.id) == ["code/swift", "music/theory"])
+        #expect(FolderContents(of: folder).glossaries.map(\.id) == ["code/swift", "music/theory"])
     }
 
     @Test func linkedFoldersAreRead() throws {
@@ -54,11 +54,11 @@ import Testing
         try Data("# Good\n- Term: Yes.\n".utf8).write(to: real.appending(path: "music/theory.md"))
         try files.createSymbolicLink(at: link, withDestinationURL: real)
         try files.createSymbolicLink(at: real.appending(path: "sound"), withDestinationURL: real.appending(path: "music"))
-        #expect(Glossary.read(folder: link).map(\.id) == ["music/theory", "sound/theory"])
+        #expect(FolderContents(of: link).glossaries.map(\.id) == ["music/theory", "sound/theory"])
     }
 
     @Test func missingFolderIsEmpty() {
-        #expect(Glossary.read(folder: URL(filePath: "/nowhere/at/all")).isEmpty)
+        #expect(FolderContents(of: URL(filePath: "/nowhere/at/all")).glossaries.isEmpty)
     }
 
     static let real = URL(filePath: ProcessInfo.processInfo.environment["GLOSSARIES"] ?? NSHomeDirectory() + "/glossaries")
@@ -73,7 +73,7 @@ import Testing
                 files["\(area)/\(name.dropLast(3))"] = try String(contentsOfFile: "\(Self.real.path)/\(area)/\(name)", encoding: .utf8)
             }
         }
-        let glossaries = Glossary.read(folder: Self.real)
+        let glossaries = FolderContents(of: Self.real).glossaries
         #expect(glossaries.count == files.count)
         #expect(files.count >= 91)
         for glossary in glossaries {

@@ -91,7 +91,7 @@ import Testing
 }
 
 @Suite(.enabled(if: FileManager.default.fileExists(atPath: GlossaryFolder.real.path))) struct FindingInTheRealGlossaries {
-    private static let glossaries = Glossary.read(folder: GlossaryFolder.real)
+    private static let glossaries = FolderContents(of: GlossaryFolder.real).glossaries
     private static let finder = Finder(glossaries)
 
     /// Typing a whole name always gives that name. One in five terms, because without optimizing this takes long.

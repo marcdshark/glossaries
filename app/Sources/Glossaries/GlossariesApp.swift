@@ -42,7 +42,13 @@ private final class AppDelegate: NSObject, NSApplicationDelegate {
         super.init()
         NSWorkspace.shared.notificationCenter.addObserver(
             self, selector: #selector(appChanged), name: NSWorkspace.didActivateApplicationNotification, object: nil)
+        for name in [NSWorkspace.didWakeNotification, NSWorkspace.didMountNotification, NSWorkspace.didUnmountNotification] {
+            NSWorkspace.shared.notificationCenter.addObserver(self, selector: #selector(lookAgain), name: name, object: nil)
+        }
+        model.chooseFolder = { [weak self] in self?.chooseFolder() }
     }
+
+    @objc private func lookAgain() { model.lookAgain() }
 
     @objc private func appChanged(_ notification: Notification) {
         let app = notification.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication
@@ -65,7 +71,9 @@ private final class AppDelegate: NSObject, NSApplicationDelegate {
         let chooser = NSOpenPanel()
         chooser.canChooseDirectories = true
         chooser.canChooseFiles = false
-        chooser.directoryURL = model.folder
+        // For a folder that is gone, starts where it was, because it may only have another name now.
+        chooser.directoryURL = sequence(first: model.folder) { $0.deletingLastPathComponent() }
+            .first { $0.path == "/" || FileManager.default.fileExists(atPath: $0.path) }
         isChoosing = true
         NSApp.activate()
         if chooser.runModal() == .OK, let folder = chooser.url { model.folder = folder }

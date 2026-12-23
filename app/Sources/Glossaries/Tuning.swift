@@ -41,6 +41,13 @@ enum Tuning {
     static let marked = 1.6
     static let mark = 0.1
 
+    // MARK: When files change, in seconds
+
+    /// A file must stay the same for this long before the panel shows what is in it, so you never see half of one.
+    static let settle = 1.0
+    /// How long you keep seeing the good version of a file that someone emptied or broke.
+    static let patience = 10.0
+
     /// How long the panel says it is ready after the app starts.
     static let greeting: Duration = .seconds(3)
 
