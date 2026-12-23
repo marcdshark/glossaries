@@ -66,6 +66,17 @@ import Testing
         #expect(names("texr", in: "Text", "Contest") == ["Text"])
     }
 
+    @Test func aPluralAlsoFindsTheSingular() {
+        #expect(names("tokens", in: "Token", "Tokenizer", "Max tokens") == ["Max tokens", "Token", "Tokenizer"])
+        #expect(names("design tokens", in: "Design token") == ["Design token"])
+        #expect(names("APIs", in: "API design", "Capital") == ["API design"])
+    }
+
+    @Test func anSAtTheEndIsNotAlwaysAPlural() {
+        #expect(names("loss", in: "Floss", "Los Angeles", "Loss") == ["Loss", "Floss"])
+        #expect(names("bus", in: "Bus", "Button") == ["Bus"])
+    }
+
     @Test func aShortWordIsNeverASlip() { #expect(names("cat", in: "Cut").isEmpty) }
 
     @Test(arguments: ["", "  ", "-"]) func nothingToFind(query: String) {
@@ -99,6 +110,11 @@ import Testing
         ("data viz", "Data Visualization"), ("n+1", "N+1 query"), ("backpresure", "Backpressure"),
     ]) func firstOneFound(query: String, name: String) {
         #expect(Self.finder.find(query, most: 1).first?.name == name)
+    }
+
+    @Test(arguments: [("tokens", "Token"), ("embeddings", "Embedding"), ("hooks", "Hook"), ("subagents", "Subagent"), ("design tokens", "Design token")])
+    func aPluralFindsTheTerm(query: String, name: String) {
+        #expect(Self.finder.find(query, most: 6).contains { $0.name.lowercased().hasPrefix(name.lowercased()) })
     }
 
     /// Prints the time per letter over all of them. The limit is loose: it only catches something going badly wrong.

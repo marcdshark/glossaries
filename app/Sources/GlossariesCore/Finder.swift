@@ -12,7 +12,7 @@ public struct Finder: Sendable {
     }
 
     /// How well a name fits, best first.
-    private enum Fit: Int { case exact, start, wordStart, everyWord, middle, slip }
+    private enum Fit: Int { case exact, start, wordStart, everyWord, middle, singular, slip }
 
     private let entries: [(match: Match, name: Spelling)]
 
@@ -27,7 +27,11 @@ public struct Finder: Sendable {
     public func find(_ query: String, most: Int) -> [Match] {
         let query = Spelling(query)
         guard !query.letters.isEmpty else { return [] }
-        var found = entries.indices.compactMap { index in fit(query, entries[index].name).map { (index, $0) } }
+        let singular = query.singular
+        var found = entries.indices.compactMap { index in
+            let name = entries[index].name
+            return (fit(query, name) ?? singular.flatMap { [nil, .middle].contains(fit($0, name)) ? nil : .singular }).map { (index, $0) }
+        }
         if found.isEmpty, query.letters.count >= 4 {
             found = entries.indices.filter { entries[$0].name.hasSlip(of: query.letters) }.map { ($0, .slip) }
         }
@@ -59,6 +63,14 @@ private struct Spelling {
             words.append(letters.count)
             letters += Array(word.utf8)
         }
+    }
+
+    /// Without the s of a plural. Nil when it does not look like one, such as "loss" or "bus".
+    var singular: Spelling? {
+        guard letters.count > 3, letters.last == UInt8(ascii: "s"), letters.dropLast().last != UInt8(ascii: "s") else { return nil }
+        var one = self
+        one.letters.removeLast()
+        return one
     }
 
     func word(_ index: Int) -> ArraySlice<UInt8> {

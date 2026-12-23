@@ -7,7 +7,8 @@ import GlossariesCore
 final class SearchField: NSPanel, NSTextFieldDelegate {
     private let model: AppModel
     private let field = NSTextField()
-    private var release: Task<Void, Never>?
+    /// The Return or Esc you still hold, and what it does once you let go.
+    private var held: (key: UInt16, act: @MainActor () -> Void)?
 
     init(model: AppModel) {
         self.model = model
@@ -24,12 +25,13 @@ final class SearchField: NSPanel, NSTextFieldDelegate {
         field.focusRingType = .none
         field.usesSingleLineMode = true
         field.cell?.isScrollable = true
-        field.isAutomaticTextCompletionEnabled = false
         field.font = .systemFont(ofSize: 13, weight: .medium)
         field.placeholderString = Words.searchHint
         field.setAccessibilityLabel(Words.search)
         field.delegate = self
         contentView = field
+        NSWorkspace.shared.notificationCenter.addObserver(
+            self, selector: #selector(spaceChanged), name: NSWorkspace.activeSpaceDidChangeNotification, object: nil)
     }
 
     override var canBecomeKey: Bool { true }
@@ -43,6 +45,8 @@ final class SearchField: NSPanel, NSTextFieldDelegate {
         panel.addChildWindow(self, ordered: .above)
         makeKeyAndOrderFront(nil)
         makeFirstResponder(field)
+        // Off: replacing text, correcting spelling, smart quotes and dashes. What you type is what it looks for.
+        (field.currentEditor() as? NSTextView)?.enabledTextCheckingTypes = 0
         // Shows as the names below it leave. It takes what you type from the start.
         alphaValue = 0
         NSAnimationContext.runAnimationGroup {
@@ -54,8 +58,7 @@ final class SearchField: NSPanel, NSTextFieldDelegate {
 
     /// The keyboard goes back to the app you were in, because the panel itself cannot take it.
     override func close() {
-        release?.cancel()
-        release = nil
+        held = nil
         orderOut(nil)
     }
 
@@ -68,6 +71,22 @@ final class SearchField: NSPanel, NSTextFieldDelegate {
     override func resignKey() {
         super.resignKey()
         model.endSearch()
+    }
+
+    /// Another Space can have the same app in front, and then macOS may leave the keyboard here.
+    @objc private func spaceChanged() { model.endSearch() }
+
+    override func sendEvent(_ event: NSEvent) {
+        switch event.type {
+        case .keyUp where event.keyCode == held?.key:
+            let act = held?.act
+            held = nil
+            act?()
+        // No menu: choosing something from it is a click outside the panel, which closes search first.
+        case .rightMouseDown: break
+        case .leftMouseDown where event.modifierFlags.contains(.control): break
+        default: super.sendEvent(event)
+        }
     }
 
     func controlTextDidChange(_ notification: Notification) { model.query = field.stringValue }
@@ -86,13 +105,10 @@ final class SearchField: NSPanel, NSTextFieldDelegate {
     }
 
     /// A key you hold a little long repeats, and then Return would send your half-finished message in the app you go back to.
+    /// If macOS never tells that you let go, the next Return or Esc works, and so does every other way to close search.
     private func whenKeyIsUp(_ act: @escaping @MainActor () -> Void) {
-        guard release == nil else { return }
-        guard let event = NSApp.currentEvent, event.type == .keyDown else { return act() }
-        let key = event.keyCode
-        release = Task {
-            while KeyListener.isDown(key), !Task.isCancelled { try? await Task.sleep(for: .milliseconds(5)) }
-            if !Task.isCancelled { act() }
-        }
+        // With Command held, macOS does not tell when a key is let go.
+        guard let event = NSApp.currentEvent, event.type == .keyDown, !event.modifierFlags.contains(.command) else { return act() }
+        held = (event.keyCode, act)
     }
 }

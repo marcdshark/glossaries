@@ -21,7 +21,7 @@ struct GlossariesApp: App {
                 Text(Words.press).tag(PanelState.Mode.press)
                 Text(Words.hold).tag(PanelState.Mode.hold)
             }
-            Button(Words.chooseFolder, action: chooseFolder)
+            Button(Words.chooseFolder, action: delegate.chooseFolder)
             Button(Words.startingSize, action: model.backToStartingSize).disabled(model.ownSize == OwnSize())
             Divider()
             Button(Words.quit) { NSApp.terminate(nil) }
@@ -29,20 +29,49 @@ struct GlossariesApp: App {
             Image(systemName: "text.book.closed").accessibilityLabel(Words.appName)
         }
     }
-
-    private func chooseFolder() {
-        let chooser = NSOpenPanel()
-        chooser.canChooseDirectories = true
-        chooser.canChooseFiles = false
-        chooser.directoryURL = model.folder
-        NSApp.activate()
-        if chooser.runModal() == .OK, let folder = chooser.url { model.folder = folder }
-    }
 }
 
 @MainActor
 private final class AppDelegate: NSObject, NSApplicationDelegate {
     let model = AppModel()
+    /// The app you were in last. At the start that is the one with the menu bar, because this app may already be in front but never has one.
+    private var yours = NSWorkspace.shared.menuBarOwningApplication
+    private var isChoosing = false
+
+    override init() {
+        super.init()
+        NSWorkspace.shared.notificationCenter.addObserver(
+            self, selector: #selector(appChanged), name: NSWorkspace.didActivateApplicationNotification, object: nil)
+    }
+
+    @objc private func appChanged(_ notification: Notification) {
+        let app = notification.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication
+        if let app, app != .current { yours = app }
+    }
+
+    /// Only choosing a folder needs this app to be the active one. Starting it, or opening it again, also makes it active,
+    /// and then the keyboard would go nowhere.
+    func applicationDidBecomeActive(_ notification: Notification) {
+        if !isChoosing { giveBack() }
+    }
+
+    private func giveBack() {
+        guard NSApp.isActive, let yours, yours != .current else { return }
+        NSApp.yieldActivation(to: yours)
+        yours.activate(from: .current, options: [])
+    }
+
+    func chooseFolder() {
+        let chooser = NSOpenPanel()
+        chooser.canChooseDirectories = true
+        chooser.canChooseFiles = false
+        chooser.directoryURL = model.folder
+        isChoosing = true
+        NSApp.activate()
+        if chooser.runModal() == .OK, let folder = chooser.url { model.folder = folder }
+        isChoosing = false
+        giveBack()
+    }
 
     /// Opening the app while it already runs looks the same as starting it.
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows: Bool) -> Bool {
