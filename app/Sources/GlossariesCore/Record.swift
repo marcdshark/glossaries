@@ -35,11 +35,11 @@ struct Record: Codable {
     /// For a folder with a mark and no record, because that got lost or damaged.
     private init(lost id: UUID) { (self.id, files, latest, checked) = (id, [:], [:], .distantPast) }
 
-    /// Nil for a folder that is yours: the app did not make it, it is a copy, or it is in a git repo.
+    /// Nil for a folder that is yours: the app did not make it, it is a copy, or it may be one and is in a git repo.
     init?(of folder: URL, in records: URL) {
-        guard let id = Self.mark(on: folder), !Self.isInGit(folder) else { return nil }
+        guard let id = Self.mark(on: folder) else { return nil }
         self = (try? JSONDecoder().decode(Record.self, from: Data(contentsOf: Self.file(id, in: records)))) ?? Record(lost: id)
-        guard id == self.id, !isCopy(folder) else { return nil }
+        guard id == self.id, isOriginal(folder) ?? !Self.isInGit(folder) else { return nil }
         isAt(folder)
         // If the app quit between the two steps of `replace`, the file is gone, and not because you deleted it.
         for id in replacing where Spot(files[id]?.place ?? id, in: folder) == .free { files[id] = nil }
@@ -76,10 +76,11 @@ struct Record: Codable {
         return (disk, file)
     }
 
-    /// The one it was copied from is still where it was. If not, this is that one after a move, or a backup you put back.
-    private func isCopy(_ folder: URL) -> Bool {
-        guard let there = Self.numbers(path), there.file == number, let here = Self.numbers(folder.path) else { return false }
-        return there != here
+    /// False for a copy: the one the app made is still where it was.
+    /// Nil when that one is gone. Then this is that one after a move, a backup you put back, or a copy after all.
+    private func isOriginal(_ folder: URL) -> Bool? {
+        guard let there = Self.numbers(path), there.file == number, let here = Self.numbers(folder.path) else { return nil }
+        return there == here
     }
 
     mutating func isAt(_ folder: URL) { (path, number) = (folder.path, Self.numbers(folder.path)?.file ?? 0) }

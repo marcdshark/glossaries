@@ -156,14 +156,35 @@ private struct Home {
         #expect(home.files["Backup/code/swift.md"] == glossary("Swift", "Task"))
     }
 
+    /// Many people keep their whole home folder in git.
     @Test(arguments: ["Glossaries/.git/HEAD", ".git/HEAD", ".git"])
-    func oneInAGitRepoIsYours(path: String) async throws {
+    func theOneItMadeStaysOursInAGitRepo(path: String) async throws {
+        let home = try Home()
+        try home.folder.write(path == ".git" ? path : ".git/HEAD", "x")
+        try await home.install()
+        if path != ".git" { try home.folder.write(path, "x") }
+        home.fake.glossaries = newer
+        #expect(await home.news(after: 1000) == News(new: 1, updated: 1))
+        #expect(try await home.ours.update(home.place) == Outcome(added: ["Poker"], updated: ["Swift"]))
+    }
+
+    /// It has our mark, but the app cannot be sure that it is the one it made.
+    @Test(arguments: ["moved", "copied", "record lost"])
+    func anotherOneInAGitRepoIsYours(what: String) async throws {
         let home = try Home()
         try await home.install()
-        try home.folder.write(path, "x")
+        try home.folder.write("repo/.git/HEAD", "x")
+        let place = home.at("repo/Glossaries")
+        if what == "copied" {
+            try home.copy("Glossaries", to: "repo/Glossaries")
+            try home.folder.delete("Glossaries")
+        } else {
+            try FileManager.default.moveItem(at: home.place, to: place)
+        }
+        if what == "record lost" { try FileManager.default.removeItem(at: home.records[0]) }
         home.fake.glossaries = newer
-        #expect(await home.news(after: 1000) == nil)
-        await #expect(throws: Trouble.noAccess) { try await home.ours.update(home.place) }
+        #expect(await home.ours.news(in: place, checkAfter: 0) == nil)
+        await #expect(throws: Trouble.noAccess) { try await home.ours.update(place) }
         #expect(home.fake.requests.count == 1)
     }
 

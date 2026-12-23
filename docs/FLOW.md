@@ -96,7 +96,7 @@ Then the note says in one sentence what happened, such as "Added 10 glossaries, 
 
 If we drop a glossary, you keep yours. If we move one to another area, yours stays where it is and still gets updates.
 
-For a folder the app did not make, there is no checking and no "Get Latest Glossaries". The same goes for a copy of the folder it made, and for a folder in a git repo: those are yours. You can move or rename the folder it made, or put back a backup of it; choose it again and it still knows. While there are no glossaries in it, "Get Latest Glossaries" is not in the menu.
+For a folder the app did not make, there is no checking and no "Get Latest Glossaries". The same goes for a copy of the folder it made: that is yours. In a git repo it only keeps the folder fresh that it made in that very place, so your home folder may be in git. You can move or rename the folder it made, or put back a backup of it; choose it again and it still knows. While there are no glossaries in it, "Get Latest Glossaries" is not in the menu.
 
 ### 8. When something is wrong
 
