@@ -57,7 +57,9 @@ struct PanelView: View {
     }
 
     @ViewBuilder private var words: some View {
-        if !model.isAllowed {
+        if let step = model.own.step {
+            own(step).id(step)
+        } else if !model.isAllowed {
             MessageView(
                 title: Words.permissionTitle, text: Words.permissionReason,
                 button: Words.permissionButton, action: model.askPermission, hint: Words.permissionHint)
@@ -74,11 +76,11 @@ struct PanelView: View {
             case (_, .found):
                 MessageView(
                     title: Words.noGlossariesTitle, text: Words.noGlossaries(in: model.folder.path),
-                    button: Words.useOurs, action: model.ours.install, second: (Words.chooseFolder, model.chooseFolder))
+                    button: Words.useOurs, action: model.ours.install, makeOwn: model.makeOwn, second: (Words.chooseFolder, model.chooseFolder))
             case (_, .missing) where model.isFirstFolder:
                 MessageView(
                     title: Words.offerTitle, text: Words.offer(at: model.folder.path),
-                    button: Words.useOurs, action: model.ours.install, second: (Words.chooseFolder, model.chooseFolder))
+                    button: Words.useOurs, action: model.ours.install, makeOwn: model.makeOwn, second: (Words.chooseFolder, model.chooseFolder))
             case (_, .missing):
                 MessageView(
                     title: Words.noFolderTitle, text: Words.noFolder(at: model.folder.path, why: .missing),
@@ -92,6 +94,21 @@ struct PanelView: View {
             MessageView(title: Words.readyTitle, text: Words.ready(model.keyCode, model.mode))
         } else if model.isGreeting {
             MessageView(title: Words.greetingTitle, text: Words.greeting(model.keyCode, model.mode))
+        }
+    }
+
+    /// Making your own. A second copy takes shape anew, so you see that it worked.
+    @ViewBuilder private func own(_ step: OwnMaker.Step) -> some View {
+        switch step {
+        case .offer:
+            MessageView(title: Words.ownTitle, text: Words.own, button: Words.copyMessage, action: model.makeOwn, second: (Words.back, model.endOwn))
+        case .copied:
+            MessageView(
+                title: Words.copiedTitle, text: Words.copied, button: Words.copyAgain, action: model.makeOwn, second: (Words.back, model.endOwn), isDone: true)
+        case .waiting:
+            MessageView(title: Words.waitingTitle, text: Words.waiting, button: Words.copyAgain, action: model.makeOwn, second: (Words.back, model.endOwn))
+        case .failed:
+            MessageView(title: Words.troubleTitle, text: Words.noNewFolder, button: Words.tryAgain, action: model.makeOwn, second: (Words.back, model.endOwn))
         }
     }
 }
@@ -263,16 +280,26 @@ private struct MessageView: View {
     var button: String?
     var action: () -> Void = {}
     var hint: String?
-    /// A quieter button below it.
+    /// Next to the first one.
+    var makeOwn: (() -> Void)?
+    /// A quieter one below.
     var second: (title: String, action: () -> Void)?
     var isBusy = false
+    var isDone = false
 
     var body: some View {
         VStack(spacing: 14) {
+            if isDone { Image(systemName: "checkmark.circle.fill").font(.system(size: 26)).foregroundStyle(.green).accessibilityHidden(true) }
             Text(title).font(.system(size: 18, weight: .bold))
             Text(text).foregroundStyle(.primary.opacity(0.7))
             if isBusy { ProgressView().controlSize(.small) }
-            if let button { Button(button, action: action).controlSize(.large) }
+            if let button {
+                HStack(spacing: 10) {
+                    Button(button, action: action)
+                    if let makeOwn { Button(Words.makeOwn, action: makeOwn) }
+                }
+                .controlSize(.large)
+            }
             if let second {
                 NameButton(isOpen: false, action: second.action) { Text(second.title).font(.system(size: 12, weight: .medium)) }
             }

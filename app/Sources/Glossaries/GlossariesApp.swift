@@ -25,6 +25,7 @@ struct GlossariesApp: App {
             if model.ours.isOurs, !model.glossaries.isEmpty {
                 Button(Words.getLatest, action: model.getLatest).disabled(model.ours.note == .getting)
             }
+            Button(Words.addOrEdit, action: model.addOrEdit).disabled(model.library.folder == .unread)
             Button(Words.chooseFolder, action: delegate.chooseFolder)
             Button(Words.startingSize, action: model.backToStartingSize).disabled(model.ownSize == OwnSize())
             Divider()

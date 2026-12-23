@@ -77,7 +77,18 @@ Click the menu bar icon. The panel opens and stays until you close it.
 
 ### 6. Make your own
 
-"Add or edit your glossaries" opens a small sheet with one "Copy prompt" button. The prompt contains your real folder path, and tells the agent to ask for existing notes it can turn into glossaries. New and changed files appear without a restart.
+You send a message to your own agent, such as Claude Code or Codex, and it makes the glossaries with you. The app writes that message for you, with your real folder in it.
+
+- **No glossaries yet:** one click on "Make Your Own" copies the message. Only then, and only if there is no folder yet that you chose or the app made, the app makes a new one: `~/Glossaries`, or "Glossaries 2" if there is anything with that name.
+- **You have some:** "Add or Edit Your Glossaries…", at the end of the full list and in the menu bar, opens a small sheet with one button, "Copy the Message".
+
+Then the panel says that it is copied and what to do: paste it to your agent. A second copy shows too. Close the panel and open it again before there is anything, and it says it is waiting for your first glossary. If you do have glossaries, you get those back when you close it, click "Back" or start dictating.
+
+The agent asks one question at a time: which topics, and whether you have notes or a folder it may read. It leaves your notes as they are, asks before it changes a glossary you have, and says in the end what it made and what it was not sure about.
+
+As soon as your agent has made the first one, the panel shows it by itself. If there are more at once, it shows the full list. If you closed the panel it stays closed, and the new glossary is there when you open it.
+
+New and changed files appear without a restart.
 
 They do so within about two seconds, also while you read, search or dictate, and nothing jumps: the glossary you are reading stays where you scrolled to, search keeps what you typed, and the line at the top keeps its order. If the glossary you are reading is deleted, you land on the full list. If its file only gets another name, you stay in it. A file that is still being written shows once it is quiet for a second, also your very first; until then you keep seeing the good version. The same goes for a file that cannot be read for a while.
 
@@ -106,6 +117,7 @@ One sentence and one button each: folder missing, folder empty, a download that 
 - **Folder not allowed:** your Mac does not let the app open it. Choose it again.
 - **Folder empty:** glossaries appear by themselves, or choose another folder.
 - **A download that fails** (no internet, too slow, disk full): it says which, with "Try Again". A new folder is there completely or not at all, and no glossary is ever half written.
+- **Folder missing or empty:** "Make Your Own" is there too. If the app cannot make a new folder, it says so, with "Try Again".
 - **Your home folder, or the whole disk:** the app does not accept these and says why, because too much changes in there.
 
 ## Settings

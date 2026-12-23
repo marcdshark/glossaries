@@ -56,22 +56,20 @@ public actor OurGlossaries {
     }
 
     private func put(_ files: [String: Data], at place: URL, now: Date) throws -> Installed {
-        let home = place.deletingLastPathComponent(), name = place.lastPathComponent
-        let workshop = try Self.workshop(for: home)
+        let workshop = try Self.workshop(for: place.deletingLastPathComponent())
         defer { try? FileManager.default.removeItem(at: workshop) }
-        let folder = workshop.appending(path: name)
+        let folder = workshop.appending(path: place.lastPathComponent)
         var record = Record(files: files, at: now)
         for (id, data) in files { try Self.write(data, to: folder.appending(path: id + ".md")) }
         try record.mark(folder)
         record.isAt(folder)
-        for number in 1...999 {
-            let free = home.appending(path: number == 1 ? name : "\(name) \(number)")
+        let free = try FreeName.first(for: place) { free in
             // Before the folder is there. A record without a folder does no harm.
             record.path = free.path
             try record.save(in: records)
-            if try Self.move(folder, to: free) { return Installed(folder: free, count: files.count) }
+            return try Self.move(folder, to: free)
         }
-        throw Trouble.noAccess
+        return Installed(folder: free, count: files.count)
     }
 
     // MARK: Looking for new ones

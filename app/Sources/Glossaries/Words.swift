@@ -133,6 +133,20 @@ enum Words {
         }
     }
 
+    // Making your own with your agent. What the agent reads is in AgentMessage.swift.
+    static let makeOwn = "Make Your Own"
+    static let addOrEdit = "Add or Edit Your Glossaries…"
+    static let ownTitle = "Let your agent write them"
+    static let own = "Copy our message and paste it to your agent. It asks what you want, and can start from notes you already have."
+    static let copyMessage = "Copy the Message"
+    static let copiedTitle = "Copied. Now paste it to your agent"
+    static let copied = "Claude Code, Codex or any other agent that can save files on your Mac. It asks a few easy questions, and what it makes shows up here by itself."
+    static let waitingTitle = "Waiting for your first glossary"
+    static let waiting = "It shows up here as soon as your agent has made it. Lost the message? Copy it again and paste it to your agent."
+    static let copyAgain = "Copy Again"
+    static let noNewFolder = "The app can’t make a folder for your glossaries right now, so check whether your disk is full."
+    static let back = "Back"
+
     static let openingTitle = "One moment"
     static let opening = "Your glossaries are still opening."
     static let folderTooWide = "Your whole home folder is too much to keep an eye on, so choose the folder with your glossaries in it."

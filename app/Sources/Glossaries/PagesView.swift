@@ -237,6 +237,9 @@ private struct ListView: View {
                         }
                     }
                 }
+                NameButton(isOpen: false, action: model.addOrEdit) { Text(Words.addOrEdit).font(.system(size: 12)) }
+                    .padding(.leading, -NameButton<Text>.side)
+                    .opacity(look.quiet)
             }
             .font(.system(size: 14, weight: .medium))
             // Also while it is empty. Otherwise the first names spread out from the middle.
