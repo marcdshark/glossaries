@@ -50,6 +50,7 @@ final class Panel: NSPanel {
             if !isVisible { putInPlace() }
             orderFrontRegardless()
         } else {
+            if grip != nil { endDrag() }
             removal = Task {
                 try? await Task.sleep(for: .seconds(Tuning.dissolve * 1.5))
                 if !Task.isCancelled { orderOut(nil) }
@@ -72,11 +73,18 @@ final class Panel: NSPanel {
 
     /// Follows the mouse itself, because the gesture's coordinates move along with the window.
     private func drag(isDone: Bool) {
+        // Closed while you were still holding it.
+        guard isShown else { return }
         let mouse = NSEvent.mouseLocation
         let grip = grip ?? CGPoint(x: mouse.x - frame.minX, y: mouse.y - frame.minY)
+        self.grip = grip
         setFrameOrigin(CGPoint(x: mouse.x - grip.x, y: mouse.y - grip.y))
-        self.grip = isDone ? nil : grip
-        if isDone { corner = CGPoint(x: frame.maxX, y: frame.maxY) }
+        if isDone { endDrag() }
+    }
+
+    private func endDrag() {
+        grip = nil
+        corner = CGPoint(x: frame.maxX, y: frame.maxY)
     }
 }
 

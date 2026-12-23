@@ -316,6 +316,36 @@ extension PanelState {
         #expect(panel.appearance == .solid)
     }
 
+    @Test func draggingSomethingElseAcrossItDoesNotWakeIt() {
+        var panel = openPanel()
+        panel.handle(.clicked)
+        for _ in 0..<10 { panel.handle(.mouseDragged(distance: 50, closer: 50)) }
+        #expect(panel.appearance == .ghost)
+        panel.handle(.mouseEntered) // let go, and moved on over it
+        #expect(panel.appearance == .solid)
+    }
+
+    @Test func draggingThePanelKeepsItSolid() {
+        var panel = openPanel()
+        panel.handle(.mouseEntered)
+        panel.handle(.clicked)
+        for _ in 0..<10 { panel.handle(.mouseDragged(distance: 50, closer: 0)) }
+        #expect(panel.appearance == .solid)
+        #expect(panel.isMouseOver)
+    }
+
+    @Test func aDragThatBeganBeforeItOpenedMakesItAGhost() {
+        var panel = PanelState(key: DictationKey(code: fn), mode: .press, nudge: 30)
+        panel.handle(.mouseEntered) // where the panel will be
+        panel.handle(.clicked)
+        panel.tap(fn)
+        panel.handle(.mouseEntered)
+        panel.handle(.mouseDragged(distance: 20, closer: 0))
+        #expect(panel.appearance == .solid)
+        panel.handle(.mouseDragged(distance: 20, closer: 0))
+        #expect(panel.appearance == .ghost)
+    }
+
     @Test func alwaysOpensSolid() {
         var panel = openPanel()
         panel.handle(.clicked)

@@ -13,8 +13,8 @@ enum Words {
 
     static let permissionTitle = "Let the panel notice your dictation key"
     static let permissionReason = """
-        macOS asks you to allow this under “Input Monitoring”. The app only watches for your dictation key. \
-        It never saves or sends what you type.
+        macOS asks you to allow this under “Input Monitoring”. The app watches for your dictation key, and notices \
+        your mouse so the panel can get out of the way. It never saves or sends what you type or where you click.
         """
     static let permissionMenuItem = "Allow Your Dictation Key…"
     static let permissionButton = "Open Settings"

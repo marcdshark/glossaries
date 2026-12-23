@@ -50,6 +50,8 @@ public struct PanelState {
         case clicked
         /// How far the mouse went, and how much of that brought it closer to the panel.
         case mouseMoved(distance: Double, closer: Double)
+        /// The same, with a button down.
+        case mouseDragged(distance: Double, closer: Double)
         /// The caller sends this once the mouse has been still for a moment.
         case mouseRested
         case mouseEntered
@@ -71,6 +73,8 @@ public struct PanelState {
     private var isOpen = false
     private var isGhost = false
     public private(set) var isMouseOver = false
+    /// The last click began on the panel, so a drag moves the panel itself.
+    private var isHeld = false
     /// What the mouse did since it last rested.
     private var moved = (distance: 0.0, closer: 0.0)
     private var isDictating = false
@@ -103,12 +107,15 @@ public struct PanelState {
             isAlone = false
         case .clicked:
             isAlone = false
+            isHeld = isOpen && isMouseOver
             if !isMouseOver { isGhost = true }
         case .mouseMoved(let distance, let closer):
-            moved.distance += distance
-            moved.closer += closer
-            // Heading for the panel: you want to use it, so it stays solid.
-            if moved.closer < moved.distance / 2 { countMovement() }
+            move(distance, closer)
+        case .mouseDragged(let distance, let closer):
+            if isHeld { break }
+            // Dragging something else across the panel does not wake it.
+            isMouseOver = false
+            move(distance, closer)
         case .mouseRested:
             countMovement()
             moved = (0, 0)
@@ -148,6 +155,13 @@ public struct PanelState {
         isOpen = open
         isGhost = false
         moved = (0, 0)
+    }
+
+    private mutating func move(_ distance: Double, _ closer: Double) {
+        moved.distance += distance
+        moved.closer += closer
+        // Heading for the panel: you want to use it, so it stays solid.
+        if moved.closer < moved.distance / 2 { countMovement() }
     }
 
     private mutating func countMovement() {

@@ -13,14 +13,14 @@ enum Tuning {
     // MARK: How it looks. 1 is fully there, 0 is gone.
 
     static let solid = Look(terms: 1, quiet: 1, halo: 0, shade: 0.6, glass: 1)
-    static let ghost = Look(terms: 0.9, quiet: 0, halo: 0.78, shade: 0, glass: 0.2)
+    static let ghost = Look(terms: 0.9, quiet: 0, halo: 0.65, shade: 0, glass: 0.2)
     /// Instead of both, when Reduce Transparency is on in System Settings.
     static let opaque = Look(terms: 1, quiet: 1, halo: 0, shade: 1, glass: 0)
     /// What it takes shape from, and dissolves into.
     static let hidden = Look(terms: 0, quiet: 0, halo: 0, shade: 0, glass: 0, mist: 1)
 
     /// How soft the shade behind each term is, in points.
-    static let haloBlur = 7.0
+    static let haloBlur = 9.0
     /// The most a hidden panel is blurred, softened at the edge and lifted, in points.
     static let blur = 12.0
     static let softEdge = 70.0

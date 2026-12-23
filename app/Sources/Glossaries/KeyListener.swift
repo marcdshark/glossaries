@@ -7,7 +7,7 @@ final class KeyListener {
     static var isAllowed: Bool { CGPreflightListenEventAccess() }
 
     private let onEvent: (PanelState.Event) -> Void
-    /// macOS paused the listener for a moment, so a key release may have been missed.
+    /// macOS paused listening to the keys for a moment, so a key release may have been missed.
     private let onGap: () -> Void
     /// Where the mouse is on the screen, and whether a button is down.
     private let onMouse: (CGPoint, _ isDragging: Bool) -> Void
@@ -15,7 +15,11 @@ final class KeyListener {
     private var mouseTap: CFMachPort?
 
     /// Off while the panel is hidden, so moving the mouse then costs nothing.
-    var followsMouse = false { didSet { enableTaps() } }
+    var followsMouse = false {
+        didSet {
+            if let mouseTap, followsMouse != oldValue { CGEvent.tapEnable(tap: mouseTap, enable: followsMouse) }
+        }
+    }
 
     /// Nil when macOS refuses. Only create this once `isAllowed`; macOS may show its own prompt otherwise.
     init?(
@@ -31,7 +35,7 @@ final class KeyListener {
         ])
         guard tap != nil else { return nil }
         mouseTap = listen(to: [.mouseMoved, .leftMouseDragged, .rightMouseDragged, .otherMouseDragged])
-        enableTaps()
+        if let mouseTap { CGEvent.tapEnable(tap: mouseTap, enable: false) }
     }
 
     private func listen(to types: [CGEventType]) -> CFMachPort? {
@@ -52,9 +56,13 @@ final class KeyListener {
         return tap
     }
 
-    private func enableTaps() {
-        if let tap { CGEvent.tapEnable(tap: tap, enable: true) }
-        if let mouseTap { CGEvent.tapEnable(tap: mouseTap, enable: followsMouse) }
+    /// macOS reports every tap that stops, also when we switched it off ourselves. So this only switches on what should be on.
+    private func restartStoppedTaps() {
+        if followsMouse, let mouseTap, !CGEvent.tapIsEnabled(tap: mouseTap) { CGEvent.tapEnable(tap: mouseTap, enable: true) }
+        if let tap, !CGEvent.tapIsEnabled(tap: tap) {
+            CGEvent.tapEnable(tap: tap, enable: true)
+            onGap()
+        }
     }
 
     private func receive(_ type: CGEventType, _ event: CGEvent) {
@@ -72,8 +80,7 @@ final class KeyListener {
                 onEvent(.keyDown(code, held.subtracting(DictationKey.modifierKeys[code] ?? []), isRepeat: false))
             }
         case .tapDisabledByTimeout, .tapDisabledByUserInput:
-            enableTaps()
-            onGap()
+            restartStoppedTaps()
         case .scrollWheel:
             if Self.isScrolledByHand(event) { onEvent(.otherInput) }
         case Self.systemDefined:

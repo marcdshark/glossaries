@@ -112,12 +112,12 @@ final class AppModel {
     }
 
     private func mouseMoved(to point: CGPoint, isDragging: Bool) {
-        // The panel can lag a little behind while you drag it.
-        if isDragging && state.isMouseOver { return }
         let distance = hypot(point.x - mouse.x, point.y - mouse.y)
         let closer = panel.frame.distance(to: mouse) - panel.frame.distance(to: point)
         mouse = point
-        if panel.frame.contains(point) {
+        if isDragging {
+            handle(.mouseDragged(distance: distance, closer: closer))
+        } else if panel.frame.contains(point) {
             handle(.mouseEntered)
         } else {
             handle(.mouseLeft)
