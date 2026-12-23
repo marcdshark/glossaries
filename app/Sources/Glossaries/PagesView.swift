@@ -37,7 +37,7 @@ struct PagesView: View {
     }
 
     /// From the side where it stands in the row.
-    private var turn: AnyTransition { .mist(CGVector(dx: model.side, dy: 0)) }
+    private var turn: AnyTransition { .mist { [model] in CGVector(dx: model.side, dy: 0) } }
 }
 
 private struct Pull: ViewModifier {
@@ -62,6 +62,7 @@ struct TopLine: View {
     private static let fade = 16.0
     let model: AppModel
     @Environment(\.look) private var look
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         HStack(spacing: 0) {
@@ -107,6 +108,9 @@ struct TopLine: View {
             width: panel.width - left - insets.trailing - NameButton<Text>.side, height: height)
     }
 
+    /// How the names make room and move to the middle. With Reduce Motion they are there at once.
+    private var sliding: Animation? { reduceMotion ? nil : .shape }
+
     private var names: some View {
         ScrollViewReader { reader in
             ScrollView(.horizontal, showsIndicators: false) {
@@ -120,11 +124,11 @@ struct TopLine: View {
                         .transition(.mist)
                     }
                 }
-                .animation(.shape, value: model.row.map(\.id))
+                .animation(sliding, value: model.row.map(\.id))
             }
             .contentMargins(.horizontal, Self.fade, for: .scrollContent)
             .onAppear { show(model.page, in: reader) }
-            .onChange(of: model.page) { withAnimation(.shape) { show(model.page, in: reader) } }
+            .onChange(of: model.page) { withAnimation(sliding) { show(model.page, in: reader) } }
         }
         .mask {
             HStack(spacing: 0) {
@@ -167,7 +171,10 @@ private struct ResultsView: View {
                 .contentMargins(.top, SoftEnds.top, for: .scrollContent)
                 .contentMargins(.bottom, Tuning.edge, for: .scrollContent)
                 .modifier(SoftEnds())
-                .onChange(of: model.query) { if let first = model.results.first { reader.scrollTo(first.id, anchor: .top) } }
+                .onChange(of: model.query) {
+                    // Not when you cleared it, because then these are on their way out.
+                    if model.showsResults, let first = model.results.first { reader.scrollTo(first.id, anchor: .top) }
+                }
                 .onChange(of: model.selected) { if let match = model.selectedResult { reader.scrollTo(match.id) } }
             }
             .transition(.mist)
@@ -273,6 +280,8 @@ private struct NameButton<Label: View>: View {
             .frame(height: 24)
             .background(.primary.opacity((isOpen ? 0.12 : isHovered ? 0.06 : 0) * look.quiet), in: .capsule)
             .animation(isOpen ? .shape : .leave, value: isOpen)
+            // So a name that is new in the row and marked at once stays in one piece while the row moves.
+            .geometryGroup()
             .contentShape(.rect)
             // Not a real button, which would keep you from dragging the panel by it.
             .onTapGesture(perform: action)
