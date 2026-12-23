@@ -3,27 +3,22 @@ import SwiftUI
 /// How the panel feels: how big it is, when it turns into a ghost, how see-through a ghost is, and how it comes and goes.
 /// Change a number, build and look.
 enum Tuning {
-    // MARK: How big, in points. This is the starting size; a size you drag it to wins.
+    // MARK: How big and where, in points. This is how it starts; the size and place you give it win.
 
-    /// Terms next to each other. The panel is as wide as this needs, up to its share of the screen; then there are fewer.
-    static let columns = 4
-    /// The width of one term with its explanation.
+    static let size = CGSize(width: 700, height: 322)
+    /// From the top and the right of the screen.
+    static let margin = 20.0
+    /// The width of one term with its explanation. The panel shows as many next to each other as fit.
     static let block = 240.0
     /// Between two blocks, sideways and down.
     static let gap = CGSize(width: 28, height: 16)
     /// Between the blocks and the edge of the panel.
     static let edge = 24.0
-    static let height = 820.0
-    static var size: CGSize {
-        CGSize(width: Double(columns) * (block + gap.width) - gap.width + 2 * edge, height: height)
-    }
-    /// The most of the screen's width the panel takes. 1 is all of it.
-    static let share = 0.65
     /// The smallest you can make it: one column and three rows.
     static let least = CGSize(width: block + 2 * edge, height: 260)
     /// How far inside the panel an edge can be held to resize it. A corner reaches twice as far.
     static let grab = 10.0
-    /// For a message instead of a glossary.
+    /// For a message instead of a glossary. It sits in the same corner.
     static let messageSize = CGSize(width: 440, height: 270)
 
     /// How long the panel says it is ready after the app starts.

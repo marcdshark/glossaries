@@ -4,8 +4,6 @@ import SwiftUI
 
 /// The floating window. It never becomes key, so the keyboard stays with the app you are in.
 final class Panel: NSPanel {
-    private static let margin: CGFloat = 16
-
     private let model: AppModel
     private var isMessage = false
     private var isShown = false
@@ -75,10 +73,10 @@ final class Panel: NSPanel {
         guard let current = NSScreen.main?.visibleFrame else { return }
         let screens = NSScreen.screens.map(\.visibleFrame)
         let place = isMessage
-            ? PanelPlace.frame(size: Tuning.messageSize, corner: corner, screens: screens, current: current, margin: Self.margin)
+            ? PanelPlace.frame(size: Tuning.messageSize, corner: corner, screens: screens, current: current, margin: Tuning.margin)
             : PanelPlace.frame(
-                size: Tuning.size, share: Tuning.share, own: model.ownSize, least: Tuning.least,
-                corner: corner, screens: screens, current: current, margin: Self.margin)
+                size: Tuning.size, own: model.ownSize, least: Tuning.least,
+                corner: corner, screens: screens, current: current, margin: Tuning.margin)
         setFrame(place, display: true)
         // Takes its new size at once. Otherwise the view would grow into it while it takes shape.
         contentView?.layoutSubtreeIfNeeded()

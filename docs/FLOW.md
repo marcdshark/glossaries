@@ -34,7 +34,7 @@ After setup, starting the app, or opening it again while it runs, shows for abou
 2. Glance, talk, keep working in other apps.
 3. Press it again, or let go if you hold it. It disappears like a ghost too.
 
-While it is open, the panel stays on top of every window. It starts on the right side of the screen, and remembers where you drag it:
+While it is open, the panel stays on top of every window. It starts small, in the top right corner of the screen, where people rarely read anything. It remembers where you drag it:
 
 - **Solid** while you are only talking.
 - **Ghost** once you move the mouse or click anywhere else: almost see-through. Only the terms are left, still just readable and in exactly the same place, each on a small patch of frosted glass that blurs the text behind it. A tiny nudge of the mouse does not count.
@@ -46,7 +46,7 @@ It also comes and goes like a ghost: it takes shape out of nothing and dissolves
 
 How see-through and how fast are tuned by eye in the running app.
 
-**What a glossary looks like:** every term with its explanation, without clicking. Terms are large and bold, explanations small and quiet, so the eye runs down the terms and reads an explanation only when unsure. The panel is wide rather than tall: terms sit in a grid, each in its own block, four next to each other. The panel takes at most about two thirds of the screen's width, so a laptop gets three. Most glossaries (about 38 terms) should fit with little or no scrolling, without making the text smaller. The file's order is kept, row by row, because the most used terms come first.
+**What a glossary looks like:** every term with its explanation, without clicking. Terms are large and bold, explanations small and quiet, so the eye runs down the terms and reads an explanation only when unsure. The panel is wide rather than tall: terms sit in a grid, each in its own block, as many next to each other as fit. It starts at about 700 x 322 points on every screen, enough for the first eight terms or so; the rest is a scroll away, or make the panel bigger. The file's order is kept, row by row, because the most used terms come first.
 
 **If dictation ends without the key,** the panel stays open. The key always switches the panel on or off, and a small × closes it, so one click puts it back in step.
 

@@ -7,9 +7,18 @@ private let monitor = CGRect(x: 1500, y: -100, width: 1920, height: 1080)
 private let size = CGSize(width: 480, height: 760)
 
 @Suite struct Place {
-    @Test func startsOnTheRightOfTheScreenYouAreOn() {
-        let frame = PanelPlace.frame(size: size, corner: nil, screens: [laptop, monitor], current: laptop, margin: 16)
-        #expect(frame == CGRect(x: 1004, y: 70, width: 480, height: 760))
+    @Test func startsAtTheTopRightOfTheScreenYouAreOn() {
+        func frame(on screen: CGRect) -> CGRect {
+            PanelPlace.frame(size: size, corner: nil, screens: [laptop, monitor], current: screen, margin: 20)
+        }
+        #expect(frame(on: laptop) == CGRect(x: 1000, y: 120, width: 480, height: 760))
+        #expect(frame(on: monitor) == CGRect(x: 2920, y: 200, width: 480, height: 760))
+    }
+
+    /// A message has another size, and the glossary after it takes the same corner.
+    @Test func everySizeStartsInTheSameCorner() {
+        let small = PanelPlace.frame(size: CGSize(width: 300, height: 200), corner: nil, screens: [laptop], current: laptop, margin: 20)
+        #expect(small == CGRect(x: 1180, y: 680, width: 300, height: 200))
     }
 
     @Test func comesBackWhereItWasLeft() {
@@ -31,22 +40,6 @@ private let size = CGSize(width: 480, height: 760)
         #expect(frame == CGRect(x: 0, y: 0, width: 480, height: 760))
     }
 
-    @Test func takesNoMoreThanItsShareOfTheWidth() {
-        let wide = CGSize(width: 1200, height: 760)
-        func width(on screen: CGRect) -> CGFloat {
-            PanelPlace.frame(size: wide, share: 0.6, corner: nil, screens: [screen], current: screen, margin: 16).width
-        }
-        #expect(width(on: laptop) == 900)
-        #expect(width(on: CGRect(x: 0, y: 0, width: 2560, height: 1440)) == 1200)
-    }
-
-    @Test func theShareIsThatOfTheScreenItIsOn() {
-        let wide = CGSize(width: 1200, height: 760)
-        let corner = CGPoint(x: 3400, y: 900)
-        let frame = PanelPlace.frame(size: wide, share: 0.6, corner: corner, screens: [laptop, monitor], current: laptop, margin: 16)
-        #expect(frame.width == 1152)
-    }
-
     @Test func shrinksToFitASmallScreen() {
         let small = CGRect(x: 0, y: 0, width: 1000, height: 600)
         let wide = CGSize(width: 1200, height: 760)
@@ -62,15 +55,15 @@ private let size = CGSize(width: 480, height: 760)
 
 /// The size you gave it yourself.
 @Suite struct SizeOfYourOwn {
-    private let start = CGSize(width: 1100, height: 760)
+    private let start = CGSize(width: 900, height: 760)
     private let least = CGSize(width: 288, height: 260)
 
     private func frame(own: OwnSize, on screen: CGRect, corner: CGPoint? = nil) -> CGRect {
         PanelPlace.frame(
-            size: start, share: 0.6, own: own, least: least, corner: corner, screens: [screen], current: screen, margin: 16)
+            size: start, own: own, least: least, corner: corner, screens: [screen], current: screen, margin: 16)
     }
 
-    @Test func winsFromTheStartingSizeAndItsShare() {
+    @Test func winsFromTheStartingSize() {
         #expect(frame(own: OwnSize(), on: laptop).size == CGSize(width: 900, height: 760))
         #expect(frame(own: OwnSize(width: 1300, height: 500), on: laptop).size == CGSize(width: 1300, height: 500))
         #expect(frame(own: OwnSize(width: 400, height: 300), on: laptop).size == CGSize(width: 400, height: 300))
@@ -94,7 +87,6 @@ private let size = CGSize(width: 480, height: 760)
 
     @Test func onlyTheSideYouDraggedIsYours() {
         #expect(frame(own: OwnSize(height: 500), on: laptop).size == CGSize(width: 900, height: 500))
-        #expect(frame(own: OwnSize(height: 500), on: monitor).size == CGSize(width: 1100, height: 500))
         #expect(frame(own: OwnSize(width: 400), on: laptop).size == CGSize(width: 400, height: 760))
     }
 
