@@ -1,0 +1,142 @@
+# User flow
+
+Status: flow agreed on 2026-12-22. Branding is still open. Where this differs from issue #1, this file is newer.
+
+## The idea
+
+An exam where you may bring your notes. While you dictate to an AI, a glass panel shows the glossary for your topic, so you say the expert's word instead of describing it. It does not record, transcribe or use AI. It shows Markdown files at the right moment.
+
+The test for every decision: can you find the right word in about a second, mid-sentence, without the panel getting in your way?
+
+## Rules
+
+1. **You keep working while you talk.** Many people press to start and press to stop, and they click, type and switch apps in between. The panel never takes your keyboard, except in search.
+2. **No shortcut conflicts.** The app ships with no global shortcuts. Everything works by click. Shortcuts are optional, chosen by the user, and refused if macOS already uses them. The app only listens to the dictation key; it never blocks it.
+3. **Plain words.** Every sentence in the app makes sense to someone who has never heard of Markdown, repos or permissions.
+4. **Your folder is yours.** Glossaries are plain files. The app never overwrites one you changed, and changes nothing in your folder unless you click. It goes online only to check for and download our glossaries, and sends nothing about you or your files.
+
+## Flows
+
+### 1. First open
+
+1. **Choose your glossaries.** Two options:
+   - **Use ours**: copies the glossaries from the public repo into a folder you own. A link lets you look at them first.
+   - **Make your own**: copies a message to send to your agent. The agent asks which topics you want and whether you already have notes to point it at. It turns them into glossaries, which appear here as it writes them.
+2. **Press your dictation key.** Then say whether you hold it while you talk, or press once to start and once to stop.
+3. **Allow the permission.** One macOS permission, with one sentence on why. macOS then quits and reopens the app; the window comes back by itself and goes on with step 4.
+4. **Try it.** "Start dictating and say something." The panel appears, and setup is done.
+
+After setup, starting the app, or opening it again while it runs, shows for about three seconds that it is ready and which key to press. Then that dissolves. Pressing the key works during it too. If there are no glossaries to show, the message about that stays until you close it.
+
+### 2. Dictate (almost all use)
+
+1. Press your dictation key. The panel appears like a ghost on the glossary you had open last. The first time, it opens on the full list.
+2. Glance, talk, keep working in other apps.
+3. Press it again, or let go if you hold it. It disappears like a ghost too.
+
+While it is open, the panel stays on top of every window. It starts small, in the top right corner of the screen, where people rarely read anything. It remembers where you drag it:
+
+- **Solid** while you are only talking.
+- **Ghost** once you move the mouse or click anywhere else: almost see-through. Only the terms are left (in the full list, the names of the glossaries), still just readable and in exactly the same place, each on a small patch of frosted glass that blurs the text behind it. A tiny nudge of the mouse does not count.
+- **Solid again** when your mouse moves over it.
+
+Drag an edge or a corner to make it your size. The edge lights up softly when you can take hold of it. The terms rearrange into as many columns as fit, and the app remembers it. “Back to Original Size” in the menu bar undoes that.
+
+It also comes and goes like a ghost, and so does everything that changes inside it: see [How everything moves](#how-everything-moves).
+
+How see-through and how fast are tuned by eye in the running app.
+
+**What a glossary looks like:** every term with its explanation, without clicking. Terms are large and bold, explanations small and quiet, so the eye runs down the terms and reads an explanation only when unsure. The panel is wide rather than tall: terms sit in a grid, each in its own block, as many next to each other as fit. It starts at about 700 x 322 points on every screen, enough for the first eight terms or so; the rest is a scroll away, or make the panel bigger. The file's order is kept, row by row, because the most used terms come first.
+
+**If dictation ends without the key,** the panel stays open. The key always switches the panel on or off, and a small × closes it, so one click puts it back in step.
+
+### 3. Switch topic
+
+Switching must take as few clicks as possible, and the app you are dictating to keeps focus.
+
+- **One click:** the line at the top holds up to eight glossaries you used recently, with the open one marked. It fills itself. A new one comes first; one that is already there stays where it is, so nothing moves under your mouse. When there are more than fit, the open one moves to the middle, and you scroll the line itself, with two fingers sideways or a mouse wheel, to reach the rest.
+- **No click:** swipe sideways with two fingers anywhere below that line to move one along it. (With only a few names, on the line works too.) One swipe is one step, however far. The full list comes before the first.
+- **Everything else:** the small grid icon in front opens the full list, grouped by area. Click a glossary to open it, or the icon again to go back to what you were reading.
+
+The terms move along a little with your fingers, then they dissolve and the next glossary takes shape. In a ghost the line fades away. In the full list the names of the glossaries behave like terms: they stay in place, faded but still readable, while the areas fade away.
+
+### 4. Find a glossary or a term
+
+Click the magnifying glass at the top, type, pick. The names in the line make room for what you type, and results replace the terms with every letter. Until you type, you keep seeing what you were reading.
+
+- **Best match first:** the whole name, then names that start with it, then a word that starts with it, then the middle of a word. Capitals, accents, hyphens and spaces do not matter. A plural also finds the singular, lower in the list. If nothing fits, one wrong letter is forgiven.
+- Each result is one line: the name, its explanation, and on the right the glossary it is from (or the area, for a glossary).
+- **Pick** with a click, or with the arrow keys and Return. The glossary opens with the term in view, marked for a moment.
+- **Close** with Esc or the magnifying glass. You are back where you were.
+
+Search is the only moment the panel takes the keyboard. Your own app stays in front, and gets the keyboard back as soon as you pick, close search, click in another app, go to another Space or dictate. So dictated text never lands in search. The panel stays solid while search is open.
+
+### 5. Browse without dictating
+
+Click the menu bar icon. The panel opens and stays until you close it.
+
+### 6. Make your own
+
+"Add or edit your glossaries" opens a small sheet with one "Copy prompt" button. The prompt contains your real folder path, and tells the agent to ask for existing notes it can turn into glossaries. New and changed files appear without a restart.
+
+They do so within about two seconds, also while you read, search or dictate, and nothing jumps: the glossary you are reading stays where you scrolled to, search keeps what you typed, and the line at the top keeps its order. If the glossary you are reading is deleted, you land on the full list. If its file only gets another name, you stay in it. A file that is still being written shows once it is quiet for a second, also your very first; until then you keep seeing the good version. The same goes for a file that cannot be read for a while.
+
+### 7. Get the latest glossaries
+
+If you chose "Use ours", the app checks quietly once a day. When there is something new, a small note says so, such as "10 new glossaries", with a button to add them. The note sits in the full list, never over a glossary you are reading while you talk. "Get latest" in Settings does the same by hand.
+
+When you click:
+
+- New glossaries are added.
+- Ones you never touched are updated.
+- Ones you changed or deleted are left alone, and the app says which.
+
+### 8. When something is wrong
+
+One sentence and one button each: folder missing, folder empty, no internet during a download, permission missing. If the permission is taken away while the app runs, it says so within a few seconds.
+
+- **Folder missing** (moved, renamed, or on a disk that is not connected): choose the folder again. About a second after it is back, so are your glossaries, on the one you were reading.
+- **Folder not allowed:** your Mac does not let the app open it. Choose it again.
+- **Folder empty:** glossaries appear by themselves, or choose another folder.
+- **Your home folder, or the whole disk:** the app does not accept these and says why, because too much changes in there.
+
+## Settings
+
+- Glossaries folder, and Get latest
+- Dictation key, and hold or press
+- Text size
+- Optional shortcuts: show or hide, next and previous glossary, search
+- Open at login
+
+## How the panel knows you are dictating
+
+It listens for the key you chose in setup. It works with any dictation app and never asks which one you use.
+
+## Look
+
+Liquid Glass where macOS has it (26 and later). Older versions, back to macOS 14, get the standard macOS blur, with the same layout and behavior.
+
+## How everything moves
+
+Like the ghost. Things take shape out of a soft blur, a little out of place, and dissolve back into it. Nothing pops, slides across or fades by itself.
+
+- **One motion for everything:** the panel, search, results, the full list, another glossary, a term that changes, a message. Small changes inside the panel are quicker and lighter than the panel itself.
+- **What belongs together goes together,** the scroll bar too.
+- **It never makes you wait.** Words come first and can be read almost at once. Results change with every letter without any motion. Turning around halfway is smooth.
+- **Reduce Motion** gives a plain fade.
+
+Anything new in the panel moves this way too. The values are in one place, `Tuning.swift`.
+
+## Changed from issue #1
+
+- The panel turns into a ghost when you move the mouse or click elsewhere.
+- Works on macOS versions without Liquid Glass.
+
+- No built-in ⌥← / ⌥→: they move by word in every text field, and you may be typing while you talk.
+- No built-in ⌥Space: other apps use it, and it types a special space.
+- No Esc to hide: Esc belongs to the app you are working in.
+- Setup offers our glossaries or your own, instead of assuming a clone.
+
+## Open questions
+
+- Name and personality. The ghost is a word we like for the fading; whether it belongs in the brand is decided in the branding step, and the first instinct is no.

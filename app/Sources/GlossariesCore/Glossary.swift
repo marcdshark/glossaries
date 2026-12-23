@@ -1,0 +1,32 @@
+import Foundation
+
+public struct Term: Hashable, Sendable {
+    public let name: String
+    public let explanation: String
+}
+
+public struct Glossary: Identifiable, Equatable, Sendable {
+    /// `<area>/<domain>`, the file's place in the folder without `.md`.
+    public let id: String
+    public let name: String
+    public let terms: [Term]
+
+    public var area: String { String(id.prefix { $0 != "/" }) }
+
+    /// Nil when the text is not a glossary. Lines that do not fit are skipped.
+    init?(id: String, text: String) {
+        let lines = text.split(whereSeparator: \.isNewline)
+        guard let first = lines.first, first.hasPrefix("# ") else { return nil }
+        let name = first.dropFirst(2).trimmingCharacters(in: .whitespaces)
+        let terms = lines.dropFirst().compactMap { line -> Term? in
+            guard line.hasPrefix("- "), let colon = line.firstRange(of: ": ") else { return nil }
+            let name = line[..<colon.lowerBound].dropFirst(2).trimmingCharacters(in: .whitespaces)
+            let explanation = line[colon.upperBound...].trimmingCharacters(in: .whitespaces)
+            return name.isEmpty || explanation.isEmpty ? nil : Term(name: name, explanation: explanation)
+        }
+        guard !name.isEmpty, !terms.isEmpty else { return nil }
+        self.id = id
+        self.name = name
+        self.terms = terms
+    }
+}

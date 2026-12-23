@@ -1,0 +1,270 @@
+import GlossariesCore
+import SwiftUI
+
+struct PanelView: View {
+    let model: AppModel
+    let onDrag: (_ isDone: Bool) -> Void
+
+    var body: some View {
+        // Two panels in one window, so a message dissolves while the glossary takes shape in its own size.
+        ZStack(alignment: .topTrailing) {
+            sheet(isOpen: !model.isMessage) { PagesView(model: model) }
+                .frame(maxWidth: model.room?.width ?? .infinity, maxHeight: model.room?.height ?? .infinity)
+            sheet(isOpen: model.isMessage) { message }
+                .frame(width: Tuning.messageSize.width, height: Tuning.messageSize.height)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
+        .gesture(
+            // An unsteady click is still a click.
+            DragGesture(minimumDistance: 6, coordinateSpace: .global)
+                .onChanged { _ in onDrag(false) }
+                .onEnded { _ in onDrag(true) })
+    }
+
+    private func sheet(isOpen: Bool, @ViewBuilder content: () -> some View) -> some View {
+        content()
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .overlay(alignment: .topTrailing) {
+                Button(action: model.close) {
+                    Image(systemName: "xmark")
+                        .font(.system(size: 12, weight: .bold))
+                        .foregroundStyle(.secondary)
+                        .frame(width: 28, height: 28)
+                        .contentShape(.rect)
+                }
+                .buttonStyle(.plain)
+                .modifier(Fading())
+                .accessibilityLabel(Words.close)
+                .padding(10)
+            }
+            .overlay { EdgeGlow(edge: model.edge) }
+            .modifier(Ghostly(appearance: isOpen ? appearance : .hidden))
+            // So what dissolves stays with its panel while the window around it grows.
+            .geometryGroup()
+            .zIndex(isOpen ? 1 : 0)
+            .allowsHitTesting(isOpen)
+            .accessibilityHidden(!isOpen)
+    }
+
+    /// A message never turns into a ghost.
+    private var appearance: PanelState.Appearance {
+        model.isMessage && model.appearance == .ghost ? .solid : model.appearance
+    }
+
+    private var message: some View {
+        ZStack { words.transition(.mist) }
+    }
+
+    @ViewBuilder private var words: some View {
+        if !model.isAllowed {
+            MessageView(
+                title: Words.permissionTitle, text: Words.permissionReason,
+                button: Words.permissionButton, action: model.askPermission, hint: Words.permissionHint)
+        } else if model.glossaries.isEmpty {
+            switch model.library.folder {
+            case .unread:
+                MessageView(title: Words.openingTitle, text: Words.opening)
+            case .found:
+                MessageView(
+                    title: Words.noGlossariesTitle, text: Words.noGlossaries(in: model.folder.path),
+                    button: Words.chooseFolder, action: model.chooseFolder)
+            case .missing, .refused, .failed:
+                MessageView(
+                    title: Words.noFolderTitle, text: Words.noFolder(at: model.folder.path, why: model.library.folder),
+                    button: Words.chooseFolder, action: model.chooseFolder)
+            }
+        } else if model.isSettingUp {
+            MessageView(title: Words.readyTitle, text: Words.ready(model.keyCode, model.mode))
+        } else if model.isGreeting {
+            MessageView(title: Words.greetingTitle, text: Words.greeting(model.keyCode, model.mode))
+        }
+    }
+}
+
+struct GlossaryView: View {
+    let glossary: Glossary
+    /// The term you picked in search.
+    let picked: Int?
+    @State private var marked: Int?
+    @Environment(\.look) private var look
+
+    var body: some View {
+        ScrollViewReader { reader in
+            terms.task(id: picked) {
+                guard let picked else { return marked = nil }
+                reader.scrollTo(picked, anchor: .center)
+                marked = picked
+                try? await Task.sleep(for: .seconds(Tuning.marked))
+                if !Task.isCancelled { marked = nil }
+            }
+        }
+    }
+
+    private var terms: some View {
+        ScrollView {
+            TermGrid {
+                ForEach(Array(glossary.terms.enumerated()), id: \.offset) { index, term in
+                    // A term that changes dissolves, and the new one takes shape in its place.
+                    ZStack(alignment: .topLeading) { block(term, at: index).id(term).transition(.mist) }
+                        .transition(.mist)
+                }
+            }
+            .animation(.shape, value: glossary.terms)
+            .padding(EdgeInsets(top: SoftEnds.top, leading: Tuning.edge, bottom: Tuning.edge, trailing: Tuning.edge))
+            .modifier(ScrollBarFade(opacity: look.quiet))
+        }
+        .modifier(SoftEnds())
+    }
+
+    private func block(_ term: Term, at index: Int) -> some View {
+        VStack(alignment: .leading, spacing: 1) {
+            Text(term.name)
+                .font(.system(size: 18, weight: .bold))
+                .modifier(StaysInGhost(reach: Tuning.frostReach))
+            Text(term.explanation)
+                .font(.system(size: 12))
+                .foregroundStyle(.primary.opacity(0.7))
+                .opacity(look.quiet)
+        }
+        .fixedSize(horizontal: false, vertical: true)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background {
+            if marked == index {
+                RoundedRectangle(cornerRadius: 10)
+                    .fill(.primary.opacity(Tuning.mark * look.quiet))
+                    .padding(EdgeInsets(top: -6, leading: -10, bottom: -7, trailing: -10))
+                    .transition(.mist(.zero))
+            }
+        }
+    }
+}
+
+/// As many columns as fit, row by row. Unlike LazyVGrid it knows where every term is, so search can go straight to one.
+private struct TermGrid: Layout {
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let width = proposal.width ?? Tuning.block
+        return CGSize(width: width, height: frames(of: subviews, in: width).map(\.maxY).max() ?? 0)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        for (view, frame) in zip(subviews, frames(of: subviews, in: bounds.width)) {
+            view.place(at: CGPoint(x: bounds.minX + frame.minX, y: bounds.minY + frame.minY), proposal: ProposedViewSize(width: frame.width, height: nil))
+        }
+    }
+
+    private func frames(of subviews: Subviews, in width: CGFloat) -> [CGRect] {
+        let gap = Tuning.gap
+        // A block may be squeezed a little, for a scroll bar or a slightly smaller screen.
+        let columns = max(1, Int((width + gap.width) / (Tuning.block * 0.9 + gap.width)))
+        let block = (width - gap.width * CGFloat(columns - 1)) / CGFloat(columns)
+        let heights = subviews.map { $0.sizeThatFits(ProposedViewSize(width: block, height: nil)).height }
+        var frames: [CGRect] = [], y = 0.0
+        for start in stride(from: 0, to: heights.count, by: columns) {
+            let row = heights[start..<min(start + columns, heights.count)]
+            for (column, height) in row.enumerated() {
+                frames.append(CGRect(x: CGFloat(column) * (block + gap.width), y: y, width: block, height: height))
+            }
+            y += (row.max() ?? 0) + gap.height
+        }
+        return frames
+    }
+}
+
+/// Faded but still readable in a ghost, on a patch of frosted glass: terms, and the names in the full list.
+struct StaysInGhost: ViewModifier {
+    /// How far the patch goes past the word.
+    let reach: CGSize
+    @Environment(\.look) private var look
+
+    func body(content: Content) -> some View {
+        content
+            .opacity(look.terms)
+            .background {
+                Frost()
+                    .padding(.horizontal, -reach.width)
+                    .padding(.vertical, -reach.height)
+                    .opacity(look.frost)
+            }
+    }
+}
+
+/// What scrolls out of sight fades instead of being cut through. As small as the empty space, so at rest nothing fades.
+struct SoftEnds: ViewModifier {
+    /// Between the row of names and what is below it.
+    static let top = 10.0
+
+    func body(content: Content) -> some View {
+        content
+            .mask {
+                VStack(spacing: 0) {
+                    LinearGradient(colors: [.clear, .black], startPoint: .top, endPoint: .bottom).frame(height: Self.top)
+                    Color.black
+                    LinearGradient(colors: [.black, .clear], startPoint: .top, endPoint: .bottom).frame(height: Tuning.edge)
+                }
+            }
+            // Next to the edge you can hold, not under it.
+            .contentMargins(.trailing, Tuning.grab, for: .scrollIndicators)
+    }
+}
+
+/// A soft light along the edge or corner you can take hold of.
+private struct EdgeGlow: View {
+    let edge: PanelEdge?
+
+    var body: some View {
+        ZStack {
+            if let edge {
+                Ghostly.shape
+                    .inset(by: 4)
+                    .strokeBorder(.primary.opacity(0.7), lineWidth: 3)
+                    .mask(alignment: alignment(edge)) { spot(edge).blur(radius: 10) }
+                    // The short wait keeps it quiet when the mouse only passes by.
+                    .transition(.mist(.zero, wait: 0.08))
+                    .id(edge.rawValue)
+            }
+        }
+        .allowsHitTesting(false)
+    }
+
+    /// A corner lights up around the curve, a side along its whole length.
+    @ViewBuilder private func spot(_ edge: PanelEdge) -> some View {
+        switch edge {
+        case .left, .right: Rectangle().frame(width: 40).padding(.vertical, 50)
+        case .top, .bottom: Rectangle().frame(height: 40).padding(.horizontal, 50)
+        default: Circle().frame(width: 90, height: 90).offset(x: edge.contains(.left) ? -20 : 20, y: edge.contains(.top) ? -20 : 20)
+        }
+    }
+
+    private func alignment(_ edge: PanelEdge) -> Alignment {
+        Alignment(
+            horizontal: edge.contains(.left) ? .leading : edge.contains(.right) ? .trailing : .center,
+            vertical: edge.contains(.top) ? .top : edge.contains(.bottom) ? .bottom : .center)
+    }
+}
+
+private struct MessageView: View {
+    let title: String
+    let text: String
+    var button: String?
+    var action: () -> Void = {}
+    var hint: String?
+
+    var body: some View {
+        VStack(spacing: 14) {
+            Text(title).font(.system(size: 18, weight: .bold))
+            Text(text).foregroundStyle(.primary.opacity(0.7))
+            if let button { Button(button, action: action).controlSize(.large) }
+            if let hint { Text(hint).font(.system(size: 12)).foregroundStyle(.primary.opacity(0.7)) }
+        }
+        .multilineTextAlignment(.center)
+        .padding(EdgeInsets(top: 20, leading: 40, bottom: 20, trailing: 40))
+        .modifier(Fading())
+    }
+}
+
+/// As faded as the terms.
+private struct Fading: ViewModifier {
+    @Environment(\.look) private var look
+
+    func body(content: Content) -> some View { content.opacity(look.terms) }
+}

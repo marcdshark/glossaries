@@ -1,0 +1,380 @@
+import AppKit
+import GlossariesCore
+import Observation
+
+/// Connects the key, the panel state, the glossaries and the saved choices.
+@MainActor
+@Observable
+final class AppModel {
+    /// How long a modifier must be held alone before it counts as dictating, so Fn+arrow does not flash the panel.
+    private static let holdDelay: Duration = .milliseconds(250)
+
+    private(set) var library = Library(settle: Tuning.settle, patience: Tuning.patience)
+    var glossaries: [Glossary] { library.glossaries }
+    private(set) var isAllowed = false
+    private(set) var appearance = PanelState.Appearance.hidden
+    /// From the moment the permission is missing until the first dictation. Saved, because macOS restarts the app in between.
+    private(set) var isSettingUp: Bool { didSet { defaults.set(isSettingUp, forKey: "isSettingUp") } }
+
+    /// The app has just started and says for a moment that it is ready.
+    private(set) var isGreeting = false
+    /// The panel says something instead of showing a glossary.
+    var isMessage: Bool { !isAllowed || isSettingUp || isGreeting || glossaries.isEmpty }
+
+    var folder: URL {
+        didSet {
+            defaults.set(folder.path, forKey: "folder")
+            watch.stop()
+            watch = Self.watch(folder)
+            follow(watch)
+        }
+    }
+    var keyCode: UInt16 { didSet { defaults.set(Int(keyCode), forKey: "keyCode"); resetState() } }
+    var mode: PanelState.Mode { didSet { defaults.set(mode.rawValue, forKey: "mode"); resetState() } }
+
+    /// The size you gave the panel by dragging its edges.
+    private(set) var ownSize: OwnSize {
+        didSet {
+            defaults.set(ownSize.width, forKey: "width")
+            defaults.set(ownSize.height, forKey: "height")
+        }
+    }
+    /// The edge under the mouse, or the one you hold.
+    private(set) var edge: PanelEdge?
+
+    /// How big the glossary is when the window is bigger, while a larger message dissolves next to it.
+    var room: CGSize?
+
+    /// The full list, or one glossary.
+    private(set) var page = Page.list
+    /// Counts the pages you went to. A glossary that is renamed while you read it is still the same visit.
+    private(set) var visit = 0
+    private var recents: Recents {
+        didSet {
+            defaults.set(recents.row, forKey: "recentRow")
+            defaults.set(recents.used, forKey: "recentUsed")
+        }
+    }
+    /// The recent glossaries, without the ones whose file is gone.
+    var row: [Glossary] { recents.row.compactMap(glossary) }
+    /// Where that page came from: 1 is the right, -1 the left.
+    private(set) var side = 1.0
+    /// How far your fingers went sideways, while it is not yet enough to switch.
+    private(set) var pull = 0.0
+
+    private(set) var isSearching = false
+    var query = "" {
+        didSet { find() }
+    }
+    /// Best first.
+    private(set) var results: [Finder.Match] = []
+    /// The place of the one Return picks.
+    private(set) var selected = 0
+    var selectedResult: Finder.Match? { results.indices.contains(selected) ? results[selected] : nil }
+    /// What you picked last, so its term can be shown and marked.
+    private(set) var picked: Finder.Match?
+    /// While you typed nothing yet, you keep seeing what you were reading.
+    var showsResults: Bool { isSearching && !query.trimmingCharacters(in: .whitespaces).isEmpty }
+
+    @ObservationIgnored private let defaults = UserDefaults.standard
+    @ObservationIgnored private var state: PanelState
+    @ObservationIgnored private var finder = Finder([])
+    /// There were no glossaries, and you went nowhere since. So you go back to what you were reading once that is there.
+    @ObservationIgnored private var isAway = true
+    @ObservationIgnored private var watch: FolderWatch
+    /// Lets you choose another folder.
+    @ObservationIgnored var chooseFolder: () -> Void = {}
+    @ObservationIgnored private var holdTimer: Task<Void, Never>?
+    @ObservationIgnored private var greetingTimer: Task<Void, Never>?
+    @ObservationIgnored private var restTimer: Task<Void, Never>?
+    @ObservationIgnored private var mouse = CGPoint.zero
+    @ObservationIgnored private var listener: KeyListener?
+    @ObservationIgnored private lazy var panel = Panel(model: self)
+
+    init() {
+        let folder = defaults.string(forKey: "folder").map { URL(filePath: $0) }
+            ?? .homeDirectory.appending(path: "Glossaries")
+        (self.folder, watch) = (folder, Self.watch(folder))
+        recents = Recents(row: defaults.stringArray(forKey: "recentRow") ?? [], used: defaults.stringArray(forKey: "recentUsed") ?? [])
+        keyCode = (defaults.object(forKey: "keyCode") == nil ? nil : UInt16(exactly: defaults.integer(forKey: "keyCode"))) ?? 63
+        mode = defaults.string(forKey: "mode").flatMap(PanelState.Mode.init) ?? .press
+        isSettingUp = defaults.object(forKey: "isSettingUp") as? Bool ?? true
+        ownSize = OwnSize(width: defaults.object(forKey: "width") as? CGFloat, height: defaults.object(forKey: "height") as? CGFloat)
+        state = PanelState(key: DictationKey(code: 0), mode: .press)
+        resetState()
+        Task { await start() }
+    }
+
+    func open() { handle(.open) }
+    func close() { handle(.close) }
+
+    func glossary(_ id: String) -> Glossary? { glossaries.first { $0.id == id } }
+
+    func turn(to new: Page, picked match: Finder.Match? = nil) {
+        // Its file may be gone by now.
+        let new = new.after(renamed: [:], in: glossaries)
+        picked = match
+        isAway = glossaries.isEmpty
+        if case .glossary(let id) = new { recents.use(id, most: Tuning.recents) }
+        go(to: new)
+        pull = 0
+        endSearch()
+    }
+
+    private func go(to new: Page) {
+        guard new != page else { return }
+        side = place(of: new) < place(of: page) ? -1 : 1
+        page = new
+        visit += 1
+    }
+
+    /// The full list stands before the first of the row.
+    private func place(of page: Page) -> Int { row.firstIndex { .glossary($0.id) == page } ?? -1 }
+
+    /// The full list, and with a second click back to what you were reading.
+    func toggleList() { turn(to: page == .list && !showsResults ? lastPage : .list) }
+
+    func toggleSearch() { handle(isSearching ? .searchEnded : .searchBegan) }
+
+    /// Gives the keyboard back to the app you were in.
+    func endSearch() { if isSearching { handle(.searchEnded) } }
+
+    func select(_ step: Int) { selected = max(0, min(selected + step, results.count - 1)) }
+
+    func pick(_ match: Finder.Match) { turn(to: .glossary(match.glossary.id), picked: match) }
+
+    private func find() { (results, selected) = (finder.find(query, most: Tuning.results), 0) }
+
+    func swiped(_ answer: Swipe.Answer) {
+        switch answer {
+        case .pull(let distance): pull = distance
+        case .step(let step): if let next = page.moved(by: step, in: row.map(\.id)) { turn(to: next) } else { pull = 0 }
+        case .scroll: pull = 0
+        case .wait, .nothing: break
+        }
+    }
+
+    /// The glossary you had open last. The full list when there is none, or when its file is gone.
+    var lastPage: Page { recents.last.flatMap(glossary).map { .glossary($0.id) } ?? .list }
+
+    /// The app was started, or opened again while it runs. Setting up, the panel stays open to say what to do next.
+    /// After that it only says for a moment that it is ready, once the glossaries are.
+    func welcome() {
+        guard appearance == .hidden || state.isGreeting, !isAllowed || library.folder != .unread else { return }
+        if isSettingUp { handle(.open) } else { greet() }
+    }
+
+    func backToStartingSize() {
+        ownSize = OwnSize()
+        panel.updateSize()
+    }
+
+    func resizeBegan(at edge: PanelEdge) {
+        handle(.resizeBegan)
+        self.edge = edge
+    }
+
+    func resizeEnded(from old: CGSize, to new: CGSize) {
+        ownSize.remember(from: old, to: new)
+        // Not when something closed the glossary while you were still holding the edge.
+        guard state.isResizing else { return }
+        handle(.resizeEnded)
+        findEdge(isDragging: false)
+    }
+
+    private func greet() {
+        handle(.greet)
+        greetingTimer?.cancel()
+        greetingTimer = Task {
+            try? await Task.sleep(for: Tuning.greeting)
+            if !Task.isCancelled { handle(glossaries.isEmpty ? .needsYou : .greeted) }
+        }
+    }
+
+    /// Adds the app to the Input Monitoring list, then opens that list.
+    func askPermission() {
+        CGRequestListenEventAccess()
+        NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_ListenEvent")!)
+    }
+
+    /// Starts listening, or shows why it cannot. Then keeps checking, because the permission can come and go at any time.
+    private func start() async {
+        startListening()
+        if !isAllowed { isSettingUp = true }
+        follow(watch)
+        welcome()
+        while true {
+            try? await Task.sleep(for: isAllowed ? .seconds(5) : .seconds(1))
+            if !isAllowed {
+                startListening()
+                if isAllowed { handle(.open) }
+            } else if !canListen {
+                // A single wrong answer must not close what you are reading.
+                try? await Task.sleep(for: .seconds(1))
+                if !canListen { stopListening() }
+            }
+        }
+    }
+
+    private var canListen: Bool { KeyListener.isAllowed && listener?.isListening == true }
+
+    private func startListening() {
+        guard KeyListener.isAllowed else { return }
+        listener = KeyListener(
+            onEvent: { [weak self] in self?.handle($0) },
+            onGap: { [weak self] in
+                guard let self, !KeyListener.isDown(keyCode) else { return }
+                handle(.keyUp(keyCode))
+            },
+            onMouse: { [weak self] in self?.mouseMoved(to: $0, isDragging: $1) })
+        listener?.followsMouse = appearance != .hidden
+        isAllowed = listener != nil
+    }
+
+    /// The permission is gone. Whatever the panel showed, it now says so.
+    private func stopListening() {
+        listener?.stop()
+        listener = nil
+        isAllowed = false
+        isSettingUp = true
+        state = newState()
+        handle(.open)
+    }
+
+    private static func watch(_ folder: URL) -> FolderWatch {
+        FolderWatch(folder, settle: Tuning.settle, patience: Tuning.patience)
+    }
+
+    private func follow(_ watch: FolderWatch) {
+        watch.start { [weak self] library, renamed in
+            // Takes a moment, so not while you may be scrolling.
+            let finder = Finder(library.glossaries)
+            DispatchQueue.main.async {
+                MainActor.assumeIsolated {
+                    // Not from the folder you had before.
+                    guard let self, self.watch === watch else { return }
+                    self.changed(to: library, finder, renamed: renamed)
+                }
+            }
+        }
+    }
+
+    /// For the moments macOS may not report what changed: after sleep, and when a disk comes or goes.
+    func lookAgain() { watch.check() }
+
+    /// Files changed, or you chose another folder. You stay where you are, unless that is gone.
+    private func changed(to new: Library, _ finder: Finder, renamed: [String: String] = [:]) {
+        let isFirst = library.folder == .unread
+        library = new
+        if !renamed.isEmpty { recents.follow(renamed) }
+        let next = page.after(renamed: renamed, in: glossaries, backTo: isAway ? recents.last : nil)
+        // One with a new name is still the same visit.
+        if page == .list || next == .list { go(to: next) } else if next != page { page = next }
+        isAway = glossaries.isEmpty || isAway && page == .list
+        // Otherwise you would be taken to it again when an older version comes back.
+        if let match = picked, glossary(match.glossary.id) != match.glossary { picked = nil }
+
+        let (result, place) = (selectedResult, selected)
+        self.finder = finder
+        find()
+        selected = results.place(of: result) ?? max(0, min(place, results.count - 1))
+
+        // A message has no place for search.
+        if isMessage { endSearch() }
+        show(state.appearance)
+        if isFirst { welcome() }
+    }
+
+    private func resetState() {
+        // The messages stay up while you choose your key.
+        let wasGreeting = state.isGreeting
+        let keepsMessage = isSettingUp && state.appearance != .hidden
+        state = newState()
+        if wasGreeting { greet() } else { handle(keepsMessage ? .open : .close) }
+    }
+
+    private func newState() -> PanelState {
+        PanelState(key: DictationKey(code: keyCode), mode: mode, nudge: Tuning.nudge)
+    }
+
+    private func handle(_ event: PanelState.Event) {
+        state.handle(event)
+        // Before anything else, so the keyboard is back before you say a word.
+        if isSearching != state.isSearching {
+            isSearching = state.isSearching
+            if isSearching { (query, picked) = ("", nil) }
+            panel.setSearching(isSearching)
+        }
+        if state.isDictating, isAllowed, isSettingUp, !glossaries.isEmpty { isSettingUp = false }
+        // The words stay while it dissolves.
+        if state.appearance != .hidden, isGreeting != state.isGreeting { isGreeting = state.isGreeting }
+        show(state.appearance)
+
+        if !state.isWaitingForHold {
+            holdTimer?.cancel()
+            holdTimer = nil
+        } else if holdTimer == nil {
+            holdTimer = Task {
+                try? await Task.sleep(for: Self.holdDelay)
+                if !Task.isCancelled { handle(.heldLongEnough) }
+            }
+        }
+    }
+
+    private func show(_ new: PanelState.Appearance) {
+        guard new != .hidden || appearance != .hidden else { return }
+        if appearance == .hidden {
+            turn(to: lastPage)
+            lookAgain()
+        }
+        // The window comes first, so the view is there to be seen changing.
+        panel.setShown(new != .hidden)
+        if edge != nil, new != .solid || isMessage { edge = nil }
+        guard new != appearance else { return }
+        let isOpening = appearance == .hidden
+        appearance = new
+        listener?.followsMouse = new != .hidden
+        if isOpening {
+            mouse = NSEvent.mouseLocation
+            if panel.frame.touches(mouse) { handle(.mouseEntered) }
+        }
+    }
+
+    /// Shows which edge you can take hold of here.
+    private func findEdge(isDragging: Bool) {
+        let new = isDragging || isMessage || !state.isMouseOver ? nil : PanelEdge(at: mouse, of: panel.frame, reach: Tuning.grab)
+        if new != nil || edge != nil { panel.showPointer(for: new) }
+        if new != edge { edge = new }
+    }
+
+    private func mouseMoved(to point: CGPoint, isDragging: Bool) {
+        let distance = hypot(point.x - mouse.x, point.y - mouse.y)
+        let closer = panel.frame.distance(to: mouse) - panel.frame.distance(to: point)
+        mouse = point
+        if isDragging {
+            handle(.mouseDragged(distance: distance, closer: closer))
+        } else if panel.frame.touches(point) {
+            handle(.mouseEntered)
+        } else {
+            handle(.mouseLeft)
+            handle(.mouseMoved(distance: distance, closer: closer))
+        }
+        if !state.isResizing { findEdge(isDragging: isDragging) }
+
+        restTimer?.cancel()
+        guard appearance == .solid, !state.isMouseOver else { return }
+        restTimer = Task {
+            try? await Task.sleep(for: Tuning.rest)
+            if !Task.isCancelled { handle(.mouseRested) }
+        }
+    }
+}
+
+extension CGRect {
+    /// Also on its outermost points, which `contains` leaves out at the top and on the right.
+    fileprivate func touches(_ point: CGPoint) -> Bool { distance(to: point) == 0 }
+
+    fileprivate func distance(to point: CGPoint) -> CGFloat {
+        hypot(max(minX - point.x, 0, point.x - maxX), max(minY - point.y, 0, point.y - maxY))
+    }
+}
