@@ -75,7 +75,7 @@ struct TopLine: View {
                 Image(systemName: "square.grid.2x2").frame(width: Self.icon).accessibilityLabel(Words.allGlossaries)
             }
             HStack(spacing: 0) {
-                NameButton(isOpen: false, rest: model.isSearching ? 1 : 0.6, action: model.toggleSearch) {
+                NameButton(isOpen: false, rest: model.isSearching ? 1 : Tuning.grey, action: model.toggleSearch) {
                     Image(systemName: "magnifyingglass").frame(width: Self.icon).accessibilityLabel(Words.search)
                 }
                 names
@@ -95,13 +95,14 @@ struct TopLine: View {
 
     /// What to type, and what you typed as it dissolves. In between, the text lies over this in a window of its own.
     private var typed: some View {
-        Text(model.query.isEmpty ? Words.searchHint : model.query)
-            .foregroundStyle(model.query.isEmpty ? .secondary : .primary)
+        ZStack(alignment: .leading) {
+            if model.query.isEmpty { Text(Words.searchHint).grey(isMarked: true) } else { Text(model.query) }
+        }
             .lineLimit(1)
             .truncationMode(.head)
-            .opacity(model.isSearching && !model.query.isEmpty ? 0 : 1)
+            .opacity(model.isTyping && !model.query.isEmpty ? 0 : 1)
             // At once, in the moment that window goes. What dissolves is all of this.
-            .animation(nil, value: model.isSearching)
+            .animation(nil, value: model.isTyping)
             .padding(.leading, SearchField.inset)
     }
 
@@ -134,6 +135,9 @@ struct TopLine: View {
             .contentMargins(.horizontal, Self.fade, for: .scrollContent)
             .onAppear { show(model.page, in: reader) }
             .onChange(of: model.page) { withAnimation(sliding) { show(model.page, in: reader) } }
+            // At once, because you hold the edge, or because the panel only takes shape now.
+            .onChange(of: model.isMessage) { show(model.page, in: reader) }
+            .onGeometryChange(for: Double.self) { $0.size.width } action: { _ in show(model.page, in: reader) }
         }
         .mask {
             HStack(spacing: 0) {
@@ -159,7 +163,9 @@ private struct ResultsView: View {
         if model.results.isEmpty {
             Text(Words.nothingFound)
                 .font(.system(size: 14))
-                .foregroundStyle(.secondary)
+                .grey()
+                .multilineTextAlignment(.center)
+                .padding(.horizontal, Tuning.edge)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .transition(.mist)
         } else {
@@ -196,15 +202,14 @@ private struct ResultRow: View {
     @Environment(\.textScale) private var textScale
 
     var body: some View {
-        HStack(alignment: .firstTextBaseline, spacing: 12) {
-            // In big text there is less room, and then the name comes before where it is from.
-            Text(match.name).text(15, .bold).layoutPriority(textScale > 1 ? 2 : 1)
-            Text(match.term.map { match.glossary.terms[$0].explanation } ?? Words.glossary(of: match.glossary.terms.count))
-                .foregroundStyle(.primary.opacity(0.7))
-            Spacer(minLength: 0)
-            Text(match.term == nil ? match.glossary.area.capitalized : match.glossary.name)
-                .foregroundStyle(.secondary)
-                .layoutPriority(1)
+        // The explanation only comes along when enough of it fits to read something.
+        ViewThatFits(in: .horizontal) {
+            line {
+                Text(match.term.map { match.glossary.terms[$0].explanation } ?? Words.glossary(of: match.glossary.terms.count))
+                    .grey(isMarked: isSelected)
+                    .frame(idealWidth: Tuning.leastExplanation * textScale)
+            }
+            line { EmptyView() }
         }
         .text(12)
         .lineLimit(1)
@@ -218,31 +223,55 @@ private struct ResultRow: View {
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
     }
+
+    private func line(@ViewBuilder explanation: () -> some View) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 12) {
+            // In big text there is less room, and then the name comes before where it is from.
+            Text(match.name).text(15, .bold).layoutPriority(textScale > 1 ? 2 : 1)
+            explanation()
+            Spacer(minLength: 0)
+            Text(match.term == nil ? match.glossary.area.capitalized : match.glossary.name)
+                .grey(isMarked: isSelected)
+                .layoutPriority(1)
+        }
+    }
 }
 
 /// Every glossary, grouped by area. The areas stand on the left, so the eye runs down them and then to the right.
 private struct ListView: View {
+    /// How wide the areas are, and how wide a name should be at least. In points, for text of the normal size.
+    private nonisolated static let area = 84.0, name = 176.0
     let model: AppModel
+    /// Big text in a narrow panel. The areas stand above their names, or there would be no room for whole words.
+    @State private var isNarrow = false
     @Environment(\.look) private var look
     @Environment(\.textScale) private var textScale
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 10) {
+                if !model.isAllowed {
+                    NameButton(isOpen: false, action: model.tellBroken) { Text(Words.fixKey).text(13, .medium) }
+                        .padding(.leading, -NameButton<Text>.side)
+                        .opacity(look.quiet)
+                        .transition(.mist)
+                }
                 if model.ours.note != nil { NoteView(ours: model.ours).transition(.mist) }
                 ForEach(areas, id: \.self) { area in
-                    HStack(alignment: .top, spacing: 0) {
+                    layout {
                         Text(area.capitalized)
                             .text(12)
-                            .foregroundStyle(.secondary)
-                            .frame(width: 84, height: 24 * textScale, alignment: .leading)
+                            .grey()
+                            .frame(width: Self.area * textScale, height: 24 * textScale, alignment: .leading)
                             .opacity(look.quiet)
-                        LazyVGrid(columns: [GridItem(.adaptive(minimum: 176 * textScale), spacing: 0, alignment: .leading)], spacing: 0) {
+                        LazyVGrid(columns: [GridItem(.adaptive(minimum: Self.name * textScale), spacing: 0, alignment: .topLeading)], spacing: 0) {
                             // By place, so names that move dissolve here and take shape there, instead of flying across.
                             ForEach(Array(model.glossaries.filter { $0.area == area }.enumerated()), id: \.offset) { _, glossary in
                                 ZStack { name(of: glossary).id(glossary.id).transition(.mist) }.transition(.mist)
                             }
                         }
+                        // The name itself lines up with its area, not the mark around it.
+                        .padding(.leading, isNarrow ? -NameButton<Text>.side : 0)
                     }
                 }
                 VStack(alignment: .leading, spacing: 0) {
@@ -257,18 +286,26 @@ private struct ListView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .animation(.shape, value: model.glossaries.map(\.id))
             .animation(.shape, value: model.ours.note)
+            .animation(.shape, value: model.isAllowed)
             .padding(EdgeInsets(top: SoftEnds.top, leading: Tuning.edge, bottom: Tuning.edge, trailing: Tuning.edge))
             .modifier(ScrollBarFade(opacity: look.quiet))
         }
         .modifier(SoftEnds())
+        .onGeometryChange(for: Bool.self) { [textScale] in
+            // A little less than it should be is still enough.
+            $0.size.width - 2 * Tuning.edge < (Self.area + 0.85 * Self.name) * textScale
+        } action: { isNarrow = $0 }
+    }
+
+    private var layout: AnyLayout {
+        isNarrow ? AnyLayout(VStackLayout(alignment: .leading, spacing: 0)) : AnyLayout(HStackLayout(alignment: .top, spacing: 0))
     }
 
     private func name(of glossary: Glossary) -> some View {
         NameButton(isOpen: .glossary(glossary.id) == model.lastPage, rest: 0.85) {
             model.turn(to: .glossary(glossary.id))
         } label: {
-            // Never smaller than in the normal size.
-            Text(glossary.name).lineLimit(1).minimumScaleFactor(0.8 / max(textScale, 1))
+            Text(glossary.name).lineLimit(2).multilineTextAlignment(.leading)
                 .modifier(StaysInGhost(reach: Tuning.nameFrostReach))
         }
     }
@@ -284,7 +321,7 @@ struct NameButton<Label: View>: View {
     static var side: Double { 8 }
     let isOpen: Bool
     /// How bright it is when nothing is going on.
-    var rest = 0.6
+    var rest = Tuning.grey
     let action: () -> Void
     @ViewBuilder let label: Label
     @State private var isHovered = false
@@ -295,8 +332,10 @@ struct NameButton<Label: View>: View {
         label
             .foregroundStyle(.primary.opacity(isOpen || isHovered ? 1 : 1 - (1 - rest) * look.quiet))
             .padding(.horizontal, Self.side)
-            .frame(height: 24 * textScale)
-            .background(.primary.opacity((isOpen ? 0.12 : isHovered ? 0.06 : 0) * look.quiet), in: .capsule)
+            .padding(.vertical, 3)
+            // Taller only for a name on two lines.
+            .frame(minHeight: 24 * textScale)
+            .background(.primary.opacity((isOpen ? 0.12 : isHovered ? 0.06 : 0) * look.quiet), in: .rect(cornerRadius: 12 * textScale))
             .animation(isOpen ? .shape : .leave, value: isOpen)
             // So a name that is new in the row and marked at once stays in one piece while the row moves.
             .geometryGroup()

@@ -123,6 +123,9 @@ final class Ours {
     /// The panel shows what is in the folder.
     func arrived() { if offer == .arriving { offer = .open } }
 
+    /// The app was quit before you could read where they are.
+    func sayWhere(count: Int) { if note == nil { note = .installed(Installed(folder: folder, count: count), left: nil) } }
+
     /// For the ones you make yourself.
     func makeFolder() throws -> URL { try glossaries.makeFolder(at: Self.place) }
 

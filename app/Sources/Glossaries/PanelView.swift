@@ -29,7 +29,7 @@ struct PanelView: View {
                 Button(action: model.close) {
                     Image(systemName: "xmark")
                         .font(.system(size: 12, weight: .bold))
-                        .foregroundStyle(.secondary)
+                        .grey()
                         .frame(width: 28, height: 28)
                         .contentShape(.rect)
                 }
@@ -61,7 +61,7 @@ struct PanelView: View {
             SetupView(model: model)
         } else if let step = model.own.step {
             own(step).id(step)
-        } else if !model.isAllowed {
+        } else if model.saysBroken {
             PermissionView(model: model)
         } else if model.glossaries.isEmpty {
             NoGlossariesView(model: model)
@@ -133,7 +133,7 @@ struct GlossaryView: View {
                 .modifier(StaysInGhost(reach: Tuning.frostReach))
             Text(term.explanation)
                 .text(12)
-                .foregroundStyle(.primary.opacity(0.7))
+                .grey()
                 .opacity(look.quiet)
         }
         .fixedSize(horizontal: false, vertical: true)
@@ -299,6 +299,8 @@ struct MessageView: View {
     var makeOwn: (() -> Void)?
     /// A quieter one below.
     var second: Other?
+    /// Its place is kept, so nothing moves when it comes.
+    var isSecondLate = false
     var isBusy = false
     var isDone = false
 
@@ -306,7 +308,7 @@ struct MessageView: View {
         VStack(spacing: 14) {
             if isDone { Image(systemName: "checkmark.circle.fill").font(.system(size: 26)).foregroundStyle(.green).accessibilityHidden(true) }
             Text(title).font(.system(size: 18, weight: .bold))
-            Text(text).foregroundStyle(.primary.opacity(0.7))
+            Text(text).grey()
             if isBusy { ProgressView().controlSize(.small) }
             if let button {
                 HStack(spacing: 10) {
@@ -315,9 +317,10 @@ struct MessageView: View {
                 }
                 .controlSize(.large)
             }
-            if let hint { Text(hint).font(.system(size: 12)).foregroundStyle(.primary.opacity(0.7)) }
+            if let hint { Text(hint).font(.system(size: 12)).grey() }
             if let second {
                 NameButton(isOpen: false, action: second.action) { Text(second.title).font(.system(size: 12, weight: .medium)) }
+                    .dissolved(isSecondLate)
             }
         }
         .multilineTextAlignment(.center)

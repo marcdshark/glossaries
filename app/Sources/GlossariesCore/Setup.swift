@@ -13,10 +13,14 @@ public struct Setup: Equatable, Sendable {
     public private(set) var choice: Choice?
     public private(set) var isAllowed = false
     private var hasWorked: Bool
+    /// The ids of the glossaries you had when you copied the message for your own. Until the setup is done, so the app still expects them after a restart.
+    public private(set) var had: [String]?
     /// You went to System Settings for the permission.
     public private(set) var hasAsked: Bool
     /// You want to make your own, and the folder for it is gone. Back takes you to where you were.
     public private(set) var isLost = false
+    /// You are dictating in the last step, with your glossaries in front of you.
+    public private(set) var isTrying = false
 
     /// The permission was there before. So it is not the first time you give it, and something went wrong.
     public var isBroken: Bool { hasWorked && !isAllowed }
@@ -27,6 +31,7 @@ public struct Setup: Equatable, Sendable {
     /// - Parameter saved: all settings of the app. Before it had these steps it saved other things.
     public init(saved: [String: Any], isAllowed: Bool) {
         choice = (saved["setupChoice"] as? String).flatMap(Choice.init)
+        had = saved["setupHad"] as? [String]
         hasAsked = saved["hasAsked"] as? Bool ?? false
         let hasFolder = saved["folder"] != nil, hasKey = saved["keyCode"] != nil
         // Without the permission you could not open a glossary.
@@ -40,13 +45,17 @@ public struct Setup: Equatable, Sendable {
     }
 
     public var saved: [String: Any] {
-        ["setupStep": step?.rawValue ?? "done", "setupChoice": choice?.rawValue ?? "", "hasWorked": hasWorked, "hasAsked": hasAsked]
+        [
+            "setupStep": step?.rawValue ?? "done", "setupChoice": choice?.rawValue ?? "", "setupHad": had ?? "",
+            "hasWorked": hasWorked, "hasAsked": hasAsked,
+        ]
     }
 
     /// For your own you first paste the message, and a folder must have glossaries in it. Ours arrive while you go on.
-    public mutating func choose(_ new: Choice) {
+    /// - Parameter had: for your own, the ids of the ones you have already.
+    public mutating func choose(_ new: Choice, having had: [String]? = nil) {
         guard step != nil else { return }
-        (choice, isLost) = (new, false)
+        (choice, isLost, self.had) = (new, false, had)
         if step == .glossaries, new == .ours { step = .key }
     }
 
@@ -83,13 +92,16 @@ public struct Setup: Equatable, Sendable {
     public mutating func allowed(_ isAllowed: Bool) {
         self.isAllowed = isAllowed
         hasWorked = hasWorked || isAllowed
-        if step == .permission, isAllowed { step = .tryIt } else if step == .tryIt, !isAllowed { step = .permission }
+        if step == .permission, isAllowed { step = .tryIt } else if step == .tryIt, !isAllowed { (step, isTrying) = (.permission, false) }
     }
 
-    /// You are dictating. With a glossary on the screen, that was the last step.
-    public mutating func dictated(hasGlossaries: Bool) {
-        if step == .tryIt, hasGlossaries { step = nil }
+    /// You started or stopped dictating, or the glossaries came or went meanwhile.
+    public mutating func dictates(_ isDictating: Bool, hasGlossaries: Bool) {
+        isTrying = step == .tryIt && isDictating && hasGlossaries
     }
+
+    /// Long enough to read something, so that was the last step.
+    public mutating func triedLongEnough() { if isTrying { (step, isTrying, had) = (nil, false, nil) } }
 
     /// You asked for ours, and the app quit before they were there.
     public func isStillGetting(_ library: Library, isFirstFolder: Bool) -> Bool {

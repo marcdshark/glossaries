@@ -19,7 +19,11 @@ final class AppModel {
     /// The app has just started and says for a moment that it is ready.
     private(set) var isGreeting = false
     /// The panel says something instead of showing a glossary.
-    var isMessage: Bool { setup.step != nil || !isAllowed || isGreeting || glossaries.isEmpty || own.step != nil }
+    var isMessage: Bool { setup.step != nil && !setup.isTrying || saysBroken || isGreeting || glossaries.isEmpty || own.step != nil }
+    private var isReading: Bool { appearance != .hidden && !isMessage }
+    /// The panel says that your key stopped working. When you open it by hand after that, you get your glossaries, because those need no key.
+    var saysBroken: Bool { tellsBroken && !isAllowed }
+    private var tellsBroken = false
     /// While you set up, what is in a folder you did not choose does not count.
     var hasGlossaries: Bool { !glossaries.isEmpty && (setup.step == nil || !isFirstFolder) }
 
@@ -87,7 +91,10 @@ final class AppModel {
     /// How far your fingers went sideways, while it is not yet enough to switch.
     private(set) var pull = 0.0
 
+    /// The panel shows search. Also while it dissolves with the panel.
     private(set) var isSearching = false
+    /// Search has the keyboard, and what you type is in a window of its own.
+    private(set) var isTyping = false
     var query = "" {
         didSet { find() }
     }
@@ -113,6 +120,7 @@ final class AppModel {
     @ObservationIgnored private var holdTimer: Task<Void, Never>?
     @ObservationIgnored private var greetingTimer: Task<Void, Never>?
     @ObservationIgnored private var restTimer: Task<Void, Never>?
+    @ObservationIgnored private var tryTimer: Task<Void, Never>?
     @ObservationIgnored private var mouse = CGPoint.zero
     @ObservationIgnored private var listener: KeyListener?
     @ObservationIgnored private lazy var panel = Panel(model: self)
@@ -134,10 +142,21 @@ final class AppModel {
         Task { await start() }
     }
 
-    func open() { handle(.open) }
+    func open() { byHand(.open) }
     func close() { handle(.close) }
     /// For the menu bar icon.
-    func toggle() { handle(.toggle) }
+    func toggle() { byHand(.toggle) }
+
+    private func byHand(_ event: PanelState.Event) {
+        if appearance == .hidden { tellsBroken = false }
+        handle(event)
+    }
+
+    /// Says that your key stopped working, and what to do about it.
+    func tellBroken() {
+        tellsBroken = true
+        handle(.open)
+    }
 
     private func perform(_ shortcut: Shortcut) {
         // The keys you hold for it may include your dictation key, and this is no dictating.
@@ -189,7 +208,8 @@ final class AppModel {
     /// Whether you can see what it says about our glossaries.
     private func updateOurs() {
         ours.isOpen = appearance != .hidden
-        ours.isShown = ours.isOpen && !isMessage && page == .list
+        // Not while you only try your key, because that may be too short to read it.
+        ours.isShown = ours.isOpen && !isMessage && page == .list && setup.step == nil
     }
 
     /// The full list stands before the first of the row.
@@ -284,15 +304,18 @@ final class AppModel {
         if isOutOfReach { return sayOutOfReach() }
         // Or that would come in a folder of its own, and the app would go on with that one.
         ours.stopInstalling()
+        var there = library
         if isFirstFolder, !hasGlossaries {
             guard let new = try? ours.makeFolder() else { return own.fail() }
             folder = new
+            // It is empty. The app may still know glossaries from a folder that was there already.
+            there = Library(settle: Tuning.settle, patience: Tuning.patience)
         }
         let board = NSPasteboard.general
         board.clearContents()
         guard board.setString(AgentMessage.text(for: folder), forType: .string) else { return }
-        own.copied(for: folder, library)
-        setUp { $0.choose(.own) }
+        own.copied(for: folder, there)
+        setUp { $0.choose(.own, having: there.glossaries.map(\.id)) }
     }
 
     /// Back to your glossaries, or to the other choices.
@@ -336,7 +359,7 @@ final class AppModel {
     /// Otherwise it only says for a moment that it is ready, once the glossaries are.
     func welcome() {
         guard appearance == .hidden || state.isGreeting else { return }
-        if setup.step != nil || !isAllowed { handle(.open) } else if library.folder != .unread { greet() }
+        if setup.step != nil || !isAllowed { tellBroken() } else if library.folder != .unread { greet() }
     }
 
     func backToStartingSize() {
@@ -381,8 +404,10 @@ final class AppModel {
         while true {
             try? await Task.sleep(for: isAllowed ? .seconds(5) : .seconds(1))
             if !isAllowed {
+                let isReading = isReading
                 startListening()
-                if isAllowed { if setup.step == nil { greet() } else { handle(.open) } }
+                // Not over a glossary you opened by hand.
+                if isAllowed { if setup.step != nil { handle(.open) } else if !isReading { greet() } }
             } else if !canListen {
                 // A single wrong answer must not close what you are reading.
                 try? await Task.sleep(for: .seconds(1))
@@ -410,7 +435,13 @@ final class AppModel {
     /// While you choose a key, the panel does not react to any. In the setup it only does once you try it.
     private func heard(_ event: PanelState.Event) {
         switch event {
-        case .keyDown, .keyUp: if keys.choosing != nil { keys.heardAnywhere(event) } else if (setup.step ?? .tryIt) == .tryIt { handle(event) }
+        case .keyDown, .keyUp:
+            if keys.choosing != nil { return keys.heardAnywhere(event) }
+            guard (setup.step ?? .tryIt) == .tryIt else { return }
+            let wasTrying = setup.isTrying
+            handle(event)
+            // Too short to read anything, so it says again how to try it.
+            if wasTrying, !setup.isTrying, setup.step != nil { open() }
         default: handle(event)
         }
     }
@@ -422,7 +453,7 @@ final class AppModel {
         setUp { $0.allowed(false) }
         own.end()
         state = newState()
-        handle(.open)
+        tellBroken()
     }
 
     private static func watch(_ folder: URL) -> FolderWatch {
@@ -451,8 +482,11 @@ final class AppModel {
         let isFirst = library.folder == .unread
         if library.folder != new.folder { ours.follow(folder) }
         ours.arrived()
-        let isReading = appearance != .hidden && !isMessage
-        let made = own.changed(to: new, except: ours.written)
+        // The app was quit during the setup, and your agent still has the message.
+        if isFirst, let had = setup.had { own.goOn(in: folder, had: had, hasArrived: recents.last != nil) }
+        // Nothing changes under your eyes while you read or dictate. And only the first one opens by itself.
+        let mayOpen = !isReading && !own.hasArrived
+        let made = own.changed(to: new, except: ours.written.union(renamed.values))
         library = new
         setUp { $0.looked(hasGlossaries: hasGlossaries, isThere: library.folder == .found) }
         if !renamed.isEmpty { recents.follow(renamed) }
@@ -468,20 +502,34 @@ final class AppModel {
         find()
         selected = results.place(of: result) ?? max(0, min(place, results.count - 1))
 
-        // Nothing changes under your eyes while you read or dictate. Then it is only added to the names at the top.
-        if isReading { for one in made { recents.add(one.id, most: Tuning.recents) } } else if !made.isEmpty { welcomeOwn(made) }
+        for one in made { recents.add(one.id, most: Tuning.recents) }
+        if mayOpen, !made.isEmpty { welcomeOwn(made) }
         // A message has no place for search.
         if isMessage { endSearch() }
         tried()
         show(state.appearance)
         if isFirst {
+            // You have not seen the full list yet, which is where it says so.
+            if setup.step != nil, setup.choice == .ours, hasGlossaries { ours.sayWhere(count: glossaries.count) }
             if setup.isStillGetting(library, isFirstFolder: isFirstFolder) { ours.install(leaving: nil) }
             welcome()
         }
     }
 
-    /// You are dictating with a glossary in front of you, and that ends the setup.
-    private func tried() { if state.isDictating { setUp { $0.dictated(hasGlossaries: hasGlossaries) } } }
+    /// You are dictating with a glossary in front of you. Once you had the time to read something, that ends the setup.
+    private func tried() {
+        let wasTrying = setup.isTrying
+        setUp { $0.dictates(state.isDictating, hasGlossaries: hasGlossaries) }
+        guard setup.isTrying != wasTrying else { return }
+        tryTimer?.cancel()
+        guard setup.isTrying else { return }
+        tryTimer = Task {
+            try? await Task.sleep(for: Tuning.tried)
+            guard !Task.isCancelled else { return }
+            setUp { $0.triedLongEnough() }
+            updateOurs()
+        }
+    }
 
     private func resetState() {
         // What you opened by hand stays, and so do the messages while you choose your key.
@@ -501,10 +549,13 @@ final class AppModel {
         // You want your notes now, not how to make more. Maybe you are answering your agent, so it still expects one.
         if state.isDictating, !wasDictating, !glossaries.isEmpty { own.end() }
         // Before anything else, so the keyboard is back before you say a word.
-        if isSearching != state.isSearching {
-            isSearching = state.isSearching
-            if isSearching { (query, picked, pull) = ("", nil, 0) }
-            panel.setSearching(isSearching)
+        // What you see stays when it dissolves with the panel. Otherwise the glossary would shine through.
+        let searches = state.isSearching || isSearching && state.appearance == .hidden
+        if isSearching != searches { isSearching = searches }
+        if isTyping != state.isSearching {
+            isTyping = state.isSearching
+            if isTyping { (query, picked, pull) = ("", nil, 0) }
+            panel.setSearching(isTyping)
         }
         tried()
         // The words stay while it dissolves.
@@ -526,7 +577,7 @@ final class AppModel {
         guard new != .hidden || appearance != .hidden else { return }
         defer { updateOurs() }
         if appearance == .hidden {
-            own.opened(library, isFree: isAllowed)
+            own.opened(library, isFree: !saysBroken)
             turn(to: lastPage)
             lookAgain()
         }
@@ -541,6 +592,10 @@ final class AppModel {
             own.closed()
             if panel.isChoosingKey { keys.cancel() }
             isSample = false
+            Task {
+                try? await Task.sleep(for: Panel.untilGone)
+                if appearance == .hidden, isSearching { isSearching = false }
+            }
         }
         listener?.followsMouse = new != .hidden
         if isOpening {

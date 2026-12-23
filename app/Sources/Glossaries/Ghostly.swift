@@ -5,10 +5,25 @@ extension EnvironmentValues {
     @Entry var look = Tuning.solid
 }
 
+extension View {
+    /// For quiet words. All of them have the same grey.
+    func grey(isMarked: Bool = false) -> some View { modifier(Grey(isMarked: isMarked)) }
+}
+
+private struct Grey: ViewModifier {
+    let isMarked: Bool
+    @Environment(\.colorScheme) private var colorScheme
+
+    func body(content: Content) -> some View {
+        content.foregroundStyle(.primary.opacity(isMarked && colorScheme == .dark ? Tuning.greyOnDarkMark : Tuning.grey))
+    }
+}
+
 /// Puts the words on glass, and moves them between hidden, ghost and solid.
 /// Turning around halfway is smooth, because every value goes on from where it is.
 struct Ghostly: ViewModifier {
     let appearance: PanelState.Appearance
+    @Environment(\.colorScheme) private var colorScheme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
 
@@ -49,7 +64,7 @@ struct Ghostly: ViewModifier {
         case .hidden: Tuning.hidden
         case _ where reduceTransparency: Tuning.opaque
         case .ghost: Tuning.ghost
-        case .solid: Tuning.solid
+        case .solid: colorScheme == .dark ? Tuning.solidDark : Tuning.solid
         }
     }
 

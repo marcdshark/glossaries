@@ -23,6 +23,8 @@ public struct Outcome: Equatable, Sendable {
 public struct Installed: Equatable, Sendable {
     public let folder: URL
     public let count: Int
+
+    public init(folder: URL, count: Int) { (self.folder, self.count) = (folder, count) }
 }
 
 /// Puts our glossaries in a folder of your own, and keeps them fresh there. Only touches what it wrote itself.

@@ -16,6 +16,12 @@ extension Setup {
         return setup
     }
 
+    /// You use your key, and see a glossary long enough to read it.
+    fileprivate mutating func finish() {
+        dictates(true, hasGlossaries: true)
+        triedLongEnough()
+    }
+
     /// Someone who took ours and came as far as this.
     fileprivate static func at(_ step: Step) -> Setup {
         var setup = new()
@@ -38,7 +44,7 @@ extension Setup {
         #expect(setup.step == .permission)
         setup.allowed(true)
         #expect(setup.step == .tryIt)
-        setup.dictated(hasGlossaries: true)
+        setup.finish()
         #expect(setup.step == nil)
     }
 
@@ -67,15 +73,43 @@ extension Setup {
     /// Pressing the key before there is anything to show is no reason to call it done.
     @Test func itIsOnlyDoneOnceYouSeeAGlossary() {
         var setup = Setup.at(.tryIt)
-        setup.dictated(hasGlossaries: false)
+        setup.dictates(true, hasGlossaries: false)
+        #expect(!setup.isTrying)
+        setup.triedLongEnough()
         #expect(setup.step == .tryIt)
-        setup.dictated(hasGlossaries: true)
+        setup.finish()
         #expect(setup.step == nil)
+        #expect(!setup.isTrying)
+    }
+
+    /// Holding the key for a blink, or pressing it twice quickly. You could not read a thing.
+    @Test func aVeryShortPressDoesNotCount() {
+        var setup = Setup.at(.tryIt)
+        setup.dictates(true, hasGlossaries: true)
+        #expect(setup.isTrying)
+        #expect(setup.step == .tryIt)
+        setup.dictates(false, hasGlossaries: true)
+        #expect(!setup.isTrying)
+        // The time you got was for the press before.
+        setup.triedLongEnough()
+        #expect(setup.step == .tryIt)
+        #expect(setup.reopened(isAllowed: true).step == .tryIt)
+    }
+
+    @Test func tryingStopsWithTheStep() {
+        var setup = Setup.at(.tryIt)
+        setup.dictates(true, hasGlossaries: true)
+        setup.allowed(false)
+        #expect(!setup.isTrying)
+        setup.triedLongEnough()
+        #expect(setup.step == .permission)
     }
 
     @Test(arguments: [Setup.Step.glossaries, .key, .permission]) func dictatingDoesNotSkipAStep(step: Setup.Step) {
         var setup = Setup.at(step)
-        setup.dictated(hasGlossaries: true)
+        setup.dictates(true, hasGlossaries: true)
+        #expect(!setup.isTrying)
+        setup.triedLongEnough()
         #expect(setup.step == step)
     }
 
@@ -146,7 +180,7 @@ extension Setup {
 
     @Test func notOnceItIsDone() {
         var setup = Setup.at(.tryIt)
-        setup.dictated(hasGlossaries: true)
+        setup.finish()
         #expect(!setup.canGoBack)
         setup.back()
         #expect(setup.step == nil)
@@ -168,6 +202,22 @@ extension Setup {
         #expect(setup.reopened(isAllowed: false).choice == .own)
     }
 
+    /// So the ones that were there already do not count as made by your agent.
+    @Test func remembersWhatYouHadUntilItIsDone() {
+        var setup = Setup.new()
+        #expect(setup.had == nil)
+        setup.choose(.own, having: ["food/tea"])
+        setup.next()
+        setup.allowed(true)
+        #expect(setup.reopened(isAllowed: true).had == ["food/tea"])
+        var other = setup
+        other.choose(.ours)
+        #expect(other.reopened(isAllowed: true).had == nil)
+        setup.next()
+        setup.finish()
+        #expect(setup.reopened(isAllowed: true).had == nil)
+    }
+
     /// macOS quits and reopens the app when you allow it.
     @Test func afterMacOSReopenedItYouTryIt() {
         #expect(Setup.at(.permission).reopened(isAllowed: true).step == .tryIt)
@@ -176,7 +226,7 @@ extension Setup {
 
     @Test func onceDoneItNeverComesBack() {
         var setup = Setup.at(.tryIt)
-        setup.dictated(hasGlossaries: true)
+        setup.finish()
         #expect(setup.reopened(isAllowed: true).step == nil)
         #expect(setup.reopened(isAllowed: false).step == nil)
     }
@@ -219,10 +269,10 @@ extension Setup {
     @Test func aFolderThatDisappearsHalfway() {
         var setup = Setup.at(.tryIt)
         setup.looked(hasGlossaries: false, isThere: true)
-        setup.dictated(hasGlossaries: false)
+        setup.dictates(true, hasGlossaries: false)
         #expect(setup.reopened(isAllowed: true).step == .tryIt)
         setup.looked(hasGlossaries: true, isThere: true)
-        setup.dictated(hasGlossaries: true)
+        setup.finish()
         #expect(setup.step == nil)
     }
 }
@@ -247,7 +297,7 @@ extension Setup {
     /// Such as after an update. It says so, but it is no new setup.
     @Test func takenAwayAndGivenAgainAfterSetup() {
         var setup = Setup.at(.tryIt)
-        setup.dictated(hasGlossaries: true)
+        setup.finish()
         setup = setup.reopened(isAllowed: false)
         #expect(setup.step == nil)
         #expect(setup.isBroken)

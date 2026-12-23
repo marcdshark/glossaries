@@ -44,6 +44,8 @@ enum Tuning {
 
     /// The most it shows. The best ones come first.
     static let results = 40
+    /// With less room than this for the explanation, in points, a result goes without it.
+    static let leastExplanation = 80.0
     /// How long a term you picked stays marked, in seconds, and how dark the mark is.
     static let marked = 1.6
     static let mark = 0.1
@@ -69,6 +71,8 @@ enum Tuning {
 
     /// How long the setup waits for your key before it says what may be wrong.
     static let keyHelp: Duration = .seconds(8)
+    /// How long you must see your glossaries in the last step before the setup is done. A shorter press does not count.
+    static let tried: Duration = .milliseconds(1200)
     /// How long the panel says it is ready after the app starts.
     static let greeting: Duration = .seconds(3)
 
@@ -82,6 +86,8 @@ enum Tuning {
     // MARK: How it looks. 1 is fully there, 0 is gone.
 
     static let solid = Look(terms: 1, quiet: 1, frost: 0, shade: 0.6, glass: 1)
+    /// In dark mode it lets a little less of a white page through. Otherwise quiet words would have to be nearly white to be readable.
+    static let solidDark = Look(terms: 1, quiet: 1, frost: 0, shade: 0.8, glass: 1)
     static let ghost = Look(terms: 0.72, quiet: 0, frost: 1, shade: 0, glass: 0.2)
     /// Instead of both, when Reduce Transparency is on in System Settings.
     static let opaque = Look(terms: 1, quiet: 1, frost: 0, shade: 1, glass: 0)
@@ -93,6 +99,11 @@ enum Tuning {
     static let frostReach = CGSize(width: 18, height: 12)
     /// The same for the names in the full list, which stand closer together.
     static let nameFrostReach = CGSize(width: 14, height: 9)
+
+    /// Quiet words, such as explanations. With this they have a contrast of at least 4.5 to 1 with the glass, over a white page and over dark code.
+    static let grey = 0.78
+    /// The same in dark mode on a marked row and in the search field, because those are lighter and so closer to the words.
+    static let greyOnDarkMark = 0.97
 
     // MARK: How everything moves: it takes shape out of a soft blur, and dissolves back into it
 

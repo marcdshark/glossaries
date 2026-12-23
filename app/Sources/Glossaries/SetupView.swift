@@ -50,7 +50,7 @@ struct SetupView: View {
         VStack(spacing: 18) {
             VStack(spacing: 6) {
                 Text(Words.setupTitle).font(.system(size: 18, weight: .bold))
-                Text(isEmptyFolder ? Words.emptyFolder : Words.setupReason).foregroundStyle(.primary.opacity(0.7))
+                Text(isEmptyFolder ? Words.emptyFolder : Words.setupReason).grey()
                     .fixedSize(horizontal: false, vertical: true)
             }
             HStack(alignment: .top, spacing: 20) {
@@ -71,7 +71,7 @@ struct SetupView: View {
     private func choice(_ title: String, _ text: String, _ action: @escaping () -> Void, @ViewBuilder more: () -> some View) -> some View {
         VStack(spacing: 6) {
             Button(title, action: action).controlSize(.large)
-            Text(text).font(.system(size: 12)).foregroundStyle(.primary.opacity(0.7)).fixedSize(horizontal: false, vertical: true)
+            Text(text).font(.system(size: 12)).grey().fixedSize(horizontal: false, vertical: true)
             more()
         }
         .frame(maxWidth: .infinity)
@@ -116,8 +116,8 @@ struct SetupView: View {
             KeyCap(name: KeyNames.name(of: model.keys.dictation))
             Text(Words.modeTitle).font(.system(size: 18, weight: .bold))
             HStack(spacing: 10) {
-                Button(Words.setupPress) { model.choose(.press) }
-                Button(Words.setupHold) { model.choose(.hold) }
+                Button(Words.press) { model.choose(.press) }
+                Button(Words.hold) { model.choose(.hold) }
             }
             .controlSize(.large)
             quiet(Words.otherKey, model.chooseKey)
@@ -131,7 +131,7 @@ struct SetupView: View {
         VStack(spacing: 14) {
             Text(Words.tryTitle).font(.system(size: 18, weight: .bold))
             KeyCap(name: KeyNames.name(of: model.keys.dictation))
-            Text(Words.tryIt(model.mode)).foregroundStyle(.primary.opacity(0.7))
+            Text(Words.tryIt(model.mode)).grey()
         }
         .multilineTextAlignment(.center)
         .padding(EdgeInsets(top: 20, leading: 40, bottom: 0, trailing: 40))
@@ -159,7 +159,7 @@ private struct PressKeyView: View {
         VStack(spacing: 14) {
             VStack(spacing: 6) {
                 Text(Words.keyTitle).font(.system(size: 18, weight: .bold))
-                Text(Words.keyReason).foregroundStyle(.primary.opacity(0.7))
+                Text(Words.keyReason).grey()
             }
             ZStack {
                 if isWaiting {
@@ -169,7 +169,7 @@ private struct PressKeyView: View {
                 }
             }
             ZStack { Text(hint).id(hint).transition(.mist) }
-                .font(.system(size: 12)).foregroundStyle(.primary.opacity(0.7))
+                .font(.system(size: 12)).grey()
                 // So nothing moves when it says something else.
                 .frame(height: 48, alignment: .top)
         }
@@ -194,13 +194,12 @@ struct PermissionView: View {
 
     var body: some View {
         let isBroken = model.setup.isBroken
-        let reopen: MessageView.Other = (Words.reopen, model.reopen)
         MessageView(
             title: isBroken ? Words.brokenTitle : Words.permissionTitle,
             text: isBroken ? Words.broken : Words.permissionReason(model.keys.dictation),
             button: Words.openSystemSettings, action: model.askPermission,
             hint: isBroken ? Words.brokenHint : Words.permissionHint,
-            second: isBroken || model.setup.hasAsked ? reopen : nil)
+            second: (Words.reopen, model.reopen), isSecondLate: !isBroken && !model.setup.hasAsked)
     }
 }
 
@@ -212,7 +211,7 @@ private struct KeyCap: View {
     var body: some View {
         Text(name)
             .font(.system(size: isWaiting ? 14 : 20, weight: .semibold))
-            .foregroundStyle(.primary.opacity(isWaiting ? 0.7 : 1))
+            .foregroundStyle(.primary.opacity(isWaiting ? Tuning.grey : 1))
             .padding(.horizontal, 18)
             .frame(minWidth: 56, minHeight: 44)
             .background(.primary.opacity(0.06), in: shape)

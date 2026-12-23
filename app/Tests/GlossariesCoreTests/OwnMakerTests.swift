@@ -38,9 +38,101 @@ private struct Waiting {
         try it.folder.write("food/tea.md", glossary("Tea", "Steep"))
         #expect(it.change() == ["food/tea"])
         #expect(it.own.step == nil)
-        // Only the first time.
+    }
+
+    /// Agents often make several, seconds or many minutes apart.
+    @Test func everyLaterOneCountsOnce() throws {
+        var it = try Waiting("food/bread.md")
+        it.copy()
+        #expect(!it.own.hasArrived)
+        try it.folder.write("food/tea.md", glossary("Tea", "Steep"))
+        #expect(it.change() == ["food/tea"])
+        #expect(it.own.hasArrived)
+        #expect(it.change() == [])
+        it.reopen()
+        try it.folder.write("food/wine.md", glossary("Wine", "Dry"))
+        try it.folder.write("food/beer.md", glossary("Beer", "Hop"))
+        #expect(it.change() == ["food/beer", "food/wine"])
+        #expect(it.change() == [])
+        // Your own edits after that are no news, and neither is one that was gone for a while.
+        for path in ["food/bread.md", "food/tea.md", "food/wine.md"] {
+            try it.folder.write(path, glossary("Better", "Word"), whole: true)
+            #expect(it.change() == [])
+        }
+        let wine = it.folder.url.appending(path: "food/wine.md"), away = it.folder.base.appending(path: "wine.md")
+        try FileManager.default.moveItem(at: wine, to: away)
+        #expect(it.change() == [])
+        try FileManager.default.moveItem(at: away, to: wine)
+        #expect(it.change() == [])
+        // With the next message it starts all over.
+        it.copy()
+        #expect(!it.own.hasArrived)
+        #expect(it.change() == [])
+    }
+
+    /// The app tells which ones only got another name, or are ours. It tells so once.
+    @Test func anotherNameIsNoNews() throws {
+        var it = try Waiting("food/wine.md")
+        it.copy()
+        try FileManager.default.moveItem(at: it.folder.url.appending(path: "food/wine.md"), to: it.folder.url.appending(path: "food/red.md"))
+        #expect(it.change(ours: ["food/red"]) == [])
+        #expect(it.change() == [])
+        #expect(!it.own.hasArrived)
+    }
+
+    /// What you were looking at stays, because a later one does not open by itself.
+    @Test func aLaterOneLeavesTheOfferAlone() throws {
+        var it = try Waiting()
+        it.copy()
+        try it.folder.write("food/tea.md", glossary("Tea", "Steep"))
+        #expect(it.change() == ["food/tea"])
+        it.own.offer()
+        try it.folder.write("food/wine.md", glossary("Wine", "Dry"))
+        #expect(it.change() == ["food/wine"])
+        #expect(it.own.step == .offer)
+    }
+
+    /// The message did its work, so another folder later on is no reason to copy it again.
+    @Test func anotherFolderAfterTheFirstOneEndsIt() throws {
+        var it = try Waiting()
+        it.copy()
+        try it.folder.write("food/tea.md", glossary("Tea", "Steep"))
+        #expect(it.change() == ["food/tea"])
+        it.own.follow(it.folder.base.appending(path: "Other"))
+        #expect(it.own.step == nil)
         try it.folder.write("food/wine.md", glossary("Wine", "Dry"))
         #expect(it.change() == [])
+    }
+
+    /// You threw them all away. That is no longer waiting for the first one.
+    @Test func anEmptyFolderAfterTheFirstOneIsNotWaiting() throws {
+        var it = try Waiting()
+        it.copy()
+        try it.folder.write("food/tea.md", glossary("Tea", "Steep"))
+        #expect(it.change() == ["food/tea"])
+        try FileManager.default.removeItem(at: it.folder.url.appending(path: "food"))
+        #expect(it.change() == [])
+        it.reopen()
+        #expect(it.own.step == nil)
+    }
+
+    /// macOS reopened the app during the setup, and your agent still has the message.
+    @Test func goesOnAfterARestart() throws {
+        var it = try Waiting("food/bread.md")
+        it.copy()
+        let had = it.library.glossaries.map(\.id)
+        // Made while the app was closed.
+        try it.folder.write("food/tea.md", glossary("Tea", "Steep"))
+        it.own = OwnMaker()
+        it.own.goOn(in: it.folder.url, had: had, hasArrived: false)
+        #expect(it.own.step == nil)
+        #expect(it.change() == ["food/tea"])
+        #expect(it.own.hasArrived)
+        try it.folder.write("food/wine.md", glossary("Wine", "Dry"))
+        #expect(it.change() == ["food/wine"])
+        it.own = OwnMaker()
+        it.own.goOn(in: it.folder.url, had: had, hasArrived: true)
+        #expect(it.own.hasArrived)
     }
 
     /// You answer your agent by dictating, so the message makes way.

@@ -13,7 +13,7 @@ enum Words {
     static func glossary(of terms: Int) -> String { "Glossary with \(terms) \(terms == 1 ? "term" : "terms")" }
     static let nothingFound = "Nothing here goes by that name, so try another word."
 
-    static let menuBarHint = "Click for your notes, right-click for more"
+    static let menuBarHint = "Click for your glossaries, right-click for more"
     static let openSettings = "Settings…"
 
     // The settings.
@@ -36,7 +36,7 @@ enum Words {
     static let dictationSection = "Dictation"
     static let key = "Your dictation key"
     static let mode = "How you use it"
-    static let press = "Press to start, press to stop"
+    static let press = "Press to start and to stop"
     static let hold = "Hold while talking"
     static let textSize = "Text size"
     static func name(of size: TextSize) -> String {
@@ -51,7 +51,7 @@ enum Words {
     static let shortcutsHint = "You don’t need any. If one does two things at once, another app uses it too, so pick a different one."
     static func name(of shortcut: Shortcut) -> String {
         switch shortcut {
-        case .toggle: "Show or hide your notes"
+        case .toggle: "Show or hide your glossaries"
         case .search: "Search"
         case .previous: "Previous glossary"
         case .next: "Next glossary"
@@ -91,7 +91,7 @@ enum Words {
     static let useOursReason = "Ready-made lists on many topics. You get them all."
     static let lookFirst = "See Them Online"
     static let repo = URL(string: "https://github.com/marcdshark/glossaries")!
-    static let makeOwnReason = "An AI app on your Mac makes them with you, on any topic."
+    static let makeOwnReason = "An AI assistant on your Mac makes them with you, on any topic."
     static let haveFolder = "I Already Have Glossaries…"
     static let emptyFolder = "There are no glossaries in that folder. Choose another one, or pick one of these."
     static let setupCopiedTitle = "Message copied"
@@ -104,8 +104,6 @@ enum Words {
     static let keyHint = "Did your dictation app start listening? That’s fine, just stop it again."
     static let keyHelp = "Nothing happens, or the wrong key? Quit your dictation app for a moment and press the key here. A key you press twice doesn’t work yet, so pick another one in that app."
     static let modeTitle = "How do you use it?"
-    static let setupPress = "Press to start and to stop"
-    static let setupHold = "Hold it while I talk"
     static let otherKey = "That’s Not My Key"
 
     static let permissionTitle = "Let the panel notice your key everywhere"
@@ -115,6 +113,7 @@ enum Words {
     static let permissionHint = "Switch on Glossaries in the list called Input Monitoring. If your Mac asks to reopen the app, let it."
     static let reopen = "It’s On? Reopen the App"
     static let brokenTitle = "Your dictation key stopped working"
+    static let fixKey = "Your dictation key stopped working…"
     static let broken = "Your Mac no longer lets the panel notice it. That can happen after an update."
     static let brokenHint = "Switch on Glossaries in the list. Is it on already? Select it, click −, then click + and choose the app again."
 
@@ -126,7 +125,7 @@ enum Words {
         }
     }
 
-    static let greetingTitle = "Your notes are ready"
+    static let greetingTitle = "Your glossaries are ready"
     @MainActor static func greeting(_ key: Keystroke, _ mode: PanelState.Mode) -> String {
         "\(mode == .press ? "Press" : "Hold") \(KeyNames.name(of: key)) and start talking."
     }
@@ -222,11 +221,11 @@ enum Words {
     // Making your own with your agent. What the agent reads is in AgentMessage.swift.
     static let makeOwn = "Make Your Own"
     static let addOrEdit = "Add or Edit Your Glossaries…"
-    static let ownTitle = "Let your agent write them"
-    static let own = "Copy our message and paste it to your agent. It asks what you want, and can start from notes you already have."
+    static let ownTitle = "Let your AI assistant write them"
+    static let own = "Copy our message and paste it to your AI assistant. It asks what you want, and can start from notes you already have."
     static let copyMessage = "Copy the Message"
-    static let copiedTitle = "Copied. Now paste it to your agent"
-    static let copied = "Claude Code, Codex or any other agent that can save files on your Mac. It asks a few easy questions. You can close this, and find what it makes here later."
+    static let copiedTitle = "Copied. Now paste it to your AI assistant"
+    static let copied = "Claude Code, Codex or any other AI assistant that can save files on your Mac. It asks a few easy questions. You can close this, and find what it makes here later."
     static let waitingTitle = "Waiting for your first glossary"
     static let waiting = "Once your AI assistant has made it, you can open it here. Didn’t paste the message yet, or lost it? Copy it again."
     static let straysTitle = "Your AI assistant saved something else"

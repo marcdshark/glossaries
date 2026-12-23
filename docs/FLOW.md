@@ -28,9 +28,9 @@ Four steps, one at a time, in the panel itself. Four dots show how far you are, 
    “I Already Have Glossaries…” is a quiet line below these two, for someone who has a folder. If there are none in it, the panel says so and you stay here.
 2. **Press your dictation key.** The panel shows its name. Then say whether you press it to start and to stop, or hold it while you talk. If it is the wrong one, press another. A dictation app that starts when you press a key twice does not work with the panel yet, and the panel says so if you wait.
 3. **Allow the permission.** One macOS permission, with one sentence on why, and a button to the right place in System Settings. The panel goes on by itself once it is allowed. macOS may quit and reopen the app; the panel then comes back by itself with step 4. Once you have been to System Settings, a quiet button reopens the app, for when it is on and nothing happens. From then on the app also tries whether it can hear your key, because macOS may still say no when it can.
-4. **Try it.** You press your key, the panel shows your glossaries, and setup is done. With ours that is the full list, so you can pick your topic. If there are none yet, it says that they are still on their way, or that your agent is still making the first one. If the download failed, it says so here, with “Try Again”.
+4. **Try it.** You press your key, the panel shows your glossaries, and setup is done once you had about a second to see them. After a shorter press it says again how to try it. With ours you see the full list, so you can pick your topic. Its first line says where they are. If there are none yet, it says that they are still on their way, or that your agent is still making the first one. If the download failed, it says so here, with “Try Again”.
 
-If you quit halfway, you go on at the same step, and a download that was not done starts again. × only closes the panel: a click on the menu bar icon brings the step back. Once done, the setup never comes back, also not after an update.
+If you quit halfway, you go on at the same step, a download that was not done starts again, and what your agent made meanwhile still counts as new. × only closes the panel: a click on the menu bar icon brings the step back. Once done, the setup never comes back, also not after an update.
 
 **The keyboard.** The panel only takes it in step 2, straight after you clicked something in it, and gives it back as soon as you have pressed your key or the panel closes. If you get to step 2 without a click, such as when glossaries appear in the folder you chose, a button asks you to click first. The app you were in stays in front. If you go to another app first, the panel stops waiting and shows a button to start again. It never takes the keyboard when the app starts by itself.
 
@@ -62,9 +62,9 @@ How see-through and how fast are tuned by eye in the running app.
 
 Switching must take as few clicks as possible, and the app you are dictating to keeps focus.
 
-- **One click:** the line at the top holds up to eight glossaries you used recently, with the open one marked. It fills itself. A new one comes first; one that is already there stays where it is, so nothing moves under your mouse. When there are more than fit, the open one moves to the middle, and you scroll the line itself, with two fingers sideways or a mouse wheel, to reach the rest.
+- **One click:** the line at the top holds up to eight glossaries you used recently, with the open one marked. It fills itself. A new one comes first; one that is already there stays where it is, so nothing moves under your mouse. When there are more than fit, the open one moves to the middle, and you scroll the line itself, with two fingers sideways or a mouse wheel, to reach the rest. In a narrow panel it also comes back into view when you change the width, or after a message.
 - **No click:** swipe sideways with two fingers anywhere below that line to move one along it. (With only a few names, on the line works too.) One swipe is one step, however far. The full list comes before the first.
-- **Everything else:** the small grid icon in front opens the full list, grouped by area. Click a glossary to open it, or the icon again to go back to what you were reading.
+- **Everything else:** the small grid icon in front opens the full list, grouped by area. Click a glossary to open it, or the icon again to go back to what you were reading. All names have the same size, and a long one takes two lines. With big text in a narrow panel, the areas stand above their names.
 
 The terms move along a little with your fingers, then they dissolve and the next glossary takes shape. In a ghost the line fades away. In the full list the names of the glossaries behave like terms: they stay in place, faded but still readable, while the areas fade away.
 
@@ -73,7 +73,7 @@ The terms move along a little with your fingers, then they dissolve and the next
 Click the magnifying glass at the top, type, pick. The names in the line make room for what you type, and results replace the terms with every letter. Until you type, you keep seeing what you were reading.
 
 - **Best match first:** the whole name, then names that start with it, then a word that starts with it, then the middle of a word. Capitals, accents, hyphens and spaces do not matter. A plural also finds the singular, lower in the list. If nothing fits, one wrong letter is forgiven.
-- Each result is one line: the name, its explanation, and on the right the glossary it is from (or the area, for a glossary).
+- Each result is one line: the name, its explanation, and on the right the glossary it is from (or the area, for a glossary). Where there is no room to read any of the explanation, it is left out.
 - **Pick** with a click, or with the arrow keys and Return. The glossary opens with the term in view, marked for a moment.
 - **Close** with Esc or the magnifying glass. You are back where you were.
 
@@ -101,8 +101,10 @@ The agent asks one question at a time: which topics, and whether you have notes 
 As soon as your agent has made the first one, the panel shows it by itself. If there are more at once, it shows the full list. There are three exceptions:
 
 - **You closed the panel:** it stays closed, and the new glossary is there when you open it.
-- **You are reading or dictating:** nothing changes under your eyes. The new one is added to the names at the top.
+- **You are reading or dictating:** nothing changes under your eyes. The new one is only added to the names at the top.
 - **You are still setting up:** the panel stays at the step you are at. The glossary is there when you try your key.
+
+Agents often make several, some of them many minutes later. Every new one is added to the names at the top, but only the first opens by itself. That goes on until you copy the message again, choose another folder or quit the app. What you change in a glossary yourself is no news.
 
 If your agent saved something the app cannot show, in the wrong place or written in another way, the panel says so after about ten seconds, and to ask your agent to check it. If you choose another folder after copying, it says that the message still names the old one, with "Copy Again".
 
@@ -132,7 +134,7 @@ For a folder the app did not make, there is no checking and no "Get Latest Gloss
 
 One sentence and one button each: folder missing, folder empty, a download that fails, permission missing. When there are no glossaries to show, "Use Our Glossaries" comes first, then "Make Your Own", and "Choose Folder…" is a quieter one below. If a folder you chose is missing, "Choose Folder…" comes first and "Use Our Glossaries" is the quieter one. If the permission is taken away while the app runs, it says so within a few seconds.
 
-- **The permission stopped working,** such as after an update: the panel says that your key stopped working, not that you should set it up. In System Settings the switch may still be on. Then you remove the app from the list with − and add it again with +. A quiet button reopens the app, in case that is all it needs. Once it works, the panel says that it is ready, and goes.
+- **The permission stopped working,** such as after an update: the panel says that your key stopped working, not that you should set it up. In System Settings the switch may still be on. Then you remove the app from the list with − and add it again with +. A quiet button reopens the app, in case that is all it needs. It says this when it notices it and when the app starts. Close it, and a click on the menu bar icon shows your glossaries like always, because that needs no permission. The first line of the full list then leads back to the message. Once your key works, the panel says that it is ready, and goes, unless you are reading.
 - **Folder missing** (moved, renamed, or on a disk that is not connected): choose the folder again. About a second after it is back, so are your glossaries, on the one you were reading. The app never makes another folder in its place, so "Make Your Own" is not there. If you click that in the setup while your folder is gone, you get this message, and the arrow at the top left takes you back to the step you were at. If you click "Use Our Glossaries", it says that you now see ours, and how to go back to your own folder.
 - **Folder not allowed:** your Mac does not let the app open it. Choose it again.
 - **Folder empty:** glossaries appear by themselves, or choose another folder.
@@ -148,7 +150,7 @@ One small window, from the menu of the icon or the last line of the full list. E
 - **Dictation key:** click it and press the key you want. It counts when you let go. Esc or "Cancel" leaves it as it was. The panel does not react to any key meanwhile. If you go to another app meanwhile, it also stays as it was. A key you type with, such as K by itself, is refused. So are ⌘W, ⌘Q, and what macOS uses with ⌘ or an arrow, such as ⌘Space, because those take you somewhere else. And so are copy, cut, paste, undo and select all, because a dictation app may paste what you said while you choose. Below it: hold or press.
 - **Text size:** small, normal, large or largest. The panel shows it straight away, and goes again with the settings if it was closed. Only your glossaries get bigger, not the line at the top or the messages. The blocks get wider too, so there may be fewer next to each other.
 - **Shortcuts:** none until you choose one, the same way as the dictation key.
-  - Show or hide your notes: the same as a click on the menu bar icon.
+  - Show or hide your glossaries: the same as a click on the menu bar icon.
   - Search: also opens the panel if it is closed.
   - Previous and next glossary: along the line at the top. If the panel is closed, the first press opens it.
 - **Open at login:** shows what macOS really does, also if you changed it in System Settings. If you switched it off there, only you can switch it on there, and there is a button that takes you to it.
@@ -162,6 +164,8 @@ It listens for the key you chose in setup. It works with any dictation app and n
 ## Look
 
 Liquid Glass where macOS has it (26 and later). Older versions, back to macOS 14, get the standard macOS blur, with the same layout and behavior.
+
+Quiet words, such as explanations and areas, all have the same grey. It has a contrast of at least 4.5 to 1 with the glass, over a white page and over dark code. For that, the glass is a little denser in dark mode.
 
 ## How everything moves
 
