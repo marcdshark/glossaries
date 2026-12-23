@@ -55,6 +55,8 @@ enum Tuning {
     /// The frosted glass behind each term in a ghost: how soft its edge is, and how far it reaches past the word, in points.
     static let frostEdge = 9.0
     static let frostReach = CGSize(width: 18, height: 12)
+    /// The same for the names in the full list, which stand closer together.
+    static let nameFrostReach = CGSize(width: 14, height: 9)
     /// The most a hidden panel is blurred, softened at the edge and lifted, in points.
     static let blur = 12.0
     static let softEdge = 70.0

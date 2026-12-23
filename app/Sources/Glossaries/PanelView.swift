@@ -24,7 +24,8 @@ struct PanelView: View {
             .overlay { EdgeGlow(edge: model.edge) }
             .modifier(Ghostly(appearance: appearance))
             .gesture(
-                DragGesture(minimumDistance: 3, coordinateSpace: .global)
+                // An unsteady click is still a click.
+                DragGesture(minimumDistance: 6, coordinateSpace: .global)
                     .onChanged { _ in onDrag(false) }
                     .onEnded { _ in onDrag(true) })
     }
@@ -60,13 +61,7 @@ struct GlossaryView: View {
                     VStack(alignment: .leading, spacing: 1) {
                         Text(term.name)
                             .font(.system(size: 18, weight: .bold))
-                            .opacity(look.terms)
-                            .background {
-                                Frost()
-                                    .padding(.horizontal, -Tuning.frostReach.width)
-                                    .padding(.vertical, -Tuning.frostReach.height)
-                                    .opacity(look.frost)
-                            }
+                            .modifier(StaysInGhost(reach: Tuning.frostReach))
                         Text(term.explanation)
                             .font(.system(size: 12))
                             .foregroundStyle(.primary.opacity(0.7))
@@ -83,6 +78,24 @@ struct GlossaryView: View {
     /// As many columns as fit. A block may be squeezed a little, for a scroll bar or a slightly smaller screen.
     private var column: GridItem {
         GridItem(.adaptive(minimum: Tuning.block * 0.9), spacing: Tuning.gap.width, alignment: .topLeading)
+    }
+}
+
+/// Faded but still readable in a ghost, on a patch of frosted glass: terms, and the names in the full list.
+struct StaysInGhost: ViewModifier {
+    /// How far the patch goes past the word.
+    let reach: CGSize
+    @Environment(\.look) private var look
+
+    func body(content: Content) -> some View {
+        content
+            .opacity(look.terms)
+            .background {
+                Frost()
+                    .padding(.horizontal, -reach.width)
+                    .padding(.vertical, -reach.height)
+                    .opacity(look.frost)
+            }
     }
 }
 

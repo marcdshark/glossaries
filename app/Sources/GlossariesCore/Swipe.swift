@@ -1,4 +1,4 @@
-/// Tells a sideways swipe from scrolling up and down. The first few points decide, and that holds until the fingers leave.
+/// Tells a sideways swipe from scrolling up and down. Scrolling holds until the fingers leave; a swipe can still turn into scrolling.
 public struct Swipe: Sendable {
     public enum Phase: Sendable { case began, changed, ended, momentum }
 
@@ -27,12 +27,17 @@ public struct Swipe: Sendable {
         if phase == .began { (kind, moved) = (.unknown, (0, 0)) }
         if phase != .momentum { moved = (moved.x + x, moved.y + y) }
 
-        if kind == .unknown, max(abs(moved.x), abs(moved.y)) >= 4 {
-            kind = abs(moved.x) > 2 * abs(moved.y) ? .sideways : .scroll
+        let sideways = abs(moved.x), upright = abs(moved.y)
+        if kind == .unknown, max(sideways, upright) >= 4 {
+            // A shaky start is not clear yet, so it gets a little longer.
+            if sideways > 2 * upright { kind = .sideways }
+            else if upright > 2 * sideways { kind = .scroll }
+            else if max(sideways, upright) >= 10 { kind = sideways > 1.5 * upright ? .sideways : .scroll }
         }
+        if kind == .sideways, upright >= sideways { kind = .scroll }
         if kind == .scroll { return .scroll }
         let isOver = phase == .ended || phase == .momentum
-        if kind == .sideways, abs(moved.x) >= (isOver ? distance / 2 : distance) {
+        if kind == .sideways, sideways >= (isOver ? distance / 2 : distance) {
             kind = .done
             return .step(moved.x < 0 ? 1 : -1)
         }

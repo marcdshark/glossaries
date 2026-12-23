@@ -32,7 +32,7 @@ struct PagesView: View {
     }
 }
 
-/// One line with the recent glossaries. The open one is marked, and always in view.
+/// One line with the recent glossaries. The open one is marked, and in the middle when there are more than fit.
 private struct RecentRow: View {
     /// The names fade over this distance where there are more than fit.
     private static let fade = 16.0
@@ -76,7 +76,7 @@ private struct RecentRow: View {
     }
 
     private func show(_ page: Page, in reader: ScrollViewProxy) {
-        if case .glossary(let id) = page { reader.scrollTo(id) }
+        if case .glossary(let id) = page { reader.scrollTo(id, anchor: .center) }
     }
 }
 
@@ -94,12 +94,14 @@ private struct ListView: View {
                             .font(.system(size: 12))
                             .foregroundStyle(.secondary)
                             .frame(width: 84, height: 24, alignment: .leading)
+                            .opacity(look.quiet)
                         LazyVGrid(columns: [GridItem(.adaptive(minimum: 176), spacing: 0, alignment: .leading)], spacing: 0) {
                             ForEach(model.glossaries.filter { $0.area == area }) { glossary in
                                 NameButton(isOpen: .glossary(glossary.id) == model.lastPage, rest: 0.85) {
                                     model.turn(to: .glossary(glossary.id))
                                 } label: {
                                     Text(glossary.name).lineLimit(1).minimumScaleFactor(0.8)
+                                        .modifier(StaysInGhost(reach: Tuning.nameFrostReach))
                                 }
                             }
                         }
@@ -110,7 +112,6 @@ private struct ListView: View {
             .padding(EdgeInsets(top: SoftEnds.top, leading: Tuning.edge, bottom: Tuning.edge, trailing: Tuning.edge))
         }
         .modifier(SoftEnds())
-        .opacity(look.quiet)
     }
 
     /// In the order of the folder.
@@ -128,13 +129,14 @@ private struct NameButton<Label: View>: View {
     let action: () -> Void
     @ViewBuilder let label: Label
     @State private var isHovered = false
+    @Environment(\.look) private var look
 
     var body: some View {
         label
-            .foregroundStyle(.primary.opacity(isOpen || isHovered ? 1 : rest))
+            .foregroundStyle(.primary.opacity(isOpen || isHovered ? 1 : 1 - (1 - rest) * look.quiet))
             .padding(.horizontal, Self.side)
             .frame(height: 24)
-            .background(.primary.opacity(isOpen ? 0.12 : isHovered ? 0.06 : 0), in: .capsule)
+            .background(.primary.opacity((isOpen ? 0.12 : isHovered ? 0.06 : 0) * look.quiet), in: .capsule)
             .contentShape(.rect)
             // Not a real button, which would keep you from dragging the panel by it.
             .onTapGesture(perform: action)

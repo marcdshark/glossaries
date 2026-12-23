@@ -43,12 +43,24 @@ import Testing
         #expect(gesture((0, 10), (-80, 0), (-80, 0)) == [.scroll, .scroll, .scroll, .scroll])
     }
 
-    @Test mutating func swipingStaysSwipingWhenYouDriftDown() {
-        #expect(gesture((-10, 0), (-5, 80), (-5, 80)) == [.pull(-10), .pull(-15), .pull(-20), .pull(0)])
+    /// It began a little sideways, but it is a scroll. The terms spring back and scroll.
+    @Test mutating func aSloppyScrollIsStillAScroll() {
+        #expect(gesture((-4, 1), (-8, -60), (-8, -80), (-8, -80), (-7, -80)) == [.pull(-4), .scroll, .scroll, .scroll, .scroll, .scroll])
+        #expect(gesture((-10, 0), (-20, 5), (-10, 60), momentum: [(-80, 20)]) == [.pull(-10), .pull(-30), .scroll, .scroll, .scroll])
     }
 
-    @Test mutating func diagonalIsScrolling() {
-        #expect(gesture((-10, 8)).first == .scroll)
+    @Test mutating func driftingDownALittleIsStillASwipe() {
+        #expect(gesture((-10, 0), (-25, 10), (-30, 15)) == [.pull(-10), .pull(-35), .step(1), .nothing])
+    }
+
+    @Test mutating func aShakyStartIsStillASwipe() {
+        #expect(gesture((-2, 2), (-3, 2), (-20, 1), (-40, 0)) == [.wait, .wait, .pull(-25), .step(1), .nothing])
+        #expect(gesture((-2, 2), (-3, 2), (-5, 1), (-55, 0)) == [.wait, .wait, .pull(-10), .step(1), .nothing])
+    }
+
+    @Test mutating func neverSwitchesWhenItWentFurtherUpOrDown() {
+        #expect(gesture((-10, 0), (-60, 70)) == [.pull(-10), .scroll, .scroll])
+        #expect(gesture((-10, 0), (-25, 0), (0, 40)) == [.pull(-10), .pull(-35), .scroll, .scroll])
     }
 
     @Test mutating func theNextGestureStartsAfresh() {

@@ -14,8 +14,10 @@ final class Panel: NSPanel {
     private var held: (edge: PanelEdge, frame: CGRect, mouse: CGPoint)?
 
     private var swipe = Swipe(distance: Tuning.swipe)
-    /// The start of a gesture that may still turn out to be a swipe.
+    /// The start of a gesture that may still turn out to be scrolling.
     private var waiting: NSEvent?
+    /// The gesture began on the row of names, so it moves the row.
+    private var isOnRow = false
 
     /// The top right corner where you left it. Nil until you drag it for the first time.
     private var corner: CGPoint? {
@@ -53,6 +55,7 @@ final class Panel: NSPanel {
         if shown, !isVisible || model.isMessage != isMessage {
             if grip != nil { endDrag() }
             letGoOfEdge()
+            forgetSwipe()
             isMessage = model.isMessage
             putInPlace()
         }
@@ -66,6 +69,7 @@ final class Panel: NSPanel {
         } else {
             if grip != nil { endDrag() }
             letGoOfEdge()
+            forgetSwipe()
             removal = Task {
                 try? await Task.sleep(for: .seconds(Tuning.dissolve * 1.5))
                 if !Task.isCancelled { orderOut(nil) }
@@ -103,20 +107,52 @@ final class Panel: NSPanel {
         }
     }
 
-    /// A swipe never reaches the scroll view, not even its first points. So the two cannot fight.
+    /// A swipe never reaches the scroll view, and scrolling reaches it from its start. So the two cannot fight.
     private func isSwipe(_ event: NSEvent) -> Bool {
         // Fingers that only rest on the trackpad.
         if event.phase == .mayBegin { return true }
-        guard isShown, !isMessage, let phase = Swipe.Phase(event) else { return false }
+        guard isShown, !isMessage else { return false }
+        guard let phase = Swipe.Phase(event) else { return isRowWheeled(event) }
+        if phase == .began {
+            waiting = nil
+            isOnRow = longRow(under: event) != nil
+        }
+        if isOnRow { return false }
         let answer = swipe.handle(phase, x: event.scrollingDeltaX, y: event.scrollingDeltaY)
+        model.swiped(answer)
         if answer == .scroll {
             if let waiting { super.sendEvent(waiting) }
             waiting = nil
             return false
         }
-        waiting = phase == .began ? event : answer == .wait ? waiting : nil
-        model.swiped(answer)
+        // A scroll view that sees a gesture begin sideways would not scroll up and down after that. It can do without.
+        if phase == .began, abs(event.scrollingDeltaY) >= abs(event.scrollingDeltaX) { waiting = event }
         return true
+    }
+
+    /// A mouse wheel only goes up and down, so over a long row it moves the row.
+    private func isRowWheeled(_ event: NSEvent) -> Bool {
+        guard event.scrollingDeltaX == 0, let row = longRow(under: event) else { return false }
+        let clip = row.contentView
+        let step = event.scrollingDeltaY * (event.hasPreciseScrollingDeltas ? 1 : row.horizontalLineScroll)
+        clip.scroll(to: clip.constrainBoundsRect(clip.bounds.offsetBy(dx: -step, dy: 0)).origin)
+        row.reflectScrolledClipView(clip)
+        return true
+    }
+
+    /// The row of names, when the mouse is over it and there are more names than fit.
+    private func longRow(under event: NSEvent) -> NSScrollView? {
+        let view = contentView?.hitTest(event.locationInWindow)
+        guard let row = view as? NSScrollView ?? view?.enclosingScrollView, let names = row.documentView,
+              names.frame.width + row.contentInsets.left + row.contentInsets.right > row.frame.width + 1 else { return nil }
+        return row
+    }
+
+    /// The rest of a gesture does nothing once the panel closed or shows something else.
+    private func forgetSwipe() {
+        swipe = Swipe(distance: Tuning.swipe)
+        waiting = nil
+        isOnRow = false
     }
 
     private func takeEdge(at mouse: CGPoint) -> Bool {

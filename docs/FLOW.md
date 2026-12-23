@@ -37,7 +37,7 @@ After setup, starting the app, or opening it again while it runs, shows for abou
 While it is open, the panel stays on top of every window. It starts small, in the top right corner of the screen, where people rarely read anything. It remembers where you drag it:
 
 - **Solid** while you are only talking.
-- **Ghost** once you move the mouse or click anywhere else: almost see-through. Only the terms are left, still just readable and in exactly the same place, each on a small patch of frosted glass that blurs the text behind it. A tiny nudge of the mouse does not count.
+- **Ghost** once you move the mouse or click anywhere else: almost see-through. Only the terms are left (in the full list, the names of the glossaries), still just readable and in exactly the same place, each on a small patch of frosted glass that blurs the text behind it. A tiny nudge of the mouse does not count.
 - **Solid again** when your mouse moves over it.
 
 Drag an edge or a corner to make it your size. The edge lights up softly when you can take hold of it. The terms rearrange into as many columns as fit, and the app remembers it. “Back to Original Size” in the menu bar undoes that.
@@ -54,11 +54,11 @@ How see-through and how fast are tuned by eye in the running app.
 
 Switching must take as few clicks as possible, and the app you are dictating to keeps focus.
 
-- **One click:** the line at the top holds up to eight glossaries you used recently, with the open one marked. It fills itself. A new one comes first; one that is already there stays where it is, so nothing moves under your mouse. When there are more than fit, the line moves along with you.
-- **No click:** swipe sideways with two fingers on the panel to move one along that line. One swipe is one step, however far. The full list comes before the first.
+- **One click:** the line at the top holds up to eight glossaries you used recently, with the open one marked. It fills itself. A new one comes first; one that is already there stays where it is, so nothing moves under your mouse. When there are more than fit, the open one moves to the middle, and you scroll the line itself, with two fingers sideways or a mouse wheel, to reach the rest.
+- **No click:** swipe sideways with two fingers anywhere below that line to move one along it. (With only a few names, on the line works too.) One swipe is one step, however far. The full list comes before the first.
 - **Everything else:** the small grid icon in front opens the full list, grouped by area. Click a glossary to open it, or the icon again to go back to what you were reading.
 
-The terms move along a little with your fingers, then the next glossary slides in. In a ghost, the line and the full list fade away like everything else that is not a term.
+The terms move along a little with your fingers, then the next glossary slides in. In a ghost the line fades away. In the full list the names of the glossaries behave like terms: they stay in place, faded but still readable, while the areas fade away.
 
 ### 4. Find a glossary or a term
 

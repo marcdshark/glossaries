@@ -100,7 +100,8 @@ final class AppModel {
         switch answer {
         case .pull(let distance): pull = distance
         case .step(let step): if let next = page.moved(by: step, in: row.map(\.id)) { turn(to: next) } else { pull = 0 }
-        case .wait, .scroll, .nothing: break
+        case .scroll: pull = 0
+        case .wait, .nothing: break
         }
     }
 
