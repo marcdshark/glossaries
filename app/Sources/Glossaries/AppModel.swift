@@ -19,11 +19,14 @@ final class AppModel {
     /// The app has just started and says for a moment that it is ready.
     private(set) var isGreeting = false
     /// The panel says something instead of showing a glossary.
-    var isMessage: Bool { !isAllowed || isSettingUp || isGreeting || glossaries.isEmpty }
+    var isMessage: Bool { !isAllowed || isSettingUp || isGreeting || glossaries.isEmpty || own.step != nil }
+
+    let own = OwnMaker()
 
     var folder: URL {
         didSet {
             defaults.set(folder.path, forKey: "folder")
+            endOwn()
             watch.stop()
             watch = Self.watch(folder)
             follow(watch)
@@ -134,6 +137,36 @@ final class AppModel {
     /// The full list, and with a second click back to what you were reading.
     func toggleList() { turn(to: page == .list && !showsResults ? lastPage : .list) }
 
+    /// Says how to add to your glossaries.
+    func addOrEdit() {
+        own.offer()
+        open()
+    }
+
+    /// Copies the message for your agent. If there is no folder yet that you chose or the app made, it makes one now.
+    func makeOwn() {
+        if glossaries.isEmpty, library.folder == .missing || defaults.string(forKey: "folder") == nil {
+            guard let new = try? FreeName.makeFolder(at: .homeDirectory.appending(path: "Glossaries")) else { return own.fail() }
+            folder = new
+        }
+        own.copy(for: folder)
+    }
+
+    /// Back to your glossaries, or to the other choices.
+    func endOwn() {
+        own.end()
+        show(state.appearance)
+    }
+
+    /// Shows what your agent made: that one, or the full list when there are more.
+    private func welcomeOwn(_ made: [Glossary]) {
+        guard !made.isEmpty else { return }
+        own.end()
+        turn(to: made.count == 1 ? .glossary(made[0].id) : .list)
+        // Solid again, because you were in another app.
+        if appearance != .hidden { handle(.open) }
+    }
+
     func toggleSearch() { handle(isSearching ? .searchEnded : .searchBegan) }
 
     /// Gives the keyboard back to the app you were in.
@@ -237,6 +270,7 @@ final class AppModel {
         listener?.stop()
         listener = nil
         isAllowed = false
+        own.end()
         isSettingUp = true
         state = newState()
         handle(.open)
@@ -266,6 +300,7 @@ final class AppModel {
     /// Files changed, or you chose another folder. You stay where you are, unless that is gone.
     private func changed(to new: Library, _ finder: Finder, renamed: [String: String] = [:]) {
         let isFirst = library.folder == .unread
+        let made = own.expects ? new.glossaries.filter { glossary($0.id) != $0 } : []
         library = new
         if !renamed.isEmpty { recents.follow(renamed) }
         let next = page.after(renamed: renamed, in: glossaries, backTo: isAway ? recents.last : nil)
@@ -280,6 +315,7 @@ final class AppModel {
         find()
         selected = results.place(of: result) ?? max(0, min(place, results.count - 1))
 
+        welcomeOwn(made)
         // A message has no place for search.
         if isMessage { endSearch() }
         show(state.appearance)
@@ -299,7 +335,10 @@ final class AppModel {
     }
 
     private func handle(_ event: PanelState.Event) {
+        let wasDictating = state.isDictating
         state.handle(event)
+        // You want your notes now, not how to make more.
+        if state.isDictating, !wasDictating, !glossaries.isEmpty { own.end() }
         // Before anything else, so the keyboard is back before you say a word.
         if isSearching != state.isSearching {
             isSearching = state.isSearching
@@ -325,6 +364,7 @@ final class AppModel {
     private func show(_ new: PanelState.Appearance) {
         guard new != .hidden || appearance != .hidden else { return }
         if appearance == .hidden {
+            own.opened(isWaiting: isAllowed && glossaries.isEmpty)
             turn(to: lastPage)
             lookAgain()
         }
@@ -335,6 +375,7 @@ final class AppModel {
         guard new != appearance else { return }
         let isOpening = appearance == .hidden
         appearance = new
+        if new == .hidden { own.closed() }
         listener?.followsMouse = new != .hidden
         if isOpening {
             mouse = NSEvent.mouseLocation

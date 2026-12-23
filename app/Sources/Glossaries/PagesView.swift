@@ -236,6 +236,9 @@ private struct ListView: View {
                         }
                     }
                 }
+                NameButton(isOpen: false, action: model.addOrEdit) { Text(Words.addOrEdit).font(.system(size: 12)) }
+                    .padding(.leading, -NameButton<Text>.side)
+                    .opacity(look.quiet)
             }
             .font(.system(size: 14, weight: .medium))
             // Also while it is empty. Otherwise the first names spread out from the middle.
@@ -263,7 +266,7 @@ private struct ListView: View {
 }
 
 /// A name you can click: quiet, brighter under the mouse, marked when it is the open one.
-private struct NameButton<Label: View>: View {
+struct NameButton<Label: View>: View {
     static var side: Double { 8 }
     let isOpen: Bool
     /// How bright it is when nothing is going on.

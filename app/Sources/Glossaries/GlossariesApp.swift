@@ -21,6 +21,7 @@ struct GlossariesApp: App {
                 Text(Words.press).tag(PanelState.Mode.press)
                 Text(Words.hold).tag(PanelState.Mode.hold)
             }
+            Button(Words.addOrEdit, action: model.addOrEdit).disabled(model.library.folder == .unread)
             Button(Words.chooseFolder, action: delegate.chooseFolder)
             Button(Words.startingSize, action: model.backToStartingSize).disabled(model.ownSize == OwnSize())
             Divider()
