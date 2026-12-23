@@ -4,9 +4,10 @@ import SwiftUI
 
 /// The floating window. It never becomes key, so the keyboard stays with the app you are in.
 final class Panel: NSPanel {
-    private static let size = NSSize(width: 480, height: 760)
     private static let margin: CGFloat = 16
 
+    private let model: AppModel
+    private var size = Tuning.size
     private var isShown = false
     private var removal: Task<Void, Never>?
     /// Where you hold the panel while you drag it, seen from its bottom left corner.
@@ -19,8 +20,9 @@ final class Panel: NSPanel {
     }
 
     init(model: AppModel) {
+        self.model = model
         super.init(
-            contentRect: NSRect(origin: .zero, size: Self.size),
+            contentRect: NSRect(origin: .zero, size: Tuning.size),
             styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: true)
         level = .statusBar
         collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
@@ -41,13 +43,18 @@ final class Panel: NSPanel {
 
     /// Only the window. The view itself takes shape and dissolves.
     func setShown(_ shown: Bool) {
+        let newSize = model.isMessage ? Tuning.messageSize : Tuning.size
+        if shown, !isVisible || newSize != size {
+            if grip != nil { endDrag() }
+            size = newSize
+            putInPlace()
+        }
         guard shown != isShown else { return }
         isShown = shown
         // While it dissolves, clicks already go to what is behind it.
         ignoresMouseEvents = !shown
         removal?.cancel()
         if shown {
-            if !isVisible { putInPlace() }
             orderFrontRegardless()
         } else {
             if grip != nil { endDrag() }
@@ -62,9 +69,11 @@ final class Panel: NSPanel {
         guard let current = NSScreen.main?.visibleFrame else { return }
         setFrame(
             PanelPlace.frame(
-                size: Self.size, corner: corner, screens: NSScreen.screens.map(\.visibleFrame),
+                size: size, corner: corner, screens: NSScreen.screens.map(\.visibleFrame),
                 current: current, margin: Self.margin),
             display: true)
+        // Takes its new size at once. Otherwise the view would grow into it while it takes shape.
+        contentView?.layoutSubtreeIfNeeded()
     }
 
     @objc private func screensChanged() {

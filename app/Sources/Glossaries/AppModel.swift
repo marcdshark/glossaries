@@ -15,6 +15,11 @@ final class AppModel {
     /// From the moment the permission is missing until the first dictation. Saved, because macOS restarts the app in between.
     private(set) var isSettingUp: Bool { didSet { defaults.set(isSettingUp, forKey: "isSettingUp") } }
 
+    /// The app has just started and says for a moment that it is ready.
+    private(set) var isGreeting = false
+    /// The panel says something instead of showing a glossary.
+    var isMessage: Bool { !isAllowed || isSettingUp || isGreeting }
+
     var folder: URL { didSet { defaults.set(folder.path, forKey: "folder"); readFolder() } }
     var glossaryID: String { didSet { defaults.set(glossaryID, forKey: "glossary") } }
     var keyCode: UInt16 { didSet { defaults.set(Int(keyCode), forKey: "keyCode"); resetState() } }
@@ -54,16 +59,18 @@ final class AppModel {
     }
 
     /// Starts listening, or shows why it cannot and keeps trying until the permission is there.
-    /// While setting up, the panel stays open to say what to do next.
+    /// While setting up, the panel stays open to say what to do next. After that it only says it is ready.
     private func listen() async {
         startListening()
         if !isAllowed { isSettingUp = true }
-        if isSettingUp { handle(.open) }
+        handle(isSettingUp ? .open : .greet)
         while !isAllowed {
             try? await Task.sleep(for: .seconds(1))
             startListening()
         }
         listener?.followsMouse = appearance != .hidden
+        try? await Task.sleep(for: Tuning.greeting)
+        handle(.greeted)
     }
 
     private func startListening() {
@@ -90,6 +97,8 @@ final class AppModel {
     private func handle(_ event: PanelState.Event) {
         state.handle(event)
         if state.isDictating, isAllowed, isSettingUp { isSettingUp = false }
+        // The words stay while it dissolves.
+        if state.appearance != .hidden, isGreeting != state.isGreeting { isGreeting = state.isGreeting }
         show(state.appearance)
 
         if !state.isWaitingForHold {
@@ -104,10 +113,11 @@ final class AppModel {
     }
 
     private func show(_ new: PanelState.Appearance) {
-        guard new != appearance else { return }
-        let isOpening = appearance == .hidden
+        guard new != .hidden || appearance != .hidden else { return }
         // The window comes first, so the view is there to be seen changing.
         panel.setShown(new != .hidden)
+        guard new != appearance else { return }
+        let isOpening = appearance == .hidden
         appearance = new
         listener?.followsMouse = new != .hidden
         if isOpening {

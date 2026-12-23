@@ -1,8 +1,28 @@
 import SwiftUI
 
-/// How the panel feels: when it turns into a ghost, how see-through a ghost is, and how it comes and goes.
+/// How the panel feels: how big it is, when it turns into a ghost, how see-through a ghost is, and how it comes and goes.
 /// Change a number, build and look.
 enum Tuning {
+    // MARK: How big, in points
+
+    /// Terms next to each other. The panel is as wide as this needs; on a small screen there are fewer.
+    static let columns = 4
+    /// The width of one term with its explanation.
+    static let block = 240.0
+    /// Between two blocks, sideways and down.
+    static let gap = CGSize(width: 28, height: 16)
+    /// Between the blocks and the edge of the panel.
+    static let edge = 24.0
+    static let height = 820.0
+    static var size: CGSize {
+        CGSize(width: Double(columns) * (block + gap.width) - gap.width + 2 * edge, height: height)
+    }
+    /// For a message instead of a glossary.
+    static let messageSize = CGSize(width: 440, height: 260)
+
+    /// How long the panel says it is ready after the app starts.
+    static let greeting: Duration = .seconds(3)
+
     // MARK: When it turns into a ghost
 
     /// How far the mouse may move, in points, before it counts as moving.
@@ -13,7 +33,7 @@ enum Tuning {
     // MARK: How it looks. 1 is fully there, 0 is gone.
 
     static let solid = Look(terms: 1, quiet: 1, halo: 0, shade: 0.6, glass: 1)
-    static let ghost = Look(terms: 0.72, quiet: 0.4, halo: 0.65, shade: 0, glass: 0.2)
+    static let ghost = Look(terms: 0.72, quiet: 0, halo: 0.65, shade: 0, glass: 0.2)
     /// Instead of both, when Reduce Transparency is on in System Settings.
     static let opaque = Look(terms: 1, quiet: 1, halo: 0, shade: 1, glass: 0)
     /// What it takes shape from, and dissolves into.

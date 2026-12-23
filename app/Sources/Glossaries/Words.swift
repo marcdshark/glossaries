@@ -23,14 +23,21 @@ enum Words {
 
     static let readyTitle = "You’re all set"
     static func ready(_ keyCode: UInt16, _ mode: PanelState.Mode) -> String {
-        let name = keys.first { $0.code == keyCode }?.name ?? "your dictation key"
+        let name = keyName(keyCode)
         return switch mode {
         case .press: "Press \(name) and start talking. Your notes will be right here. Press it again and they’re gone."
         case .hold: "Hold \(name) and start talking. Your notes will be right here. Let go and they’re gone."
         }
     }
 
+    static let greetingTitle = "Your notes are ready"
+    static func greeting(_ keyCode: UInt16, _ mode: PanelState.Mode) -> String {
+        "\(mode == .press ? "Press" : "Hold") \(keyName(keyCode)) and start talking."
+    }
+
     static func noGlossaries(in folder: String) -> String { "There are no glossaries in \(folder)." }
+
+    private static func keyName(_ code: UInt16) -> String { keys.first { $0.code == code }?.name ?? "your dictation key" }
 
     static let keys: [(code: UInt16, name: String)] = [
         (63, "Fn (🌐)"),

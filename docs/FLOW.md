@@ -26,6 +26,8 @@ The test for every decision: can you find the right word in about a second, mid-
 3. **Allow the permission.** One macOS permission, with one sentence on why. macOS then quits and reopens the app; the window comes back by itself and goes on with step 4.
 4. **Try it.** "Start dictating and say something." The panel appears, and setup is done.
 
+After setup, starting the app shows for about three seconds that it is ready and which key to press. Then that dissolves. Pressing the key works during it too.
+
 ### 2. Dictate (almost all use)
 
 1. Press your dictation key. The panel appears like a ghost on the glossary you had open last. The first time, it opens on the full list.
@@ -35,14 +37,14 @@ The test for every decision: can you find the right word in about a second, mid-
 While it is open, the panel stays on top of every window. It starts on the right side of the screen, and remembers where you drag it:
 
 - **Solid** while you are only talking.
-- **Ghost** once you move the mouse or click anywhere else: almost see-through, still just readable. A tiny nudge of the mouse does not count.
+- **Ghost** once you move the mouse or click anywhere else: almost see-through. Only the terms are left, still just readable and in exactly the same place. A tiny nudge of the mouse does not count.
 - **Solid again** when your mouse moves over it.
 
 It also comes and goes like a ghost: it takes shape out of nothing and dissolves again, instead of a plain fade. This never delays reading: the terms are readable almost at once.
 
 How see-through and how fast are tuned by eye in the running app.
 
-**What a glossary looks like:** every term with its explanation, always visible. Terms are large and bold, explanations small and quiet, so the eye runs down the terms and reads an explanation only when unsure. The panel is wide rather than tall: terms sit in a grid, each in its own block a bit wider than it is high, about three next to each other. Most glossaries (about 38 terms) should fit with little or no scrolling, without making the text smaller. The file's order is kept, row by row, because the most used terms come first.
+**What a glossary looks like:** every term with its explanation, without clicking. Terms are large and bold, explanations small and quiet, so the eye runs down the terms and reads an explanation only when unsure. The panel is wide rather than tall: terms sit in a grid, each in its own block, four next to each other and fewer on a small screen. Most glossaries (about 38 terms) should fit with little or no scrolling, without making the text smaller. The file's order is kept, row by row, because the most used terms come first.
 
 **If dictation ends without the key,** the panel stays open. The key always switches the panel on or off, and a small × closes it, so one click puts it back in step.
 

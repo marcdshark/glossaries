@@ -400,3 +400,63 @@ extension PanelState {
         #expect(panel.appearance == .hidden)
     }
 }
+
+/// Starting the app shows for a moment that it is ready.
+@Suite struct Greeting {
+    private func greeting(_ mode: PanelState.Mode = .press) -> PanelState {
+        var panel = PanelState(key: DictationKey(code: fn), mode: mode)
+        panel.handle(.greet)
+        return panel
+    }
+
+    @Test func showsForAMomentThenGoes() {
+        var panel = greeting()
+        #expect(panel.isGreeting)
+        #expect(panel.appearance == .solid)
+        panel.handle(.greeted)
+        #expect(!panel.isGreeting)
+        #expect(panel.appearance == .hidden)
+    }
+
+    @Test func neverTurnsIntoAGhost() {
+        var panel = greeting()
+        panel.handle(.clicked)
+        panel.handle(.mouseMoved(distance: 500, closer: 0))
+        #expect(panel.appearance == .solid)
+    }
+
+    @Test func pressingTheKeyShowsTheGlossaryAndItStays() {
+        var panel = greeting()
+        panel.tap(fn)
+        #expect(!panel.isGreeting)
+        panel.handle(.greeted)
+        #expect(panel.appearance == .solid)
+        panel.tap(fn)
+        #expect(panel.appearance == .hidden)
+    }
+
+    @Test func holdingTheKeyShowsTheGlossaryUntilYouLetGo() {
+        var panel = greeting(.hold)
+        panel.down(fn)
+        panel.handle(.heldLongEnough)
+        panel.handle(.greeted)
+        #expect(panel.appearance == .solid)
+        panel.handle(.keyUp(fn))
+        #expect(panel.appearance == .hidden)
+    }
+
+    @Test func openingByHandReplacesIt() {
+        var panel = greeting()
+        panel.handle(.open)
+        panel.handle(.greeted)
+        #expect(panel.appearance == .solid)
+    }
+
+    @Test func closedEarlyTheNextPressOpensAsUsual() {
+        var panel = greeting()
+        panel.handle(.close)
+        panel.tap(fn)
+        panel.handle(.greeted)
+        #expect(panel.appearance == .solid)
+    }
+}

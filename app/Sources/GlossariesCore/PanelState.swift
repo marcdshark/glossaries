@@ -61,6 +61,10 @@ public struct PanelState {
         /// Opened by hand, not by dictating.
         case open
         case close
+        /// The app has started: say for a moment that it is ready.
+        case greet
+        /// The caller sends this when that moment is over.
+        case greeted
     }
 
     public enum Appearance { case hidden, ghost, solid }
@@ -72,6 +76,7 @@ public struct PanelState {
 
     private var isOpen = false
     private var isGhost = false
+    public private(set) var isGreeting = false
     public private(set) var isMouseOver = false
     /// The last click began on the panel, so a drag moves the panel itself.
     private var isHeld = false
@@ -87,7 +92,7 @@ public struct PanelState {
         self.nudge = nudge
     }
 
-    public var appearance: Appearance { !isOpen ? .hidden : isGhost && !isMouseOver ? .ghost : .solid }
+    public var appearance: Appearance { !isOpen ? .hidden : isGhost && !isMouseOver && !isGreeting ? .ghost : .solid }
     public var isWaitingForHold: Bool { mode == .hold && isAlone }
 
     public mutating func handle(_ event: Event) {
@@ -141,6 +146,11 @@ public struct PanelState {
         case .close:
             setOpen(false)
             isDictating = false
+        case .greet:
+            setOpen(true)
+            isGreeting = true
+        case .greeted:
+            if isGreeting { setOpen(false) }
         }
     }
 
@@ -154,6 +164,7 @@ public struct PanelState {
         if !isOpen { isMouseOver = false }
         isOpen = open
         isGhost = false
+        isGreeting = false
         moved = (0, 0)
     }
 
