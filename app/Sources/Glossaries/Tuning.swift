@@ -29,9 +29,6 @@ enum Tuning {
     static let swipe = 60.0
     /// How much the terms move along with your fingers. 0 is not at all.
     static let give = 0.3
-    /// How far the next glossary slides in, in points, and how long that takes, in seconds.
-    static let slide = 32.0
-    static let switching = 0.22
 
     // MARK: Search
 
@@ -65,25 +62,35 @@ enum Tuning {
     /// Instead of both, when Reduce Transparency is on in System Settings.
     static let opaque = Look(terms: 1, quiet: 1, frost: 0, shade: 1, glass: 0)
     /// What it takes shape from, and dissolves into.
-    static let hidden = Look(terms: 0, quiet: 0, frost: 0, shade: 0, glass: 0, mist: 1)
+    static let hidden = Look(terms: 1, quiet: 0, frost: 0, shade: 0, glass: 0, mist: 1)
 
     /// The frosted glass behind each term in a ghost: how soft its edge is, and how far it reaches past the word, in points.
     static let frostEdge = 9.0
     static let frostReach = CGSize(width: 18, height: 12)
     /// The same for the names in the full list, which stand closer together.
     static let nameFrostReach = CGSize(width: 14, height: 9)
-    /// The most a hidden panel is blurred, softened at the edge and lifted, in points.
-    static let blur = 12.0
+
+    // MARK: How everything moves: it takes shape out of a soft blur, and dissolves back into it
+
+    /// The whole panel.
+    static let panel = Motion(blur: 12, drift: 14, words: 0.12, shape: 0.35, leave: 0.4)
+    /// Everything that changes inside it: the same motion, half as far and quicker.
+    static let part = Motion(blur: 6, drift: 7, words: 0.12, shape: 0.18, leave: 0.16)
+    /// The edge of the glass is as soft as this while it has no shape, in points.
     static let softEdge = 70.0
-    static let drift = 14.0
-
-    // MARK: How fast, in seconds
-
-    /// Solid, from nothing or from a ghost: the words come first, the glass takes shape around them.
-    static let solidWords = 0.12
-    static let solidGlass = 0.35
+    /// How long the panel takes to turn into a ghost, in seconds.
     static let turnGhost = 0.45
-    static let dissolve = 0.4
+}
+
+/// How something comes and goes. Distances in points, times in seconds.
+struct Motion {
+    /// How far away it starts, and ends: this blurred and this much out of place.
+    let blur: Double
+    let drift: Double
+    /// Words come first, so you can read them almost at once. What is around them takes shape after that.
+    let words: Double
+    let shape: Double
+    let leave: Double
 }
 
 struct Look: Equatable {

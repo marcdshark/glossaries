@@ -43,6 +43,9 @@ final class AppModel {
     /// The edge under the mouse, or the one you hold.
     private(set) var edge: PanelEdge?
 
+    /// How big the glossary is when the window is bigger, while a larger message dissolves next to it.
+    var room: CGSize?
+
     /// The full list, or one glossary.
     private(set) var page = Page.list
     /// Counts the pages you went to. A glossary that is renamed while you read it is still the same visit.

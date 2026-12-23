@@ -5,6 +5,8 @@ import GlossariesCore
 /// It does not make the app active, so your own app stays in front and its windows stay where they are.
 /// A window gives the keyboard back by closing. That is why this is not part of the panel, which stays open.
 final class SearchField: NSPanel, NSTextFieldDelegate {
+    /// How far a text field keeps its text from the side.
+    static let inset = 2.0
     private let model: AppModel
     private let field = NSTextField()
     /// The Return or Esc you still hold, and what it does once you let go.
@@ -26,7 +28,6 @@ final class SearchField: NSPanel, NSTextFieldDelegate {
         field.usesSingleLineMode = true
         field.cell?.isScrollable = true
         field.font = .systemFont(ofSize: 13, weight: .medium)
-        field.placeholderString = Words.searchHint
         field.setAccessibilityLabel(Words.search)
         field.delegate = self
         contentView = field
@@ -47,11 +48,11 @@ final class SearchField: NSPanel, NSTextFieldDelegate {
         makeFirstResponder(field)
         // Off: replacing text, correcting spelling, smart quotes and dashes. What you type is what it looks for.
         (field.currentEditor() as? NSTextView)?.enabledTextCheckingTypes = 0
-        // Shows as the names below it leave. It takes what you type from the start.
+        // The cursor shows as the names below it leave. It takes what you type from the start.
         alphaValue = 0
         NSAnimationContext.runAnimationGroup {
-            $0.duration = Tuning.switching
-            $0.timingFunction = CAMediaTimingFunction(name: .easeIn)
+            $0.duration = Tuning.part.words
+            $0.timingFunction = CAMediaTimingFunction(name: .easeOut)
             animator().alphaValue = 1
         }
     }

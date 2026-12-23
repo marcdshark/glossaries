@@ -42,7 +42,7 @@ While it is open, the panel stays on top of every window. It starts small, in th
 
 Drag an edge or a corner to make it your size. The edge lights up softly when you can take hold of it. The terms rearrange into as many columns as fit, and the app remembers it. “Back to Original Size” in the menu bar undoes that.
 
-It also comes and goes like a ghost: it takes shape out of nothing and dissolves again, instead of a plain fade. This never delays reading: the terms are readable almost at once.
+It also comes and goes like a ghost, and so does everything that changes inside it: see [How everything moves](#how-everything-moves).
 
 How see-through and how fast are tuned by eye in the running app.
 
@@ -58,7 +58,7 @@ Switching must take as few clicks as possible, and the app you are dictating to 
 - **No click:** swipe sideways with two fingers anywhere below that line to move one along it. (With only a few names, on the line works too.) One swipe is one step, however far. The full list comes before the first.
 - **Everything else:** the small grid icon in front opens the full list, grouped by area. Click a glossary to open it, or the icon again to go back to what you were reading.
 
-The terms move along a little with your fingers, then the next glossary slides in. In a ghost the line fades away. In the full list the names of the glossaries behave like terms: they stay in place, faded but still readable, while the areas fade away.
+The terms move along a little with your fingers, then they dissolve and the next glossary takes shape. In a ghost the line fades away. In the full list the names of the glossaries behave like terms: they stay in place, faded but still readable, while the areas fade away.
 
 ### 4. Find a glossary or a term
 
@@ -113,6 +113,17 @@ It listens for the key you chose in setup. It works with any dictation app and n
 ## Look
 
 Liquid Glass where macOS has it (26 and later). Older versions, back to macOS 14, get the standard macOS blur, with the same layout and behavior.
+
+## How everything moves
+
+Like the ghost. Things take shape out of a soft blur, a little out of place, and dissolve back into it. Nothing pops, slides across or fades by itself.
+
+- **One motion for everything:** the panel, search, results, the full list, another glossary, a term that changes, a message. Small changes inside the panel are quicker and lighter than the panel itself.
+- **What belongs together goes together,** the scroll bar too.
+- **It never makes you wait.** Words come first and can be read almost at once. Results change with every letter without any motion. Turning around halfway is smooth.
+- **Reduce Motion** gives a plain fade.
+
+Anything new in the panel moves this way too. The values are in one place, `Tuning.swift`.
 
 ## Changed from issue #1
 

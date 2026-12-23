@@ -20,8 +20,9 @@ struct Ghostly: ViewModifier {
         let mist = reduceMotion ? 0 : look.mist
         content
             .environment(\.look, look)
-            .blur(radius: mist * Tuning.blur)
-            .animation(animation(solid: Tuning.solidWords), value: appearance)
+            // All of it at once. A part that does not know about ghosts, such as a scroll bar, would stay behind.
+            .modifier(Mist(amount: look.mist, motion: Tuning.panel, drift: .zero))
+            .animation(animation(solid: Tuning.panel.words), value: appearance)
             .background {
                 ZStack {
                     glass.opacity(look.glass)
@@ -29,8 +30,8 @@ struct Ghostly: ViewModifier {
                 }
                 .mask { shape.padding(mist * Tuning.softEdge).blur(radius: mist * Tuning.softEdge / 2) }
             }
-            .offset(y: -mist * Tuning.drift)
-            .animation(animation(solid: Tuning.solidGlass), value: appearance)
+            .modifier(Drift(y: -mist * Tuning.panel.drift))
+            .animation(animation(solid: Tuning.panel.shape), value: appearance)
     }
 
     private var background: Color { Color(nsColor: .windowBackgroundColor) }
@@ -54,11 +55,80 @@ struct Ghostly: ViewModifier {
 
     private func animation(solid: Double) -> Animation {
         switch appearance {
-        case .hidden: .smooth(duration: Tuning.dissolve)
+        case .hidden: .smooth(duration: Tuning.panel.leave)
         case .ghost: .smooth(duration: Tuning.turnGhost)
         case .solid: .smooth(duration: solid)
         }
     }
+}
+
+/// How everything moves. 1 is a shapeless cloud, 0 is sharp and in place.
+struct Mist: ViewModifier {
+    let amount: Double
+    var motion = Tuning.part
+    /// Which way it is out of place. Up, unless it comes from a side.
+    var drift = CGVector(dx: 0, dy: -1)
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    func body(content: Content) -> some View {
+        let far = reduceMotion ? 0 : amount
+        content
+            .blur(radius: far * motion.blur)
+            .opacity(1 - amount)
+            .modifier(Drift(x: far * motion.drift * drift.dx, y: far * motion.drift * drift.dy))
+    }
+}
+
+/// An offset that moves with every frame. A plain one jumps to its end when what it moves is also blurred.
+private struct Drift: ViewModifier, Animatable {
+    nonisolated var x = 0.0
+    nonisolated var y = 0.0
+    nonisolated var animatableData: AnimatablePair<Double, Double> {
+        get { AnimatablePair(x, y) }
+        set { (x, y) = (newValue.first, newValue.second) }
+    }
+
+    func body(content: Content) -> some View { content.offset(x: settled(x), y: settled(y)) }
+
+    /// The last bit takes long and is too small to see, but macOS would keep the words a whole pixel off all that time.
+    private func settled(_ distance: Double) -> Double { abs(distance) < 0.5 ? 0 : distance }
+}
+
+extension View {
+    /// For what stays in the view while you do not see it. It can wait a moment before it comes.
+    func dissolved(_ isGone: Bool, drift: CGVector = CGVector(dx: 0, dy: -1), wait: Double = 0) -> some View {
+        modifier(Mist(amount: isGone ? 1 : 0, drift: drift))
+            .animation(isGone ? .leave : .words.delay(wait), value: isGone)
+            .allowsHitTesting(!isGone)
+            .accessibilityHidden(isGone)
+    }
+}
+
+/// For what comes and goes.
+struct Dissolve: Transition {
+    var drift = CGVector(dx: 0, dy: -1)
+    var wait = 0.0
+
+    func body(content: Content, phase: TransitionPhase) -> some View {
+        // From one side in, and out on the other.
+        let way = phase == .didDisappear ? -drift.dx : drift.dx
+        content.dissolved(!phase.isIdentity, drift: CGVector(dx: way, dy: drift.dy), wait: wait)
+    }
+}
+
+extension AnyTransition {
+    static var mist: AnyTransition { mist() }
+
+    static func mist(_ drift: CGVector = CGVector(dx: 0, dy: -1), wait: Double = 0) -> AnyTransition {
+        let dissolve = AnyTransition(Dissolve(drift: drift, wait: wait))
+        return .asymmetric(insertion: dissolve.animation(.words.delay(wait)), removal: dissolve.animation(.leave))
+    }
+}
+
+extension Animation {
+    static let words = smooth(duration: Tuning.part.words)
+    static let shape = smooth(duration: Tuning.part.shape)
+    static let leave = smooth(duration: Tuning.part.leave)
 }
 
 /// Frosted glass with a soft edge. Blurs what is behind the window, also before macOS 26.
@@ -90,6 +160,30 @@ struct Frost: NSViewRepresentable {
         image.resizingMode = .stretch
         return image
     }()
+}
+
+/// Fades the scroll bar of what it is on. That is macOS's own and lies next to what scrolls, so nothing else in there does.
+struct ScrollBarFade: ViewModifier, Animatable {
+    nonisolated var opacity: Double
+    nonisolated var animatableData: Double {
+        get { opacity }
+        set { opacity = newValue }
+    }
+
+    func body(content: Content) -> some View { content.background { Reach(opacity: opacity) } }
+
+    private struct Reach: NSViewRepresentable {
+        let opacity: Double
+
+        func makeNSView(context: Context) -> Inside { Inside() }
+        func updateNSView(_ view: Inside, context: Context) { view.opacity = opacity }
+    }
+
+    private final class Inside: NSView {
+        var opacity = 1.0 { didSet { fade() } }
+        override func viewDidMoveToWindow() { fade() }
+        private func fade() { enclosingScrollView?.verticalScroller?.alphaValue = opacity }
+    }
 }
 
 private struct Blur: NSViewRepresentable {

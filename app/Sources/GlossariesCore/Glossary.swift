@@ -1,6 +1,6 @@
 import Foundation
 
-public struct Term: Equatable, Sendable {
+public struct Term: Hashable, Sendable {
     public let name: String
     public let explanation: String
 }

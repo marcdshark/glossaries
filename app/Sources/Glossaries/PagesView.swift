@@ -4,21 +4,14 @@ import SwiftUI
 /// The line with the recent glossaries and search, with below it the full list, one glossary, or what search found.
 struct PagesView: View {
     let model: AppModel
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         VStack(spacing: 0) {
             TopLine(model: model)
             ZStack {
                 // Stays where you scrolled to, for when you close search without picking anything.
-                page
-                    .animation(model.showsResults ? .leave : .arrive) { $0.opacity(model.showsResults ? 0 : 1) }
-                    .allowsHitTesting(!model.showsResults)
-                    .accessibilityHidden(model.showsResults)
-                if model.showsResults {
-                    ResultsView(model: model)
-                        .transition(.asymmetric(insertion: .opacity.animation(.arrive), removal: .opacity.animation(.leave)))
-                }
+                page.dissolved(model.showsResults)
+                if model.showsResults { ResultsView(model: model).transition(.mist) }
             }
         }
     }
@@ -26,30 +19,36 @@ struct PagesView: View {
     private var page: some View {
         ZStack {
             switch model.page {
-            case .list: ListView(model: model).transition(turn)
+            case .list: pulled(ListView(model: model)).transition(turn)
             case .glossary(let id):
                 if let glossary = model.glossary(id) {
-                    GlossaryView(glossary: glossary, picked: model.picked?.glossary.id == id ? model.picked?.term : nil)
+                    pulled(GlossaryView(glossary: glossary, picked: model.picked?.glossary.id == id ? model.picked?.term : nil))
                         .id(model.visit).transition(turn)
                 }
             }
         }
-        .offset(x: reduceMotion ? 0 : model.pull * Tuning.give)
-        .animation(.smooth(duration: Tuning.switching), value: model.page)
-        .animation(.smooth(duration: Tuning.switching), value: model.pull)
     }
 
-    private var turn: AnyTransition {
-        .asymmetric(
-            insertion: .opacity.animation(.arrive).combined(with: .offset(x: reduceMotion ? 0 : model.side * Tuning.slide)),
-            removal: .opacity.animation(.leave))
+    /// Moves along with your fingers, and already dissolves a little. The page that leaves goes on from there.
+    private func pulled(_ page: some View) -> some View {
+        page
+            .modifier(Pull(distance: model.pull))
+            .animation(model.pull == 0 ? .shape : nil, value: model.pull)
     }
+
+    /// From the side where it stands in the row.
+    private var turn: AnyTransition { .mist(CGVector(dx: model.side, dy: 0)) }
 }
 
-extension Animation {
-    /// What was there is nearly gone before the next arrives, so two texts never lie on top of each other.
-    fileprivate static let leave = easeOut(duration: Tuning.switching / 4)
-    fileprivate static let arrive = easeOut(duration: Tuning.switching / 2).delay(Tuning.switching / 6)
+private struct Pull: ViewModifier {
+    let distance: Double
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    func body(content: Content) -> some View {
+        content
+            .offset(x: reduceMotion ? 0 : distance * Tuning.give)
+            .modifier(Mist(amount: min(abs(distance) / Tuning.swipe, 1) * Tuning.give, drift: .zero))
+    }
 }
 
 /// The full list, search and the recent glossaries. The open one is marked, and in the middle when there are more than fit.
@@ -74,20 +73,30 @@ struct TopLine: View {
                     Image(systemName: "magnifyingglass").frame(width: Self.icon).accessibilityLabel(Words.search)
                 }
                 names
-                    .animation(model.isSearching ? .leave : .arrive) { $0.opacity(model.isSearching ? 0 : 1) }
-                    .allowsHitTesting(!model.isSearching)
-                    .accessibilityHidden(model.isSearching)
+                    .dissolved(model.isSearching)
+                    .overlay(alignment: .leading) { typed.dissolved(!model.isSearching) }
             }
-            // The text you type lies over this, in a window of its own.
             .background {
                 Capsule().fill(.primary.opacity(model.isSearching ? 0.12 : 0)).frame(height: 24)
-                    .animation(.smooth(duration: Tuning.switching), value: model.isSearching)
+                    .animation(model.isSearching ? .shape : .leave, value: model.isSearching)
             }
         }
         .font(.system(size: 13, weight: .medium))
         .frame(height: Self.height)
         .padding(Self.insets)
         .opacity(look.quiet)
+    }
+
+    /// What to type, and what you typed as it dissolves. In between, the text lies over this in a window of its own.
+    private var typed: some View {
+        Text(model.query.isEmpty ? Words.searchHint : model.query)
+            .foregroundStyle(model.query.isEmpty ? .secondary : .primary)
+            .lineLimit(1)
+            .truncationMode(.head)
+            .opacity(model.isSearching && !model.query.isEmpty ? 0 : 1)
+            // At once, in the moment that window goes. What dissolves is all of this.
+            .animation(nil, value: model.isSearching)
+            .padding(.leading, SearchField.inset)
     }
 
     /// Where the text you type goes, for a panel with this frame on the screen.
@@ -108,12 +117,14 @@ struct TopLine: View {
                         } label: {
                             Text(glossary.name).fixedSize()
                         }
+                        .transition(.mist)
                     }
                 }
+                .animation(.shape, value: model.row.map(\.id))
             }
             .contentMargins(.horizontal, Self.fade, for: .scrollContent)
             .onAppear { show(model.page, in: reader) }
-            .onChange(of: model.page) { withAnimation(.smooth(duration: Tuning.switching)) { show(model.page, in: reader) } }
+            .onChange(of: model.page) { withAnimation(.shape) { show(model.page, in: reader) } }
         }
         .mask {
             HStack(spacing: 0) {
@@ -130,8 +141,10 @@ struct TopLine: View {
 }
 
 /// What search found, best first, one line each. With where it is from on the right.
+/// It takes shape once. After that every letter changes it at once, because blurring each time would keep you from reading.
 private struct ResultsView: View {
     let model: AppModel
+    @Environment(\.look) private var look
 
     var body: some View {
         if model.results.isEmpty {
@@ -139,6 +152,7 @@ private struct ResultsView: View {
                 .font(.system(size: 14))
                 .foregroundStyle(.secondary)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .transition(.mist)
         } else {
             ScrollViewReader { reader in
                 ScrollView {
@@ -147,6 +161,7 @@ private struct ResultsView: View {
                             ResultRow(match: match, isSelected: index == model.selected) { model.pick(match) }
                         }
                     }
+                    .modifier(ScrollBarFade(opacity: look.quiet))
                 }
                 .contentMargins(.horizontal, Tuning.edge - ResultRow.side, for: .scrollContent)
                 .contentMargins(.top, SoftEnds.top, for: .scrollContent)
@@ -155,6 +170,7 @@ private struct ResultsView: View {
                 .onChange(of: model.query) { if let first = model.results.first { reader.scrollTo(first.id, anchor: .top) } }
                 .onChange(of: model.selected) { if let match = model.selectedResult { reader.scrollTo(match.id) } }
             }
+            .transition(.mist)
         }
     }
 }
@@ -206,22 +222,31 @@ private struct ListView: View {
                             .frame(width: 84, height: 24, alignment: .leading)
                             .opacity(look.quiet)
                         LazyVGrid(columns: [GridItem(.adaptive(minimum: 176), spacing: 0, alignment: .leading)], spacing: 0) {
-                            ForEach(model.glossaries.filter { $0.area == area }) { glossary in
-                                NameButton(isOpen: .glossary(glossary.id) == model.lastPage, rest: 0.85) {
-                                    model.turn(to: .glossary(glossary.id))
-                                } label: {
-                                    Text(glossary.name).lineLimit(1).minimumScaleFactor(0.8)
-                                        .modifier(StaysInGhost(reach: Tuning.nameFrostReach))
-                                }
+                            // By place, so names that move dissolve here and take shape there, instead of flying across.
+                            ForEach(Array(model.glossaries.filter { $0.area == area }.enumerated()), id: \.offset) { _, glossary in
+                                ZStack { name(of: glossary).id(glossary.id).transition(.mist) }.transition(.mist)
                             }
                         }
                     }
                 }
             }
             .font(.system(size: 14, weight: .medium))
+            // Also while it is empty. Otherwise the first names spread out from the middle.
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .animation(.shape, value: model.glossaries.map(\.id))
             .padding(EdgeInsets(top: SoftEnds.top, leading: Tuning.edge, bottom: Tuning.edge, trailing: Tuning.edge))
+            .modifier(ScrollBarFade(opacity: look.quiet))
         }
         .modifier(SoftEnds())
+    }
+
+    private func name(of glossary: Glossary) -> some View {
+        NameButton(isOpen: .glossary(glossary.id) == model.lastPage, rest: 0.85) {
+            model.turn(to: .glossary(glossary.id))
+        } label: {
+            Text(glossary.name).lineLimit(1).minimumScaleFactor(0.8)
+                .modifier(StaysInGhost(reach: Tuning.nameFrostReach))
+        }
     }
 
     /// In the order of the folder.
@@ -247,6 +272,7 @@ private struct NameButton<Label: View>: View {
             .padding(.horizontal, Self.side)
             .frame(height: 24)
             .background(.primary.opacity((isOpen ? 0.12 : isHovered ? 0.06 : 0) * look.quiet), in: .capsule)
+            .animation(isOpen ? .shape : .leave, value: isOpen)
             .contentShape(.rect)
             // Not a real button, which would keep you from dragging the panel by it.
             .onTapGesture(perform: action)

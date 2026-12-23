@@ -6,7 +6,23 @@ struct PanelView: View {
     let onDrag: (_ isDone: Bool) -> Void
 
     var body: some View {
-        content
+        // Two panels in one window, so a message dissolves while the glossary takes shape in its own size.
+        ZStack(alignment: .topTrailing) {
+            sheet(isOpen: !model.isMessage) { PagesView(model: model) }
+                .frame(maxWidth: model.room?.width ?? .infinity, maxHeight: model.room?.height ?? .infinity)
+            sheet(isOpen: model.isMessage) { message }
+                .frame(width: Tuning.messageSize.width, height: Tuning.messageSize.height)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
+        .gesture(
+            // An unsteady click is still a click.
+            DragGesture(minimumDistance: 6, coordinateSpace: .global)
+                .onChanged { _ in onDrag(false) }
+                .onEnded { _ in onDrag(true) })
+    }
+
+    private func sheet(isOpen: Bool, @ViewBuilder content: () -> some View) -> some View {
+        content()
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .overlay(alignment: .topTrailing) {
                 Button(action: model.close) {
@@ -22,12 +38,12 @@ struct PanelView: View {
                 .padding(10)
             }
             .overlay { EdgeGlow(edge: model.edge) }
-            .modifier(Ghostly(appearance: appearance))
-            .gesture(
-                // An unsteady click is still a click.
-                DragGesture(minimumDistance: 6, coordinateSpace: .global)
-                    .onChanged { _ in onDrag(false) }
-                    .onEnded { _ in onDrag(true) })
+            .modifier(Ghostly(appearance: isOpen ? appearance : .hidden))
+            // So what dissolves stays with its panel while the window around it grows.
+            .geometryGroup()
+            .zIndex(isOpen ? 1 : 0)
+            .allowsHitTesting(isOpen)
+            .accessibilityHidden(!isOpen)
     }
 
     /// A message never turns into a ghost.
@@ -35,7 +51,11 @@ struct PanelView: View {
         model.isMessage && model.appearance == .ghost ? .solid : model.appearance
     }
 
-    @ViewBuilder private var content: some View {
+    private var message: some View {
+        ZStack { words.transition(.mist) }
+    }
+
+    @ViewBuilder private var words: some View {
         if !model.isAllowed {
             MessageView(
                 title: Words.permissionTitle, text: Words.permissionReason,
@@ -54,8 +74,6 @@ struct PanelView: View {
             MessageView(title: Words.readyTitle, text: Words.ready(model.keyCode, model.mode))
         } else if model.isGreeting {
             MessageView(title: Words.greetingTitle, text: Words.greeting(model.keyCode, model.mode))
-        } else {
-            PagesView(model: model)
         }
     }
 }
@@ -72,9 +90,9 @@ struct GlossaryView: View {
             terms.task(id: picked) {
                 guard let picked else { return marked = nil }
                 reader.scrollTo(picked, anchor: .center)
-                withAnimation(.easeOut(duration: Tuning.switching)) { marked = picked }
+                marked = picked
                 try? await Task.sleep(for: .seconds(Tuning.marked))
-                if !Task.isCancelled { withAnimation(.smooth(duration: 0.8)) { marked = nil } }
+                if !Task.isCancelled { marked = nil }
             }
         }
     }
@@ -83,27 +101,38 @@ struct GlossaryView: View {
         ScrollView {
             TermGrid {
                 ForEach(Array(glossary.terms.enumerated()), id: \.offset) { index, term in
-                    VStack(alignment: .leading, spacing: 1) {
-                        Text(term.name)
-                            .font(.system(size: 18, weight: .bold))
-                            .modifier(StaysInGhost(reach: Tuning.frostReach))
-                        Text(term.explanation)
-                            .font(.system(size: 12))
-                            .foregroundStyle(.primary.opacity(0.7))
-                            .opacity(look.quiet)
-                    }
-                    .fixedSize(horizontal: false, vertical: true)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .background {
-                        RoundedRectangle(cornerRadius: 10)
-                            .fill(.primary.opacity(marked == index ? Tuning.mark * look.quiet : 0))
-                            .padding(EdgeInsets(top: -6, leading: -10, bottom: -7, trailing: -10))
-                    }
+                    // A term that changes dissolves, and the new one takes shape in its place.
+                    ZStack(alignment: .topLeading) { block(term, at: index).id(term).transition(.mist) }
+                        .transition(.mist)
                 }
             }
+            .animation(.shape, value: glossary.terms)
             .padding(EdgeInsets(top: SoftEnds.top, leading: Tuning.edge, bottom: Tuning.edge, trailing: Tuning.edge))
+            .modifier(ScrollBarFade(opacity: look.quiet))
         }
         .modifier(SoftEnds())
+    }
+
+    private func block(_ term: Term, at index: Int) -> some View {
+        VStack(alignment: .leading, spacing: 1) {
+            Text(term.name)
+                .font(.system(size: 18, weight: .bold))
+                .modifier(StaysInGhost(reach: Tuning.frostReach))
+            Text(term.explanation)
+                .font(.system(size: 12))
+                .foregroundStyle(.primary.opacity(0.7))
+                .opacity(look.quiet)
+        }
+        .fixedSize(horizontal: false, vertical: true)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background {
+            if marked == index {
+                RoundedRectangle(cornerRadius: 10)
+                    .fill(.primary.opacity(Tuning.mark * look.quiet))
+                    .padding(EdgeInsets(top: -6, leading: -10, bottom: -7, trailing: -10))
+                    .transition(.mist(.zero))
+            }
+        }
     }
 }
 
@@ -186,13 +215,12 @@ private struct EdgeGlow: View {
                     .inset(by: 4)
                     .strokeBorder(.primary.opacity(0.7), lineWidth: 3)
                     .mask(alignment: alignment(edge)) { spot(edge).blur(radius: 10) }
-                    .transition(.opacity)
+                    // The short wait keeps it quiet when the mouse only passes by.
+                    .transition(.mist(.zero, wait: 0.08))
                     .id(edge.rawValue)
             }
         }
         .allowsHitTesting(false)
-        // The short wait keeps it quiet when the mouse only passes by.
-        .animation(.easeOut(duration: 0.2).delay(edge == nil ? 0 : 0.08), value: edge?.rawValue)
     }
 
     /// A corner lights up around the curve, a side along its whole length.

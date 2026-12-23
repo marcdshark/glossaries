@@ -8,6 +8,8 @@ final class Panel: NSPanel {
     private var isMessage = false
     private var isShown = false
     private var removal: Task<Void, Never>?
+    /// Makes the window as small as what it shows, once the other panel in it has dissolved.
+    private var trim: (task: Task<Void, Never>, frame: CGRect)?
     /// Where you hold the panel while you drag it, seen from its bottom left corner.
     private var grip: CGPoint?
     /// The edge you hold to resize the panel, with the frame and the mouse as they were when you took it.
@@ -60,8 +62,9 @@ final class Panel: NSPanel {
             if grip != nil { endDrag() }
             letGoOfEdge()
             forgetSwipe()
+            let makesWay = isVisible && isMessage != model.isMessage
             isMessage = model.isMessage
-            putInPlace()
+            putInPlace(with: makesWay ? frame : nil)
         }
         guard shown != isShown else { return }
         isShown = shown
@@ -75,17 +78,20 @@ final class Panel: NSPanel {
             letGoOfEdge()
             forgetSwipe()
             removal = Task {
-                try? await Task.sleep(for: .seconds(Tuning.dissolve * 1.5))
+                try? await Task.sleep(for: Self.untilGone)
                 if !Task.isCancelled { orderOut(nil) }
             }
         }
     }
 
+    private static let untilGone = Duration.seconds(Tuning.panel.leave * 1.5)
+
     func setSearching(_ searching: Bool) {
         if searching { search.open(on: self) } else { search.close() }
     }
 
-    private func putInPlace() {
+    /// With room for what makes way, for as long as that dissolves.
+    private func putInPlace(with leaving: CGRect? = nil) {
         guard let current = NSScreen.main?.visibleFrame else { return }
         let screens = NSScreen.screens.map(\.visibleFrame)
         let place = isMessage
@@ -93,7 +99,29 @@ final class Panel: NSPanel {
             : PanelPlace.frame(
                 size: Tuning.size, own: model.ownSize, least: Tuning.least,
                 corner: corner, screens: screens, current: current, margin: Tuning.margin)
-        setFrame(place, display: true)
+        trim?.task.cancel()
+        trim = nil
+        let both = leaving.map(place.union) ?? place
+        if both != place {
+            let task = Task {
+                try? await Task.sleep(for: Self.untilGone)
+                if !Task.isCancelled { trimNow() }
+            }
+            trim = (task, place)
+        }
+        fill(both, with: place.size)
+    }
+
+    private func trimNow() {
+        guard let trim else { return }
+        trim.task.cancel()
+        self.trim = nil
+        fill(trim.frame, with: trim.frame.size)
+    }
+
+    private func fill(_ window: CGRect, with place: CGSize) {
+        model.room = isMessage || window.size == place ? nil : place
+        setFrame(window, display: true)
         search.putInPlace(on: self)
         // Takes its new size at once. Otherwise the view would grow into it while it takes shape.
         contentView?.layoutSubtreeIfNeeded()
@@ -102,12 +130,16 @@ final class Panel: NSPanel {
     /// After the screens or your own size changed.
     @objc func updateSize() {
         letGoOfEdge()
+        trimNow()
         if isShown { putInPlace() }
     }
 
     /// Edges and corners resize. macOS's own resizing only reacts to a hairline, and not while another app is active.
     override func sendEvent(_ event: NSEvent) {
         switch event.type {
+        case .leftMouseDown where trim != nil:
+            trimNow()
+            sendEvent(event)
         case .leftMouseDown where takeEdge(at: convertPoint(toScreen: event.locationInWindow)): break
         case .leftMouseDragged where held != nil: resize()
         case .leftMouseUp where held != nil: letGoOfEdge()
