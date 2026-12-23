@@ -13,7 +13,9 @@ public enum AgentMessage {
         Talk to me in plain words. I don't need to hear about files or formats, unless something goes wrong. If I answer in another language, use that one, also in the glossaries.
 
         What to do:
-        1. Look in my glossaries folder to see which ones I already have. If you can't open it, or can't save files on my Mac, tell me and stop.
+        1. Before you ask me anything, look in my glossaries folder. See which ones I already have, and find out if you can save there, without leaving a test file behind.
+           - The folder is already there. If you can't find it, you are not working on my Mac, so don't make it.
+           - If you can't find it or can't save in it, stop. Tell me I need an agent that can save files on my Mac, such as Claude Code or Codex. If all you need is my permission, ask me for that.
         2. Ask me one short question at a time, and wait for my answer. Skip what I already told you.
            - Which topics do I want? If I already have glossaries, name them and ask if I want a new one or a better version of one of these.
            - Do I have notes about it, or a folder you may read? It's fine if I don't.
@@ -31,7 +33,9 @@ public enum AgentMessage {
         How to save it:
         - One file per glossary. It goes inside my glossaries folder, in a folder for its area: \(example(in: folder))
           Exactly that deep, or the app won't show it. Use lowercase and hyphens, and an area I already have if one fits.
-        - The first line is the name. After that, every line is one term. Nothing else: no empty lines, bold text or headings in between.
+        - The first line is "# " and the name. Every other line is one term: "- ", the term, a colon, a space and the explanation.
+        - Always the normal colon with a space after it, also in Japanese or Chinese, and never one inside a term.
+        - Nothing else: no empty lines, numbers, bold text or other headings.
 
         # Coffee Brewing
         - Extraction: How much of the coffee dissolves in the water; too much tastes bitter.
