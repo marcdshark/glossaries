@@ -16,6 +16,9 @@ enum KeyNames {
     /// The key with this letter on it. It has another place on some keyboards.
     static func code(of letter: String) -> UInt16? { (0..<50).first { self.letter($0) == letter } }
 
+    /// Undo, cut, copy, paste and select all.
+    static var editing: [UInt16] { ["Z", "X", "C", "V", "A"].compactMap(code) }
+
     private static func letter(_ code: UInt16) -> String? {
         let source = TISCopyCurrentASCIICapableKeyboardLayoutInputSource().takeRetainedValue()
         guard let property = TISGetInputSourceProperty(source, kTISPropertyUnicodeKeyLayoutData) else { return nil }

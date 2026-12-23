@@ -66,6 +66,7 @@ enum Words {
         return switch why {
         case .typing: "You need \(name) for typing, so pick another one."
         case .apps: "Your apps use \(name) themselves, so use two of ⌃, ⌥ and ⌘, or a function key."
+        case .editing: "\(name) is for things like copying and pasting, so pick another one."
         case .mac: "Your Mac already uses \(name), so pick another one."
         case .dictation: "\(name) is your dictation key, so pick another one."
         case .shortcut(let other): "You already use \(name) for “\(self.name(of: other))”."
@@ -86,22 +87,22 @@ enum Words {
     static let next = "Next"
 
     static let setupTitle = "The right words, while you talk"
-    static let setupReason = "Keep a list of expert words in sight while you dictate. Such a list is called a glossary. Where should yours come from?"
+    static let setupReason = "While you dictate, this panel shows expert words for you to say. Such a list is called a glossary. Ours, or your own?"
     static let useOursReason = "Ready-made lists on many topics. You get them all."
     static let lookFirst = "See Them Online"
     static let repo = URL(string: "https://github.com/marcdshark/glossaries")!
-    static let makeOwnReason = "Your AI assistant writes them with you, on any topic."
+    static let makeOwnReason = "An AI app on your Mac makes them with you, on any topic."
     static let haveFolder = "I Already Have Glossaries…"
     static let emptyFolder = "There are no glossaries in that folder. Choose another one, or pick one of these."
     static let setupCopiedTitle = "Message copied"
-    static let setupCopied = "Paste it to an AI assistant that can save files on your Mac, such as Claude Code or Codex, and go on here while it works. Don’t have one? Go back and use ours."
+    static let setupCopied = "Paste it to an AI assistant that can save files on your Mac, such as Claude Code or Codex. One in your browser can’t. Go on here while it works, or go back and use ours."
 
     static let keyTitle = "Press your dictation key"
-    static let keyReason = "The one that starts your dictation app. Press it now, so this panel knows when you are talking."
+    static let keyReason = "The one that starts your dictation app. This panel then opens with the same key."
     static let keyWaiting = "Waiting for your key"
     static let keyClick = "Click Here, Then Press Your Key"
     static let keyHint = "Did your dictation app start listening? That’s fine, just stop it again."
-    static let keyHelp = "Nothing happens, or the wrong key? Quit your dictation app, press the key here, and open that app again."
+    static let keyHelp = "Nothing happens, or the wrong key? Quit your dictation app for a moment and press the key here. A key you press twice doesn’t work yet, so pick another one in that app."
     static let modeTitle = "How do you use it?"
     static let setupPress = "Press to start and to stop"
     static let setupHold = "Hold it while I talk"
@@ -109,9 +110,9 @@ enum Words {
 
     static let permissionTitle = "Let the panel notice your key everywhere"
     @MainActor static func permissionReason(_ key: Keystroke) -> String {
-        "So it can open in any app when you use \(KeyNames.name(of: key)), and step aside for your mouse. It never saves or sends what you type or click."
+        "So it can open in any app when you use \(KeyNames.name(of: key)), and fade when you move your mouse. It can’t hear you, and never saves or sends what you type or click."
     }
-    static let permissionHint = "Your Mac calls this Input Monitoring. Switch on Glossaries in that list. If the app has to reopen, you go on right here."
+    static let permissionHint = "Switch on Glossaries in the list called Input Monitoring. If your Mac asks to reopen the app, let it."
     static let reopen = "It’s On? Reopen the App"
     static let brokenTitle = "Your dictation key stopped working"
     static let broken = "Your Mac no longer lets the panel notice it. That can happen after an update."
@@ -120,8 +121,8 @@ enum Words {
     static let tryTitle = "Now try it"
     static func tryIt(_ mode: PanelState.Mode) -> String {
         switch mode {
-        case .press: "Press your key and talk as you always do. The words show up right here, and go when you press it again. That’s all."
-        case .hold: "Hold your key and talk as you always do. The words show up right here, and go when you let go. That’s all."
+        case .press: "Press your key and talk. Your dictation app still types what you say, and your glossaries show up right here until you press it again."
+        case .hold: "Hold your key and talk. Your dictation app still types what you say, and your glossaries show up right here until you let go."
         }
     }
 
@@ -214,7 +215,7 @@ enum Words {
         switch why {
         case .refused: "Your Mac doesn’t let the app open \(short(folder)), so choose it again to allow it."
         case .failed: "The app can’t open \(short(folder)) right now, so check the disk it is on."
-        default: "The app can’t find \(short(folder)) right now, so choose it again if it moved, or start fresh with ours."
+        default: "The app can’t find \(short(folder)) right now, so choose it again if it moved, or use ours instead."
         }
     }
 
@@ -227,11 +228,11 @@ enum Words {
     static let copiedTitle = "Copied. Now paste it to your agent"
     static let copied = "Claude Code, Codex or any other agent that can save files on your Mac. It asks a few easy questions. You can close this, and find what it makes here later."
     static let waitingTitle = "Waiting for your first glossary"
-    static let waiting = "You can use it here as soon as your AI assistant has made it. Lost the message? Copy it again and paste it there."
+    static let waiting = "Once your AI assistant has made it, you can open it here. Didn’t paste the message yet, or lost it? Copy it again."
     static let straysTitle = "Your AI assistant saved something else"
     static let strays = "The app can’t show the files in your folder, so ask it to check where and how it saved them."
     static let movedTitle = "Your folder changed"
-    static let moved = "The message you copied still names the old one, so copy it again and paste it to your agent."
+    static let moved = "The message you copied still names the old one, so copy it again and paste it to your AI assistant."
     static let copyAgain = "Copy Again"
     static let noNewFolder = "The app can’t make a folder for your glossaries right now, so check whether your disk is full."
     static let back = "Back"

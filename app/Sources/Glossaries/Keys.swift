@@ -114,7 +114,7 @@ final class Keys {
 
     /// After a refusal you can press another one straight away.
     private func take(_ key: Keystroke, for use: KeyUse) {
-        let rules = KeyRules(dictation: dictation, shortcuts: shortcuts, mac: HotKeys.ofMac())
+        let rules = KeyRules(dictation: dictation, shortcuts: shortcuts, mac: HotKeys.ofMac(), editing: KeyNames.editing)
         let why = !KeyNames.isKnown(key) ? .nameless
             : rules.trouble(with: key, for: use) ?? (use == .dictation || hotKeys.isFree(key) ? nil : .otherApp)
         if let why {

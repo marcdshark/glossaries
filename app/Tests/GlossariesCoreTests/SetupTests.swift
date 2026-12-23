@@ -55,12 +55,12 @@ extension Setup {
 
     @Test func aFolderYouHaveCountsOnceThereAreGlossariesInIt() {
         var setup = Setup.new()
-        setup.looked(hasGlossaries: true)
+        setup.looked(hasGlossaries: true, isThere: true)
         #expect(setup.step == .glossaries)
         setup.choose(.folder)
-        setup.looked(hasGlossaries: false)
+        setup.looked(hasGlossaries: false, isThere: true)
         #expect(setup.step == .glossaries)
-        setup.looked(hasGlossaries: true)
+        setup.looked(hasGlossaries: true, isThere: true)
         #expect(setup.step == .key)
     }
 
@@ -92,7 +92,7 @@ extension Setup {
         var setup = Setup.at(.tryIt)
         setup.choose(.folder)
         #expect(setup.choice == .folder)
-        setup.looked(hasGlossaries: true)
+        setup.looked(hasGlossaries: true, isThere: true)
         #expect(setup.step == .tryIt)
     }
 }
@@ -106,7 +106,7 @@ extension Setup {
         #expect(setup.step == .glossaries)
         #expect(!setup.canGoBack)
         // What is in the folder does not push you on again.
-        setup.looked(hasGlossaries: true)
+        setup.looked(hasGlossaries: true, isThere: true)
         #expect(setup.step == .glossaries)
         setup.choose(.ours)
         setup.next()
@@ -138,9 +138,9 @@ extension Setup {
     @Test func aFolderYouHaveDoesNotPushYouOnAgain() {
         var setup = Setup.new()
         setup.choose(.folder)
-        setup.looked(hasGlossaries: true)
+        setup.looked(hasGlossaries: true, isThere: true)
         setup.back()
-        setup.looked(hasGlossaries: true)
+        setup.looked(hasGlossaries: true, isThere: true)
         #expect(setup.step == .glossaries)
     }
 
@@ -218,10 +218,10 @@ extension Setup {
     /// The step stays. What the panel says about the folder is about the folder.
     @Test func aFolderThatDisappearsHalfway() {
         var setup = Setup.at(.tryIt)
-        setup.looked(hasGlossaries: false)
+        setup.looked(hasGlossaries: false, isThere: true)
         setup.dictated(hasGlossaries: false)
         #expect(setup.reopened(isAllowed: true).step == .tryIt)
-        setup.looked(hasGlossaries: true)
+        setup.looked(hasGlossaries: true, isThere: true)
         setup.dictated(hasGlossaries: true)
         #expect(setup.step == nil)
     }
@@ -262,6 +262,63 @@ extension Setup {
             setup.allowed(isAllowed)
             #expect(setup.step == step)
         }
+    }
+}
+
+/// You want to make your own, and the folder for it is gone. It may come back, so the app makes no other one.
+@Suite struct TheFolderForYourOwnIsGone {
+    @Test(arguments: [Setup.Step.glossaries, .tryIt]) func saysSoAndLetsYouComeBack(step: Setup.Step) {
+        var setup = Setup.at(step)
+        let before = setup
+        setup.lost()
+        #expect(setup.isLost)
+        #expect(setup.step == step)
+        #expect(setup.canGoBack)
+        setup.back()
+        #expect(setup == before)
+    }
+
+    @Test func anotherChoiceOrTheFolderItselfEndsIt() {
+        var setup = Setup.new()
+        setup.lost()
+        setup.choose(.folder)
+        #expect(!setup.isLost)
+        setup.lost()
+        setup.looked(hasGlossaries: false, isThere: false)
+        #expect(setup.isLost)
+        setup.looked(hasGlossaries: false, isThere: true)
+        #expect(!setup.isLost)
+        #expect(setup.step == .glossaries)
+    }
+
+    @Test func isNoPartOfTheSetupOnceItIsDone() {
+        var setup = Setup(saved: ["setupStep": "done"], isAllowed: true)
+        setup.lost()
+        #expect(!setup.isLost)
+    }
+}
+
+/// macOS may say no while it does let the app listen. Trying it tells, but that may make macOS ask for the permission.
+@Suite struct TryingToListen {
+    @Test(arguments: [Setup.Step.glossaries, .key, .permission]) func notBeforeYouAskedForIt(step: Setup.Step) {
+        #expect(!Setup.at(step).mayTry)
+        #expect(!Setup.at(step).reopened(isAllowed: false).mayTry)
+    }
+
+    @Test func onceYouAskedAlsoAfterMacOSReopenedTheApp() {
+        var setup = Setup.at(.permission)
+        setup.asked()
+        #expect(setup.hasAsked)
+        #expect(setup.mayTry)
+        let next = setup.reopened(isAllowed: false)
+        #expect(next.step == .permission)
+        #expect(next.hasAsked)
+        #expect(next.mayTry)
+    }
+
+    @Test func whenItWorkedBefore() {
+        #expect(Setup.at(.tryIt).reopened(isAllowed: false).mayTry)
+        #expect(Setup(saved: ["isSettingUp": false], isAllowed: false).mayTry)
     }
 }
 

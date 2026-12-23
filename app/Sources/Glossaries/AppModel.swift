@@ -15,8 +15,6 @@ final class AppModel {
     /// The first time. Saved, because macOS may restart the app halfway.
     private(set) var setup: Setup { didSet { for (key, value) in setup.saved { defaults.set(value, forKey: key) } } }
     var isAllowed: Bool { setup.isAllowed }
-    /// You went to System Settings for the permission. From then on the panel also offers to reopen the app.
-    private(set) var hasAsked = false
 
     /// The app has just started and says for a moment that it is ready.
     private(set) var isGreeting = false
@@ -30,7 +28,7 @@ final class AppModel {
     /// You never chose a folder, so one that is missing is no problem yet.
     var isFirstFolder: Bool { defaults.string(forKey: "folder") == nil }
     /// The folder you chose, or that the app made, is gone for now. Maybe its disk is not connected.
-    private var isOutOfReach: Bool { !isFirstFolder && !FileManager.default.fileExists(atPath: folder.path) }
+    var isOutOfReach: Bool { !isFirstFolder && !FileManager.default.fileExists(atPath: folder.path) }
 
     var folder: URL {
         didSet {
@@ -209,6 +207,7 @@ final class AppModel {
         } else {
             ours.install(leaving: isOutOfReach ? folder : nil)
         }
+        askKey()
     }
 
     /// A folder you have.
@@ -219,10 +218,17 @@ final class AppModel {
 
     // MARK: Setting up
 
-    func nextStep() { setUp { $0.next() } }
-    func previousStep() { setUp { $0.back() } }
+    func nextStep() {
+        setUp { $0.next() }
+        askKey()
+    }
 
-    /// Every step goes through here.
+    func previousStep() {
+        setUp { $0.back() }
+        askKey()
+    }
+
+    /// Every step goes through here, also when nobody clicked. So it never takes the keyboard.
     private func setUp(_ change: (inout Setup) -> Void) {
         var new = setup
         change(&new)
@@ -233,11 +239,13 @@ final class AppModel {
         // Your agent still has the message.
         own.end()
         if old == .key { keys.cancel() }
-        if new.step == .key, !keys.isChosen { chooseKey() }
     }
 
-    /// The next key you press is your dictation key. Only after you did something in the panel, because it takes the keyboard for it.
+    private func askKey() { if setup.step == .key, !keys.isChosen { chooseKey() } }
+
+    /// The next key you press is your dictation key. Only call this straight from a click in the panel, because it takes the keyboard.
     func chooseKey() {
+        guard appearance != .hidden else { return }
         keys.choose(for: .dictation)
         panel.setChoosingKey(true)
     }
@@ -266,6 +274,7 @@ final class AppModel {
     /// The panel says it once it has looked. It never makes another folder in the meantime, because yours may come back.
     private func sayOutOfReach() {
         own.end()
+        setUp { $0.lost() }
         lookAgain()
         open()
     }
@@ -273,6 +282,8 @@ final class AppModel {
     /// Copies the message for your agent. If there is no folder yet that you chose or the app made, it makes one now.
     func makeOwn() {
         if isOutOfReach { return sayOutOfReach() }
+        // Or that would come in a folder of its own, and the app would go on with that one.
+        ours.stopInstalling()
         if isFirstFolder, !hasGlossaries {
             guard let new = try? ours.makeFolder() else { return own.fail() }
             folder = new
@@ -357,7 +368,7 @@ final class AppModel {
 
     /// Adds the app to the Input Monitoring list, then opens that list.
     func askPermission() {
-        hasAsked = true
+        setUp { $0.asked() }
         CGRequestListenEventAccess()
         NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_ListenEvent")!)
     }
@@ -380,10 +391,11 @@ final class AppModel {
         }
     }
 
-    private var canListen: Bool { KeyListener.isAllowed && listener?.isListening == true }
+    private var isLetIn: Bool { KeyListener.isAllowed || setup.mayTry && KeyListener.hearsKeys }
+    private var canListen: Bool { isLetIn && listener?.isListening == true }
 
     private func startListening() {
-        guard KeyListener.isAllowed else { return setUp { $0.allowed(false) } }
+        guard isLetIn else { return setUp { $0.allowed(false) } }
         listener = KeyListener(
             onEvent: { [weak self] in self?.heard($0) },
             onGap: { [weak self] in
@@ -442,7 +454,7 @@ final class AppModel {
         let isReading = appearance != .hidden && !isMessage
         let made = own.changed(to: new, except: ours.written)
         library = new
-        setUp { $0.looked(hasGlossaries: hasGlossaries) }
+        setUp { $0.looked(hasGlossaries: hasGlossaries, isThere: library.folder == .found) }
         if !renamed.isEmpty { recents.follow(renamed) }
         let next = page.after(renamed: renamed, in: glossaries, backTo: isAway ? recents.last : nil)
         // One with a new name is still the same visit.
@@ -527,7 +539,7 @@ final class AppModel {
         appearance = new
         if new == .hidden {
             own.closed()
-            if setup.step == .key { keys.cancel() }
+            if panel.isChoosingKey { keys.cancel() }
             isSample = false
         }
         listener?.followsMouse = new != .hidden

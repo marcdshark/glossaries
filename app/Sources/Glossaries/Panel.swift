@@ -93,7 +93,9 @@ final class Panel: NSPanel {
         search.open(on: self)
     }
 
-    func setChoosingKey(_ choosing: Bool) { if choosing { keyField.open(on: self) } else { keyField.close() } }
+    /// Only for a panel you see.
+    func setChoosingKey(_ choosing: Bool) { if choosing, isShown { keyField.open(on: self) } else { keyField.close() } }
+    var isChoosingKey: Bool { keyField.isVisible }
 
     func place(isMessage: Bool) -> CGRect? {
         guard let current = NSScreen.main?.visibleFrame else { return nil }

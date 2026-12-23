@@ -5,6 +5,17 @@ import GlossariesCore
 @MainActor
 final class KeyListener {
     static var isAllowed: Bool { CGPreflightListenEventAccess() }
+    /// Tries it, because macOS may say no while it does let the app listen. Only do this after you asked for the permission; macOS may show its own prompt otherwise.
+    /// Only for keys, because macOS may let the app hear the mouse without them.
+    static var hearsKeys: Bool {
+        let trial = CGEvent.tapCreate(
+            tap: .cgSessionEventTap, place: .headInsertEventTap, options: .listenOnly,
+            eventsOfInterest: 1 << CGEventType.keyDown.rawValue | 1 << CGEventType.keyUp.rawValue,
+            callback: { _, _, event, _ in Unmanaged.passUnretained(event) }, userInfo: nil)
+        guard let trial else { return false }
+        defer { CFMachPortInvalidate(trial) }
+        return CGEvent.tapIsEnabled(tap: trial)
+    }
 
     private let onEvent: (PanelState.Event) -> Void
     /// macOS paused listening to the keys for a moment, so a key release may have been missed.
@@ -21,7 +32,7 @@ final class KeyListener {
         }
     }
 
-    /// Nil when macOS refuses. Only create this once `isAllowed`; macOS may show its own prompt otherwise.
+    /// Nil when macOS refuses. Only create this once `isAllowed` or `hearsKeys`; macOS may show its own prompt otherwise.
     init?(
         onEvent: @escaping (PanelState.Event) -> Void, onGap: @escaping () -> Void,
         onMouse: @escaping (CGPoint, _ isDragging: Bool) -> Void

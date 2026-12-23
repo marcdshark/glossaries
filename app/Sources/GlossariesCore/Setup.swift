@@ -13,14 +13,21 @@ public struct Setup: Equatable, Sendable {
     public private(set) var choice: Choice?
     public private(set) var isAllowed = false
     private var hasWorked: Bool
+    /// You went to System Settings for the permission.
+    public private(set) var hasAsked: Bool
+    /// You want to make your own, and the folder for it is gone. Back takes you to where you were.
+    public private(set) var isLost = false
 
     /// The permission was there before. So it is not the first time you give it, and something went wrong.
     public var isBroken: Bool { hasWorked && !isAllowed }
-    public var canGoBack: Bool { step != nil && (step != .glossaries || choice == .own) }
+    /// The app may find out by trying whether it can listen. Any earlier, macOS could ask for the permission out of nowhere.
+    public var mayTry: Bool { hasAsked || hasWorked }
+    public var canGoBack: Bool { step != nil && (isLost || step != .glossaries || choice == .own) }
 
     /// - Parameter saved: all settings of the app. Before it had these steps it saved other things.
     public init(saved: [String: Any], isAllowed: Bool) {
         choice = (saved["setupChoice"] as? String).flatMap(Choice.init)
+        hasAsked = saved["hasAsked"] as? Bool ?? false
         let hasFolder = saved["folder"] != nil, hasKey = saved["keyCode"] != nil
         // Without the permission you could not open a glossary.
         let wasUsed = saved["isSettingUp"] as? Bool == false || (saved["recentUsed"] as? [String])?.isEmpty == false
@@ -33,18 +40,22 @@ public struct Setup: Equatable, Sendable {
     }
 
     public var saved: [String: Any] {
-        ["setupStep": step?.rawValue ?? "done", "setupChoice": choice?.rawValue ?? "", "hasWorked": hasWorked]
+        ["setupStep": step?.rawValue ?? "done", "setupChoice": choice?.rawValue ?? "", "hasWorked": hasWorked, "hasAsked": hasAsked]
     }
 
     /// For your own you first paste the message, and a folder must have glossaries in it. Ours arrive while you go on.
     public mutating func choose(_ new: Choice) {
         guard step != nil else { return }
-        choice = new
+        (choice, isLost) = (new, false)
         if step == .glossaries, new == .ours { step = .key }
     }
 
+    public mutating func lost() { isLost = step != nil }
+    public mutating func asked() { hasAsked = true }
+
     /// The app has read your folder.
-    public mutating func looked(hasGlossaries: Bool) {
+    public mutating func looked(hasGlossaries: Bool, isThere: Bool) {
+        if isThere { isLost = false }
         if step == .glossaries, choice == .folder, hasGlossaries { step = .key }
     }
 
@@ -57,6 +68,7 @@ public struct Setup: Equatable, Sendable {
     }
 
     public mutating func back() {
+        if isLost { return isLost = false }
         switch step {
         case .glossaries: choice = nil
         case .key:

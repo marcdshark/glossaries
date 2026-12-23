@@ -131,6 +131,24 @@ private let microphone: UInt16 = 176
         #expect(rules.trouble(with: Keystroke(code: right, modifiers: .control), for: .dictation) == .mac)
     }
 
+    /// A dictation app pastes what you said, and that may arrive while you choose.
+    @Test func whatYouEditWithIsNoDictationKey() {
+        let v: UInt16 = 9, rules = KeyRules(dictation: Keystroke(code: fn), shortcuts: [:], mac: [], editing: [v])
+        #expect(rules.trouble(with: Keystroke(code: v, modifiers: .command), for: .dictation) == .editing)
+        #expect(rules.trouble(with: Keystroke(code: v, modifiers: [.command, .shift]), for: .dictation) == .editing)
+        #expect(rules.trouble(with: Keystroke(code: v, modifiers: [.command, .control]), for: .dictation) == nil)
+        #expect(rules.trouble(with: Keystroke(code: k, modifiers: .command), for: .dictation) == nil)
+    }
+
+    @Test(arguments: [[(UInt16(55), true), (9, true), (9, false), (55, false)], [(55, true), (9, true), (55, false), (9, false)], [(9, true), (9, false)]])
+    func aPasteIsNeverTheCommandKeyByItself(events: [(UInt16, Bool)]) {
+        var recorder = KeyRecorder(for: .dictation)
+        let answers = events.compactMap { code, isDown in
+            recorder.handle(isDown ? .keyDown(code, code == 9 ? .command : [], isRepeat: false) : .keyUp(code))
+        }
+        #expect(answers == [.recorded(Keystroke(code: 9, modifiers: .command))])
+    }
+
     @Test func twoThingsCannotHaveTheSameKey() {
         #expect(rules.trouble(with: Keystroke(code: k, modifiers: [.control, .option]), for: .dictation) == .shortcut(.search))
         #expect(rules.trouble(with: Keystroke(code: k, modifiers: [.control, .option]), for: .shortcut(.next)) == .shortcut(.search))

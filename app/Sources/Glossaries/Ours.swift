@@ -117,6 +117,9 @@ final class Ours {
         (offer, note, news, isOurs) = (.open, nil, nil, false)
     }
 
+    /// You want something else after all. What is in its folder already stays.
+    func stopInstalling() { if offer == .getting { stop() } }
+
     /// The panel shows what is in the folder.
     func arrived() { if offer == .arriving { offer = .open } }
 

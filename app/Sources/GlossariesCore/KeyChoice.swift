@@ -78,6 +78,8 @@ public enum KeyTrouble: Equatable, Sendable {
     case typing
     /// The apps you work in use it, such as copy, or a word to the left.
     case apps
+    /// Copy, paste and the like. As a dictation key it would open the panel all day.
+    case editing
     case mac
     case dictation
     case shortcut(Shortcut)
@@ -91,10 +93,12 @@ public struct KeyRules {
     private let dictation: Keystroke
     private let shortcuts: [Shortcut: Keystroke]
     private let mac: [Keystroke]
+    private let editing: [UInt16]
 
     /// - Parameter mac: the shortcuts of macOS itself that are switched on.
-    public init(dictation: Keystroke, shortcuts: [Shortcut: Keystroke], mac: [Keystroke]) {
-        (self.dictation, self.shortcuts, self.mac) = (dictation, shortcuts, mac)
+    /// - Parameter editing: the keys that copy, paste and so on together with Command.
+    public init(dictation: Keystroke, shortcuts: [Shortcut: Keystroke], mac: [Keystroke], editing: [UInt16] = []) {
+        (self.dictation, self.shortcuts, self.mac, self.editing) = (dictation, shortcuts, mac, editing)
     }
 
     public func trouble(with key: Keystroke, for use: KeyUse) -> KeyTrouble? {
@@ -103,6 +107,8 @@ public struct KeyRules {
         if use == .dictation {
             // It takes you somewhere else, such as Spotlight or another space.
             if mac.contains(key), extra.contains(.command) || key.isArrow { return .mac }
+            // Maybe you did not even press it: many dictation apps paste what you said.
+            if extra == .command, editing.contains(key.code) { return .editing }
             // The app only listens to it, so it may be one that something else uses. That is your dictation app.
             return !key.isModifier && !key.isFunctionKey && extra.isEmpty ? .typing : nil
         }

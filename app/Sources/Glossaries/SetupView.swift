@@ -26,10 +26,20 @@ struct SetupView: View {
         switch setup.step {
         case _ where model.own.step == .failed:
             MessageView(title: Words.troubleTitle, text: Words.noNewFolder, button: Words.tryAgain, action: model.makeOwn, second: (Words.back, model.endOwn))
+        case _ where setup.isLost: NoGlossariesView(model: model)
         case .glossaries: if setup.choice == .own { own } else { choices }
         case .key: if model.keys.isChosen, model.keys.choosing != .dictation { mode } else { PressKeyView(model: model) }
         case .permission: PermissionView(model: model)
-        case .tryIt: if model.hasGlossaries { tryIt } else if setup.choice == .own { own } else { NoGlossariesView(model: model) }
+        case .tryIt:
+            if isAboutMessage {
+                own
+            } else if model.hasGlossaries {
+                tryIt
+            } else if setup.choice == .own, !isGone {
+                own
+            } else {
+                NoGlossariesView(model: model)
+            }
         case nil: EmptyView()
         }
     }
@@ -71,14 +81,27 @@ struct SetupView: View {
         NameButton(isOpen: false, action: action) { Text(title).font(.system(size: 12, weight: .medium)) }
     }
 
+    /// You just copied the message, or what you copied no longer fits.
+    private var isAboutMessage: Bool {
+        switch model.own.step {
+        case .copied, .moved: true
+        default: false
+        }
+    }
+    /// The folder for your own. The app has looked, and it is still not there.
+    private var isGone: Bool { model.library.folder == .missing && model.isOutOfReach }
+
     /// The message for your agent. The first time you go on from here. At the end you may still be waiting for it.
     @ViewBuilder private var own: some View {
         let isFirst = setup.step == .glossaries
         let again: MessageView.Other = (Words.copyAgain, model.makeOwn)
         let first: MessageView.Other = isFirst ? (Words.next, model.nextStep) : again
+        let goBack: MessageView.Other = (Words.back, model.endOwn)
         let second = isFirst ? again : nil
         if case .copied(let copy) = model.own.step {
             MessageView(title: Words.setupCopiedTitle, text: Words.setupCopied, button: first.title, action: first.action, second: second, isDone: true).id(copy)
+        } else if model.own.step == .moved {
+            MessageView(title: Words.movedTitle, text: Words.moved, button: again.title, action: again.action, second: isFirst ? first : goBack)
         } else if model.library.hasStrays {
             MessageView(title: Words.straysTitle, text: Words.strays, button: first.title, action: first.action, second: second)
         } else {
@@ -148,7 +171,7 @@ private struct PressKeyView: View {
             ZStack { Text(hint).id(hint).transition(.mist) }
                 .font(.system(size: 12)).foregroundStyle(.primary.opacity(0.7))
                 // So nothing moves when it says something else.
-                .frame(height: 32, alignment: .top)
+                .frame(height: 48, alignment: .top)
         }
         .multilineTextAlignment(.center)
         .padding(EdgeInsets(top: 20, leading: 40, bottom: 0, trailing: 40))
@@ -177,7 +200,7 @@ struct PermissionView: View {
             text: isBroken ? Words.broken : Words.permissionReason(model.keys.dictation),
             button: Words.openSystemSettings, action: model.askPermission,
             hint: isBroken ? Words.brokenHint : Words.permissionHint,
-            second: model.hasAsked ? reopen : nil)
+            second: isBroken || model.setup.hasAsked ? reopen : nil)
     }
 }
 
