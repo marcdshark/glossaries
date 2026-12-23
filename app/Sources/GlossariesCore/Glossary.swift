@@ -5,6 +5,35 @@ public struct Term: Hashable, Sendable {
     public let explanation: String
 }
 
+extension Term {
+    /// `- Term: What it means.` Also takes what agents easily write instead: `*` in front, a bold term, and the colon of Japanese and Chinese.
+    fileprivate init?(line: Substring) {
+        guard line.hasPrefix("- ") || line.hasPrefix("* ") else { return nil }
+        let text = Self.withoutBoldTerm(line.dropFirst(2))
+        guard let colon = Self.colon(in: text) else { return nil }
+        let name = text[..<colon].trimmingCharacters(in: .whitespaces)
+        let explanation = text[text.index(after: colon)...].trimmingCharacters(in: .whitespaces)
+        if name.isEmpty || explanation.isEmpty { return nil }
+        self.init(name: name, explanation: explanation)
+    }
+
+    /// The first one with a space after it, so not the one in 1:2. French has its own kinds of space. A wide colon needs none.
+    private static func colon(in text: Substring) -> Substring.Index? {
+        text.indices.first { place in
+            text[place] == "：" || text[place] == ":" && text[text.index(after: place)...].first?.isWhitespace == true
+        }
+    }
+
+    /// The colon can stand inside the marks or after them.
+    private static func withoutBoldTerm(_ text: Substring) -> Substring {
+        guard text.hasPrefix("**"), let end = text.dropFirst(2).firstRange(of: "**") else { return text }
+        let bold = text[..<end.lowerBound].dropFirst(2)
+        // Two marks that are part of the text have a whole term in between.
+        if let colon = colon(in: bold), !bold[colon...].dropFirst().allSatisfy(\.isWhitespace) { return text }
+        return bold + text[end.upperBound...]
+    }
+}
+
 public struct Glossary: Identifiable, Equatable, Sendable {
     /// `<area>/<domain>`, the file's place in the folder without `.md`.
     public let id: String
@@ -18,12 +47,7 @@ public struct Glossary: Identifiable, Equatable, Sendable {
         let lines = text.split(whereSeparator: \.isNewline)
         guard let first = lines.first, first.hasPrefix("# ") else { return nil }
         let name = first.dropFirst(2).trimmingCharacters(in: .whitespaces)
-        let terms = lines.dropFirst().compactMap { line -> Term? in
-            guard line.hasPrefix("- "), let colon = line.firstRange(of: ": ") else { return nil }
-            let name = line[..<colon.lowerBound].dropFirst(2).trimmingCharacters(in: .whitespaces)
-            let explanation = line[colon.upperBound...].trimmingCharacters(in: .whitespaces)
-            return name.isEmpty || explanation.isEmpty ? nil : Term(name: name, explanation: explanation)
-        }
+        let terms = lines.dropFirst().compactMap(Term.init(line:))
         guard !name.isEmpty, !terms.isEmpty else { return nil }
         self.id = id
         self.name = name

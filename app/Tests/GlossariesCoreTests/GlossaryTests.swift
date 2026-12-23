@@ -22,6 +22,40 @@ import Testing
         #expect(glossary?.terms == [Term(name: "Good", explanation: "Yes.")])
     }
 
+    /// What agents write by themselves, above all in other languages.
+    @Test(arguments: [
+        ("- 抽出：成分が溶け出すこと。", "抽出", "成分が溶け出すこと。"),
+        ("- 抽出 ：　成分が溶け出すこと。", "抽出", "成分が溶け出すこと。"),
+        ("- Extraction\u{A0}:\u{A0}Ce qui se dissout.", "Extraction", "Ce qui se dissout."),
+        ("- Extraction\u{202F}:\u{202F}Ce qui se dissout.", "Extraction", "Ce qui se dissout."),
+        ("* Bloom: The first water.", "Bloom", "The first water."),
+        ("- **Bloom**: The first water.", "Bloom", "The first water."),
+        ("- **Bloom:** The first water.", "Bloom", "The first water."),
+        ("* **蒸らし：**最初に注ぐこと。", "蒸らし", "最初に注ぐこと。"),
+        ("- **Ratio 1:2:** Coffee to water.", "Ratio 1:2", "Coffee to water."),
+    ])
+    func otherWaysToWriteATerm(line: String, name: String, explanation: String) {
+        #expect(Glossary(id: "a/b", text: "# B\n" + line)?.terms == [Term(name: name, explanation: explanation)])
+    }
+
+    @Test(arguments: [
+        ("- Rule: 80/20: Most comes from little.", "Rule", "80/20: Most comes from little."),
+        ("- Ratio 1:2: Coffee to water.", "Ratio 1:2", "Coffee to water."),
+        ("- Bloom: Say it like this：slowly.", "Bloom", "Say it like this：slowly."),
+        ("- Bloom: The **first** water.", "Bloom", "The **first** water."),
+        ("- **kwargs: Named values, passed on with **: too.", "**kwargs", "Named values, passed on with **: too."),
+        ("- __init__: Sets up a new object.", "__init__", "Sets up a new object."),
+        ("- a * b: One times the other.", "a * b", "One times the other."),
+    ])
+    func whatIsPartOfTheTextStays(line: String, name: String, explanation: String) {
+        #expect(Glossary(id: "a/b", text: "# B\n" + line)?.terms == [Term(name: name, explanation: explanation)])
+    }
+
+    @Test(arguments: ["1. Bloom: Water.", "- Bloom:Water.", "- Bloom – Water.", "*Bloom: Water.", "Bloom: Water.", "- ****: Water.", "- **Bloom**"])
+    func otherLinesAreStillNoTerms(line: String) {
+        #expect(Glossary(id: "a/b", text: "# B\n" + line) == nil)
+    }
+
     @Test(arguments: ["", "- Term: No heading.", "# Only a heading\n", "#\n- Term: Empty name."])
     func filesThatDoNotFitAreNotGlossaries(text: String) {
         #expect(Glossary(id: "a/b", text: text) == nil)
