@@ -334,6 +334,33 @@ extension PanelState {
         #expect(panel.isMouseOver)
     }
 
+    /// The pointer may be just outside the edge you hold.
+    @Test func resizingKeepsItSolid() {
+        var panel = openPanel()
+        panel.handle(.mouseLeft)
+        panel.handle(.clicked)
+        panel.handle(.resizeBegan)
+        #expect(panel.appearance == .solid)
+        panel.handle(.mouseDragged(distance: 500, closer: 0))
+        #expect(panel.appearance == .solid)
+        panel.handle(.resizeEnded)
+        #expect(panel.appearance == .solid)
+        panel.handle(.mouseMoved(distance: 500, closer: 0))
+        #expect(panel.appearance == .ghost)
+    }
+
+    @Test func closedWhileResizingItOpensAsUsual() {
+        var panel = openPanel()
+        panel.handle(.resizeBegan)
+        panel.tap(fn)
+        #expect(panel.appearance == .hidden)
+        panel.handle(.resizeEnded)
+        #expect(panel.appearance == .hidden)
+        panel.tap(fn)
+        panel.handle(.clicked)
+        #expect(panel.appearance == .ghost)
+    }
+
     @Test func aDragThatBeganBeforeItOpenedMakesItAGhost() {
         var panel = PanelState(key: DictationKey(code: fn), mode: .press, nudge: 30)
         panel.handle(.mouseEntered) // where the panel will be

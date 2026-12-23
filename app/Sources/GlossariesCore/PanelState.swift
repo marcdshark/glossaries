@@ -56,6 +56,9 @@ public struct PanelState {
         case mouseRested
         case mouseEntered
         case mouseLeft
+        /// You hold an edge of the panel. The mouse may be just outside it.
+        case resizeBegan
+        case resizeEnded
         /// The caller sends this a moment after `isWaitingForHold` turns true.
         case heldLongEnough
         /// Opened by hand, not by dictating.
@@ -81,6 +84,7 @@ public struct PanelState {
     public private(set) var isMouseOver = false
     /// The last click began on the panel, so a drag moves the panel itself.
     private var isHeld = false
+    private var isResizing = false
     /// What the mouse did since it last rested.
     private var moved = (distance: 0.0, closer: 0.0)
     public private(set) var isDictating = false
@@ -93,7 +97,8 @@ public struct PanelState {
         self.nudge = nudge
     }
 
-    public var appearance: Appearance { !isOpen ? .hidden : isGhost && !isMouseOver && !isGreeting ? .ghost : .solid }
+    public var appearance: Appearance { !isOpen ? .hidden : isGhost && !staysSolid ? .ghost : .solid }
+    private var staysSolid: Bool { isMouseOver || isResizing || isGreeting }
     public var isWaitingForHold: Bool { mode == .hold && isAlone }
 
     public mutating func handle(_ event: Event) {
@@ -130,6 +135,12 @@ public struct PanelState {
         case .mouseLeft:
             if isMouseOver { isGhost = true }
             isMouseOver = false
+        case .resizeBegan:
+            isResizing = isOpen
+        case .resizeEnded:
+            isResizing = false
+            isGhost = false
+            moved = (0, 0)
         case .keyUp(key.code):
             if mode == .hold {
                 if isDictating { setDictating(false) }
@@ -167,6 +178,7 @@ public struct PanelState {
         if !isOpen { isMouseOver = false }
         isOpen = open
         isGhost = false
+        isResizing = isResizing && open
         isGreeting = false
         isGreetingOver = false
         moved = (0, 0)

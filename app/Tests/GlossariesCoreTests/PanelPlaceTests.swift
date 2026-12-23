@@ -59,3 +59,54 @@ private let size = CGSize(width: 480, height: 760)
         #expect(small.contains(dragged))
     }
 }
+
+/// The size you gave it yourself.
+@Suite struct OwnSize {
+    private let start = CGSize(width: 1100, height: 760)
+    private let least = CGSize(width: 288, height: 260)
+
+    private func frame(own: CGSize?, on screen: CGRect, corner: CGPoint? = nil) -> CGRect {
+        PanelPlace.frame(
+            size: start, share: 0.6, own: own, least: least, corner: corner, screens: [screen], current: screen, margin: 16)
+    }
+
+    @Test func winsFromTheStartingSizeAndItsShare() {
+        #expect(frame(own: nil, on: laptop).size == CGSize(width: 900, height: 760))
+        #expect(frame(own: CGSize(width: 1300, height: 500), on: laptop).size == CGSize(width: 1300, height: 500))
+        #expect(frame(own: CGSize(width: 400, height: 300), on: laptop).size == CGSize(width: 400, height: 300))
+    }
+
+    @Test func mayFillTheScreenButNotMore() {
+        #expect(frame(own: laptop.size, on: laptop) == laptop)
+        #expect(frame(own: CGSize(width: 5000, height: 5000), on: laptop) == laptop)
+    }
+
+    @Test func neverTooSmallToBeUseful() {
+        #expect(frame(own: CGSize(width: 10, height: 10), on: laptop).size == least)
+        let tiny = CGRect(x: 0, y: 0, width: 200, height: 200)
+        #expect(frame(own: CGSize(width: 10, height: 10), on: tiny) == tiny)
+    }
+
+    @Test func keepsItsTopRightCorner() {
+        let frame = frame(own: CGSize(width: 700, height: 400), on: laptop, corner: CGPoint(x: 1000, y: 800))
+        #expect(frame == CGRect(x: 300, y: 400, width: 700, height: 400))
+    }
+
+    @Test func remembersWhatYouChange() {
+        let old = CGSize(width: 900, height: 760), new = CGSize(width: 700, height: 500)
+        #expect(PanelPlace.own(after: old, to: new, before: nil) == new)
+        #expect(PanelPlace.own(after: old, to: new, before: old) == new)
+    }
+
+    @Test func aClickOnTheEdgeChangesNothing() {
+        #expect(PanelPlace.own(after: size, to: size, before: nil) == nil)
+        #expect(PanelPlace.own(after: size, to: size, before: start) == start)
+    }
+
+    /// It was wider than this screen. Making it lower here does not forget how wide it was.
+    @Test func aSideYouLeaveAloneIsNotForgotten() {
+        let before = CGSize(width: 1800, height: 760)
+        let own = PanelPlace.own(after: CGSize(width: 1500, height: 760), to: CGSize(width: 1500, height: 500), before: before)
+        #expect(own == CGSize(width: 1800, height: 500))
+    }
+}

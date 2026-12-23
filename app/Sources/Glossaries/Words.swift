@@ -12,6 +12,7 @@ enum Words {
     static let press = "Press to start, press to stop"
     static let hold = "Hold while talking"
     static let glossary = "Glossary"
+    static let startingSize = "Back to Original Size"
     static let chooseFolder = "Choose Folder…"
 
     static let permissionTitle = "Let the panel notice your dictation key"

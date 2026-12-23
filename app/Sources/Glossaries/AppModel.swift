@@ -31,6 +31,9 @@ final class AppModel {
     var keyCode: UInt16 { didSet { defaults.set(Int(keyCode), forKey: "keyCode"); resetState() } }
     var mode: PanelState.Mode { didSet { defaults.set(mode.rawValue, forKey: "mode"); resetState() } }
 
+    /// The size you gave the panel by dragging an edge. Nil until you do.
+    private(set) var ownSize: CGSize? { didSet { defaults.set(ownSize.map(NSStringFromSize), forKey: "size") } }
+
     /// The one that was open last, or the first.
     var glossary: Glossary? { glossaries.first { $0.id == glossaryID } ?? glossaries.first }
 
@@ -50,6 +53,7 @@ final class AppModel {
         keyCode = (defaults.object(forKey: "keyCode") == nil ? nil : UInt16(exactly: defaults.integer(forKey: "keyCode"))) ?? 63
         mode = defaults.string(forKey: "mode").flatMap(PanelState.Mode.init) ?? .press
         isSettingUp = defaults.object(forKey: "isSettingUp") as? Bool ?? true
+        ownSize = defaults.string(forKey: "size").map(NSSizeFromString)
         state = PanelState(key: DictationKey(code: 0), mode: .press)
         resetState()
         readFolder()
@@ -64,6 +68,19 @@ final class AppModel {
     func welcome() {
         guard appearance == .hidden || state.isGreeting else { return }
         if isSettingUp { handle(.open) } else { greet() }
+    }
+
+    func backToStartingSize() {
+        ownSize = nil
+        panel.updateSize()
+    }
+
+    func resizeBegan() { handle(.resizeBegan) }
+
+    func resizeEnded(from old: CGSize, to new: CGSize) {
+        // Something may have closed the glossary while you were still holding the edge.
+        if !isMessage { ownSize = PanelPlace.own(after: old, to: new, before: ownSize) }
+        handle(.resizeEnded)
     }
 
     private func greet() {

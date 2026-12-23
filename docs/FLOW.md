@@ -40,6 +40,8 @@ While it is open, the panel stays on top of every window. It starts on the right
 - **Ghost** once you move the mouse or click anywhere else: almost see-through. Only the terms are left, still just readable and in exactly the same place, each on a small patch of frosted glass that blurs the text behind it. A tiny nudge of the mouse does not count.
 - **Solid again** when your mouse moves over it.
 
+Drag an edge or a corner to make it your size: the terms rearrange into as many columns as fit, and the app remembers it. “Back to Original Size” in the menu bar undoes that.
+
 It also comes and goes like a ghost: it takes shape out of nothing and dissolves again, instead of a plain fade. This never delays reading: the terms are readable almost at once.
 
 How see-through and how fast are tuned by eye in the running app.

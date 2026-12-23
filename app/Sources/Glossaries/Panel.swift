@@ -7,11 +7,13 @@ final class Panel: NSPanel {
     private static let margin: CGFloat = 16
 
     private let model: AppModel
-    private var size = Tuning.size
+    private var isMessage = false
     private var isShown = false
     private var removal: Task<Void, Never>?
     /// Where you hold the panel while you drag it, seen from its bottom left corner.
     private var grip: CGPoint?
+    /// The size before you took hold of an edge.
+    private var oldSize: CGSize?
 
     /// The top right corner where you left it. Nil until you drag it for the first time.
     private var corner: CGPoint? {
@@ -33,9 +35,16 @@ final class Panel: NSPanel {
         // The window's own shadow would draw a hard line around the soft edge.
         hasShadow = false
         animationBehavior = .none
-        contentView = FirstClickView(rootView: PanelView(model: model, onDrag: { [weak self] in self?.drag(isDone: $0) }))
+        let view = FirstClickView(rootView: PanelView(model: model, onDrag: { [weak self] in self?.drag(isDone: $0) }))
+        // The panel decides its own size limits.
+        view.sizingOptions = []
+        contentView = view
         NotificationCenter.default.addObserver(
-            self, selector: #selector(screensChanged), name: NSApplication.didChangeScreenParametersNotification, object: nil)
+            self, selector: #selector(updateSize), name: NSApplication.didChangeScreenParametersNotification, object: nil)
+        NotificationCenter.default.addObserver(
+            self, selector: #selector(resizeBegan), name: NSWindow.willStartLiveResizeNotification, object: self)
+        NotificationCenter.default.addObserver(
+            self, selector: #selector(resizeEnded), name: NSWindow.didEndLiveResizeNotification, object: self)
     }
 
     override var canBecomeKey: Bool { false }
@@ -43,10 +52,11 @@ final class Panel: NSPanel {
 
     /// Only the window. The view itself takes shape and dissolves.
     func setShown(_ shown: Bool) {
-        let newSize = model.isMessage ? Tuning.messageSize : Tuning.size
-        if shown, !isVisible || newSize != size {
+        if shown, !isVisible || model.isMessage != isMessage {
             if grip != nil { endDrag() }
-            size = newSize
+            isMessage = model.isMessage
+            // Only a glossary has edges you can drag. macOS then also shows the pointer for it.
+            if isMessage { styleMask.remove(.resizable) } else { styleMask.insert(.resizable) }
             putInPlace()
         }
         guard shown != isShown else { return }
@@ -67,17 +77,34 @@ final class Panel: NSPanel {
 
     private func putInPlace() {
         guard let current = NSScreen.main?.visibleFrame else { return }
-        setFrame(
-            PanelPlace.frame(
-                size: size, share: Tuning.share, corner: corner, screens: NSScreen.screens.map(\.visibleFrame),
-                current: current, margin: Self.margin),
-            display: true)
+        let screens = NSScreen.screens.map(\.visibleFrame)
+        let place = isMessage
+            ? PanelPlace.frame(size: Tuning.messageSize, corner: corner, screens: screens, current: current, margin: Self.margin)
+            : PanelPlace.frame(
+                size: Tuning.size, share: Tuning.share, own: model.ownSize, least: Tuning.least,
+                corner: corner, screens: screens, current: current, margin: Self.margin)
+        setFrame(place, display: true)
         // Takes its new size at once. Otherwise the view would grow into it while it takes shape.
         contentView?.layoutSubtreeIfNeeded()
     }
 
-    @objc private func screensChanged() {
+    /// After the screens or your own size changed.
+    @objc func updateSize() {
         if isShown { putInPlace() }
+    }
+
+    @objc private func resizeBegan() {
+        oldSize = frame.size
+        maxSize = screen?.visibleFrame.size ?? maxSize
+        minSize = CGSize(width: min(Tuning.least.width, maxSize.width), height: min(Tuning.least.height, maxSize.height))
+        model.resizeBegan()
+    }
+
+    @objc private func resizeEnded() {
+        guard let oldSize else { return }
+        self.oldSize = nil
+        if frame.size != oldSize { corner = CGPoint(x: frame.maxX, y: frame.maxY) }
+        model.resizeEnded(from: oldSize, to: frame.size)
     }
 
     /// Follows the mouse itself, because the gesture's coordinates move along with the window.
