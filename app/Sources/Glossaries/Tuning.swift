@@ -13,7 +13,7 @@ enum Tuning {
     // MARK: How it looks. 1 is fully there, 0 is gone.
 
     static let solid = Look(terms: 1, quiet: 1, halo: 0, shade: 0.6, glass: 1)
-    static let ghost = Look(terms: 0.9, quiet: 0, halo: 0.65, shade: 0, glass: 0.2)
+    static let ghost = Look(terms: 0.72, quiet: 0.4, halo: 0.65, shade: 0, glass: 0.2)
     /// Instead of both, when Reduce Transparency is on in System Settings.
     static let opaque = Look(terms: 1, quiet: 1, halo: 0, shade: 1, glass: 0)
     /// What it takes shape from, and dissolves into.
