@@ -21,6 +21,8 @@ enum Tuning {
     static let share = 0.65
     /// The smallest you can make it: one column and three rows.
     static let least = CGSize(width: block + 2 * edge, height: 260)
+    /// How far inside the panel an edge can be held to resize it. A corner reaches twice as far.
+    static let grab = 10.0
     /// For a message instead of a glossary.
     static let messageSize = CGSize(width: 440, height: 270)
 

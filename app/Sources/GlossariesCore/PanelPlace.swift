@@ -10,15 +10,14 @@ public enum PanelPlace {
     ///   - corner: where you left it, or nil to start on the right of the current screen.
     ///   - screens: the usable part of every screen that is connected now.
     public static func frame(
-        size: CGSize, share: CGFloat = 1, own: CGSize? = nil, least: CGSize = .zero,
+        size: CGSize, share: CGFloat = 1, own: OwnSize = OwnSize(), least: CGSize = .zero,
         corner: CGPoint?, screens: [CGRect], current: CGRect, margin: CGFloat
     ) -> CGRect {
         func frame(on screen: CGRect) -> CGRect {
-            let wanted = own ?? CGSize(
-                width: min(size.width, screen.width * share, screen.width - 2 * margin),
-                height: min(size.height, screen.height - 2 * margin))
-            let width = min(max(wanted.width, least.width), screen.width)
-            let height = min(max(wanted.height, least.height), screen.height)
+            let wantedWidth = own.width ?? min(size.width, screen.width * share, screen.width - 2 * margin)
+            let wantedHeight = own.height ?? min(size.height, screen.height - 2 * margin)
+            let width = min(max(wantedWidth, least.width), screen.width)
+            let height = min(max(wantedHeight, least.height), screen.height)
             let corner = corner ?? CGPoint(x: screen.maxX - margin, y: screen.midY + height / 2)
             return CGRect(x: corner.x - width, y: corner.y - height, width: width, height: height)
         }
@@ -34,13 +33,21 @@ public enum PanelPlace {
         frame.origin.y = min(max(frame.minY, screen.minY), screen.maxY - frame.height)
         return frame
     }
+}
 
-    /// Your own size after you dragged an edge. A side you left alone keeps what it was, also when this screen is too small for it.
-    public static func own(after old: CGSize, to new: CGSize, before own: CGSize?) -> CGSize? {
-        if new == old { return own }
-        let own = own ?? new
-        return CGSize(
-            width: new.width == old.width ? own.width : new.width,
-            height: new.height == old.height ? own.height : new.height)
+/// The size you gave the panel yourself. A side is nil until you drag it.
+public struct OwnSize: Equatable, Sendable {
+    public var width: CGFloat?
+    public var height: CGFloat?
+
+    public init(width: CGFloat? = nil, height: CGFloat? = nil) {
+        self.width = width
+        self.height = height
+    }
+
+    /// A side you left alone keeps what it was, also when this screen is too small for it.
+    public mutating func remember(from old: CGSize, to new: CGSize) {
+        if new.width != old.width { width = new.width }
+        if new.height != old.height { height = new.height }
     }
 }

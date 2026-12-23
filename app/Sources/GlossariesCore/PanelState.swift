@@ -84,7 +84,7 @@ public struct PanelState {
     public private(set) var isMouseOver = false
     /// The last click began on the panel, so a drag moves the panel itself.
     private var isHeld = false
-    private var isResizing = false
+    public private(set) var isResizing = false
     /// What the mouse did since it last rested.
     private var moved = (distance: 0.0, closer: 0.0)
     public private(set) var isDictating = false

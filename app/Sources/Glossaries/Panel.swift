@@ -12,8 +12,8 @@ final class Panel: NSPanel {
     private var removal: Task<Void, Never>?
     /// Where you hold the panel while you drag it, seen from its bottom left corner.
     private var grip: CGPoint?
-    /// The size before you took hold of an edge.
-    private var oldSize: CGSize?
+    /// The edge you hold to resize the panel, with the frame and the mouse as they were when you took it.
+    private var held: (edge: PanelEdge, frame: CGRect, mouse: CGPoint)?
 
     /// The top right corner where you left it. Nil until you drag it for the first time.
     private var corner: CGPoint? {
@@ -41,10 +41,6 @@ final class Panel: NSPanel {
         contentView = view
         NotificationCenter.default.addObserver(
             self, selector: #selector(updateSize), name: NSApplication.didChangeScreenParametersNotification, object: nil)
-        NotificationCenter.default.addObserver(
-            self, selector: #selector(resizeBegan), name: NSWindow.willStartLiveResizeNotification, object: self)
-        NotificationCenter.default.addObserver(
-            self, selector: #selector(resizeEnded), name: NSWindow.didEndLiveResizeNotification, object: self)
     }
 
     override var canBecomeKey: Bool { false }
@@ -54,9 +50,8 @@ final class Panel: NSPanel {
     func setShown(_ shown: Bool) {
         if shown, !isVisible || model.isMessage != isMessage {
             if grip != nil { endDrag() }
+            letGoOfEdge()
             isMessage = model.isMessage
-            // Only a glossary has edges you can drag. macOS then also shows the pointer for it.
-            if isMessage { styleMask.remove(.resizable) } else { styleMask.insert(.resizable) }
             putInPlace()
         }
         guard shown != isShown else { return }
@@ -68,6 +63,7 @@ final class Panel: NSPanel {
             orderFrontRegardless()
         } else {
             if grip != nil { endDrag() }
+            letGoOfEdge()
             removal = Task {
                 try? await Task.sleep(for: .seconds(Tuning.dissolve * 1.5))
                 if !Task.isCancelled { orderOut(nil) }
@@ -90,21 +86,62 @@ final class Panel: NSPanel {
 
     /// After the screens or your own size changed.
     @objc func updateSize() {
+        letGoOfEdge()
         if isShown { putInPlace() }
     }
 
-    @objc private func resizeBegan() {
-        oldSize = frame.size
-        maxSize = screen?.visibleFrame.size ?? maxSize
-        minSize = CGSize(width: min(Tuning.least.width, maxSize.width), height: min(Tuning.least.height, maxSize.height))
-        model.resizeBegan()
+    /// Edges and corners resize. macOS's own resizing only reacts to a hairline, and not while another app is active.
+    override func sendEvent(_ event: NSEvent) {
+        switch event.type {
+        case .leftMouseDown where takeEdge(at: convertPoint(toScreen: event.locationInWindow)): break
+        case .leftMouseDragged where held != nil: resize()
+        case .leftMouseUp where held != nil: letGoOfEdge()
+        default: super.sendEvent(event)
+        }
     }
 
-    @objc private func resizeEnded() {
-        guard let oldSize else { return }
-        self.oldSize = nil
-        if frame.size != oldSize { corner = CGPoint(x: frame.maxX, y: frame.maxY) }
-        model.resizeEnded(from: oldSize, to: frame.size)
+    private func takeEdge(at mouse: CGPoint) -> Bool {
+        guard isShown, !isMessage, let edge = PanelEdge(at: mouse, of: frame, reach: Tuning.grab) else { return false }
+        held = (edge, frame, mouse)
+        model.resizeBegan(at: edge)
+        return true
+    }
+
+    private func resize() {
+        guard let held, let screen = screen?.visibleFrame else { return }
+        let mouse = NSEvent.mouseLocation
+        let move = CGVector(dx: mouse.x - held.mouse.x, dy: mouse.y - held.mouse.y)
+        setFrame(held.edge.resized(held.frame, by: move, least: Tuning.least, screen: screen), display: true)
+        showPointer(for: held.edge)
+    }
+
+    private func letGoOfEdge() {
+        guard let held else { return }
+        self.held = nil
+        if frame.size != held.frame.size { corner = CGPoint(x: frame.maxX, y: frame.maxY) }
+        model.resizeEnded(from: held.frame.size, to: frame.size)
+    }
+
+    /// macOS may ignore this while another app is active, so the panel also lights up the edge itself.
+    func showPointer(for edge: PanelEdge?) {
+        guard let edge else { return NSCursor.arrow.set() }
+        guard #available(macOS 15, *) else {
+            // There is no public diagonal pointer before macOS 15.
+            if edge.isSubset(of: [.left, .right]) { NSCursor.resizeLeftRight.set() }
+            if edge.isSubset(of: [.top, .bottom]) { NSCursor.resizeUpDown.set() }
+            return
+        }
+        let position: NSCursor.FrameResizePosition = switch edge {
+        case .left: .left
+        case .right: .right
+        case .top: .top
+        case .bottom: .bottom
+        case [.left, .top]: .topLeft
+        case [.right, .top]: .topRight
+        case [.left, .bottom]: .bottomLeft
+        default: .bottomRight
+        }
+        NSCursor.frameResize(position: position, directions: .all).set()
     }
 
     /// Follows the mouse itself, because the gesture's coordinates move along with the window.

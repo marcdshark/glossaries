@@ -12,7 +12,8 @@ struct Ghostly: ViewModifier {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
 
-    private let shape = RoundedRectangle(cornerRadius: 24)
+    static let shape = RoundedRectangle(cornerRadius: 24)
+    private var shape: RoundedRectangle { Self.shape }
 
     func body(content: Content) -> some View {
         let look = look

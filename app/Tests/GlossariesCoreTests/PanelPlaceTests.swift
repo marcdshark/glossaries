@@ -61,52 +61,58 @@ private let size = CGSize(width: 480, height: 760)
 }
 
 /// The size you gave it yourself.
-@Suite struct OwnSize {
+@Suite struct SizeOfYourOwn {
     private let start = CGSize(width: 1100, height: 760)
     private let least = CGSize(width: 288, height: 260)
 
-    private func frame(own: CGSize?, on screen: CGRect, corner: CGPoint? = nil) -> CGRect {
+    private func frame(own: OwnSize, on screen: CGRect, corner: CGPoint? = nil) -> CGRect {
         PanelPlace.frame(
             size: start, share: 0.6, own: own, least: least, corner: corner, screens: [screen], current: screen, margin: 16)
     }
 
     @Test func winsFromTheStartingSizeAndItsShare() {
-        #expect(frame(own: nil, on: laptop).size == CGSize(width: 900, height: 760))
-        #expect(frame(own: CGSize(width: 1300, height: 500), on: laptop).size == CGSize(width: 1300, height: 500))
-        #expect(frame(own: CGSize(width: 400, height: 300), on: laptop).size == CGSize(width: 400, height: 300))
+        #expect(frame(own: OwnSize(), on: laptop).size == CGSize(width: 900, height: 760))
+        #expect(frame(own: OwnSize(width: 1300, height: 500), on: laptop).size == CGSize(width: 1300, height: 500))
+        #expect(frame(own: OwnSize(width: 400, height: 300), on: laptop).size == CGSize(width: 400, height: 300))
     }
 
     @Test func mayFillTheScreenButNotMore() {
-        #expect(frame(own: laptop.size, on: laptop) == laptop)
-        #expect(frame(own: CGSize(width: 5000, height: 5000), on: laptop) == laptop)
+        #expect(frame(own: OwnSize(width: 1500, height: 900), on: laptop) == laptop)
+        #expect(frame(own: OwnSize(width: 5000, height: 5000), on: laptop) == laptop)
     }
 
     @Test func neverTooSmallToBeUseful() {
-        #expect(frame(own: CGSize(width: 10, height: 10), on: laptop).size == least)
+        #expect(frame(own: OwnSize(width: 10, height: 10), on: laptop).size == least)
         let tiny = CGRect(x: 0, y: 0, width: 200, height: 200)
-        #expect(frame(own: CGSize(width: 10, height: 10), on: tiny) == tiny)
+        #expect(frame(own: OwnSize(width: 10, height: 10), on: tiny) == tiny)
     }
 
     @Test func keepsItsTopRightCorner() {
-        let frame = frame(own: CGSize(width: 700, height: 400), on: laptop, corner: CGPoint(x: 1000, y: 800))
+        let frame = frame(own: OwnSize(width: 700, height: 400), on: laptop, corner: CGPoint(x: 1000, y: 800))
         #expect(frame == CGRect(x: 300, y: 400, width: 700, height: 400))
     }
 
-    @Test func remembersWhatYouChange() {
-        let old = CGSize(width: 900, height: 760), new = CGSize(width: 700, height: 500)
-        #expect(PanelPlace.own(after: old, to: new, before: nil) == new)
-        #expect(PanelPlace.own(after: old, to: new, before: old) == new)
+    @Test func onlyTheSideYouDraggedIsYours() {
+        #expect(frame(own: OwnSize(height: 500), on: laptop).size == CGSize(width: 900, height: 500))
+        #expect(frame(own: OwnSize(height: 500), on: monitor).size == CGSize(width: 1100, height: 500))
+        #expect(frame(own: OwnSize(width: 400), on: laptop).size == CGSize(width: 400, height: 760))
     }
 
-    @Test func aClickOnTheEdgeChangesNothing() {
-        #expect(PanelPlace.own(after: size, to: size, before: nil) == nil)
-        #expect(PanelPlace.own(after: size, to: size, before: start) == start)
+    @Test func remembersEachSideOnItsOwn() {
+        let old = CGSize(width: 900, height: 760)
+        var own = OwnSize()
+        own.remember(from: old, to: old)
+        #expect(own == OwnSize())
+        own.remember(from: old, to: CGSize(width: 900, height: 500))
+        #expect(own == OwnSize(height: 500))
+        own.remember(from: CGSize(width: 900, height: 500), to: CGSize(width: 700, height: 500))
+        #expect(own == OwnSize(width: 700, height: 500))
     }
 
     /// It was wider than this screen. Making it lower here does not forget how wide it was.
     @Test func aSideYouLeaveAloneIsNotForgotten() {
-        let before = CGSize(width: 1800, height: 760)
-        let own = PanelPlace.own(after: CGSize(width: 1500, height: 760), to: CGSize(width: 1500, height: 500), before: before)
-        #expect(own == CGSize(width: 1800, height: 500))
+        var own = OwnSize(width: 1800, height: 760)
+        own.remember(from: CGSize(width: 1500, height: 760), to: CGSize(width: 1500, height: 500))
+        #expect(own == OwnSize(width: 1800, height: 500))
     }
 }

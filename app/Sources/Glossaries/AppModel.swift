@@ -31,8 +31,15 @@ final class AppModel {
     var keyCode: UInt16 { didSet { defaults.set(Int(keyCode), forKey: "keyCode"); resetState() } }
     var mode: PanelState.Mode { didSet { defaults.set(mode.rawValue, forKey: "mode"); resetState() } }
 
-    /// The size you gave the panel by dragging an edge. Nil until you do.
-    private(set) var ownSize: CGSize? { didSet { defaults.set(ownSize.map(NSStringFromSize), forKey: "size") } }
+    /// The size you gave the panel by dragging its edges.
+    private(set) var ownSize: OwnSize {
+        didSet {
+            defaults.set(ownSize.width, forKey: "width")
+            defaults.set(ownSize.height, forKey: "height")
+        }
+    }
+    /// The edge under the mouse, or the one you hold.
+    private(set) var edge: PanelEdge?
 
     /// The one that was open last, or the first.
     var glossary: Glossary? { glossaries.first { $0.id == glossaryID } ?? glossaries.first }
@@ -53,7 +60,7 @@ final class AppModel {
         keyCode = (defaults.object(forKey: "keyCode") == nil ? nil : UInt16(exactly: defaults.integer(forKey: "keyCode"))) ?? 63
         mode = defaults.string(forKey: "mode").flatMap(PanelState.Mode.init) ?? .press
         isSettingUp = defaults.object(forKey: "isSettingUp") as? Bool ?? true
-        ownSize = defaults.string(forKey: "size").map(NSSizeFromString)
+        ownSize = OwnSize(width: defaults.object(forKey: "width") as? CGFloat, height: defaults.object(forKey: "height") as? CGFloat)
         state = PanelState(key: DictationKey(code: 0), mode: .press)
         resetState()
         readFolder()
@@ -71,16 +78,21 @@ final class AppModel {
     }
 
     func backToStartingSize() {
-        ownSize = nil
+        ownSize = OwnSize()
         panel.updateSize()
     }
 
-    func resizeBegan() { handle(.resizeBegan) }
+    func resizeBegan(at edge: PanelEdge) {
+        handle(.resizeBegan)
+        self.edge = edge
+    }
 
     func resizeEnded(from old: CGSize, to new: CGSize) {
-        // Something may have closed the glossary while you were still holding the edge.
-        if !isMessage { ownSize = PanelPlace.own(after: old, to: new, before: ownSize) }
+        ownSize.remember(from: old, to: new)
+        // Not when something closed the glossary while you were still holding the edge.
+        guard state.isResizing else { return }
         handle(.resizeEnded)
+        findEdge(isDragging: false)
     }
 
     private func greet() {
@@ -108,11 +120,15 @@ final class AppModel {
             if !isAllowed {
                 startListening()
                 if isAllowed { handle(.open) }
-            } else if !KeyListener.isAllowed || listener?.isListening != true {
-                stopListening()
+            } else if !canListen {
+                // A single wrong answer must not close what you are reading.
+                try? await Task.sleep(for: .seconds(1))
+                if !canListen { stopListening() }
             }
         }
     }
+
+    private var canListen: Bool { KeyListener.isAllowed && listener?.isListening == true }
 
     private func startListening() {
         guard KeyListener.isAllowed else { return }
@@ -173,14 +189,22 @@ final class AppModel {
         guard new != .hidden || appearance != .hidden else { return }
         // The window comes first, so the view is there to be seen changing.
         panel.setShown(new != .hidden)
+        if edge != nil, new != .solid || isMessage { edge = nil }
         guard new != appearance else { return }
         let isOpening = appearance == .hidden
         appearance = new
         listener?.followsMouse = new != .hidden
         if isOpening {
             mouse = NSEvent.mouseLocation
-            if panel.frame.contains(mouse) { handle(.mouseEntered) }
+            if panel.frame.touches(mouse) { handle(.mouseEntered) }
         }
+    }
+
+    /// Shows which edge you can take hold of here.
+    private func findEdge(isDragging: Bool) {
+        let new = isDragging || isMessage || !state.isMouseOver ? nil : PanelEdge(at: mouse, of: panel.frame, reach: Tuning.grab)
+        if new != nil || edge != nil { panel.showPointer(for: new) }
+        if new != edge { edge = new }
     }
 
     private func mouseMoved(to point: CGPoint, isDragging: Bool) {
@@ -189,12 +213,13 @@ final class AppModel {
         mouse = point
         if isDragging {
             handle(.mouseDragged(distance: distance, closer: closer))
-        } else if panel.frame.contains(point) {
+        } else if panel.frame.touches(point) {
             handle(.mouseEntered)
         } else {
             handle(.mouseLeft)
             handle(.mouseMoved(distance: distance, closer: closer))
         }
+        if !state.isResizing { findEdge(isDragging: isDragging) }
 
         restTimer?.cancel()
         guard appearance == .solid, !state.isMouseOver else { return }
@@ -206,6 +231,9 @@ final class AppModel {
 }
 
 extension CGRect {
+    /// Also on its outermost points, which `contains` leaves out at the top and on the right.
+    fileprivate func touches(_ point: CGPoint) -> Bool { distance(to: point) == 0 }
+
     fileprivate func distance(to point: CGPoint) -> CGFloat {
         hypot(max(minX - point.x, 0, point.x - maxX), max(minY - point.y, 0, point.y - maxY))
     }

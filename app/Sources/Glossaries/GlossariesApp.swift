@@ -29,7 +29,7 @@ struct GlossariesApp: App {
                 }
             }
             Button(Words.chooseFolder, action: chooseFolder)
-            Button(Words.startingSize, action: model.backToStartingSize).disabled(model.ownSize == nil)
+            Button(Words.startingSize, action: model.backToStartingSize).disabled(model.ownSize == OwnSize())
             Divider()
             Button(Words.quit) { NSApp.terminate(nil) }
         } label: {

@@ -21,6 +21,7 @@ struct PanelView: View {
                 .accessibilityLabel(Words.close)
                 .padding(10)
             }
+            .overlay { EdgeGlow(edge: model.edge) }
             .modifier(Ghostly(appearance: appearance))
             .gesture(
                 DragGesture(minimumDistance: 3, coordinateSpace: .global)
@@ -85,6 +86,8 @@ private struct GlossaryView: View {
                 .padding(EdgeInsets(top: Self.top, leading: Tuning.edge, bottom: Tuning.edge, trailing: Tuning.edge))
             }
             .mask { softEnds }
+            // Next to the edge you can hold, not under it.
+            .contentMargins(.trailing, Tuning.grab, for: .scrollIndicators)
         }
     }
 
@@ -100,6 +103,42 @@ private struct GlossaryView: View {
     /// As many columns as fit. A block may be squeezed a little, for a scroll bar or a slightly smaller screen.
     private var column: GridItem {
         GridItem(.adaptive(minimum: Tuning.block * 0.9), spacing: Tuning.gap.width, alignment: .topLeading)
+    }
+}
+
+/// A soft light along the edge or corner you can take hold of.
+private struct EdgeGlow: View {
+    let edge: PanelEdge?
+
+    var body: some View {
+        ZStack {
+            if let edge {
+                Ghostly.shape
+                    .inset(by: 4)
+                    .strokeBorder(.primary.opacity(0.7), lineWidth: 3)
+                    .mask(alignment: alignment(edge)) { spot(edge).blur(radius: 10) }
+                    .transition(.opacity)
+                    .id(edge.rawValue)
+            }
+        }
+        .allowsHitTesting(false)
+        // The short wait keeps it quiet when the mouse only passes by.
+        .animation(.easeOut(duration: 0.2).delay(edge == nil ? 0 : 0.08), value: edge?.rawValue)
+    }
+
+    /// A corner lights up around the curve, a side along its whole length.
+    @ViewBuilder private func spot(_ edge: PanelEdge) -> some View {
+        switch edge {
+        case .left, .right: Rectangle().frame(width: 40).padding(.vertical, 50)
+        case .top, .bottom: Rectangle().frame(height: 40).padding(.horizontal, 50)
+        default: Circle().frame(width: 90, height: 90).offset(x: edge.contains(.left) ? -20 : 20, y: edge.contains(.top) ? -20 : 20)
+        }
+    }
+
+    private func alignment(_ edge: PanelEdge) -> Alignment {
+        Alignment(
+            horizontal: edge.contains(.left) ? .leading : edge.contains(.right) ? .trailing : .center,
+            vertical: edge.contains(.top) ? .top : edge.contains(.bottom) ? .bottom : .center)
     }
 }
 
