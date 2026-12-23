@@ -5,7 +5,7 @@ import SwiftUI
 enum Tuning {
     // MARK: How big, in points
 
-    /// Terms next to each other. The panel is as wide as this needs; on a small screen there are fewer.
+    /// Terms next to each other. The panel is as wide as this needs, up to its share of the screen; then there are fewer.
     static let columns = 4
     /// The width of one term with its explanation.
     static let block = 240.0
@@ -17,8 +17,10 @@ enum Tuning {
     static var size: CGSize {
         CGSize(width: Double(columns) * (block + gap.width) - gap.width + 2 * edge, height: height)
     }
+    /// The most of the screen's width the panel takes. 1 is all of it.
+    static let share = 0.65
     /// For a message instead of a glossary.
-    static let messageSize = CGSize(width: 440, height: 260)
+    static let messageSize = CGSize(width: 440, height: 270)
 
     /// How long the panel says it is ready after the app starts.
     static let greeting: Duration = .seconds(3)
@@ -32,15 +34,16 @@ enum Tuning {
 
     // MARK: How it looks. 1 is fully there, 0 is gone.
 
-    static let solid = Look(terms: 1, quiet: 1, halo: 0, shade: 0.6, glass: 1)
-    static let ghost = Look(terms: 0.72, quiet: 0, halo: 0.65, shade: 0, glass: 0.2)
+    static let solid = Look(terms: 1, quiet: 1, frost: 0, shade: 0.6, glass: 1)
+    static let ghost = Look(terms: 0.72, quiet: 0, frost: 1, shade: 0, glass: 0.2)
     /// Instead of both, when Reduce Transparency is on in System Settings.
-    static let opaque = Look(terms: 1, quiet: 1, halo: 0, shade: 1, glass: 0)
+    static let opaque = Look(terms: 1, quiet: 1, frost: 0, shade: 1, glass: 0)
     /// What it takes shape from, and dissolves into.
-    static let hidden = Look(terms: 0, quiet: 0, halo: 0, shade: 0, glass: 0, mist: 1)
+    static let hidden = Look(terms: 0, quiet: 0, frost: 0, shade: 0, glass: 0, mist: 1)
 
-    /// How soft the shade behind each term is, in points.
-    static let haloBlur = 9.0
+    /// The frosted glass behind each term in a ghost: how soft its edge is, and how far it reaches past the word, in points.
+    static let frostEdge = 9.0
+    static let frostReach = CGSize(width: 18, height: 12)
     /// The most a hidden panel is blurred, softened at the edge and lifted, in points.
     static let blur = 12.0
     static let softEdge = 70.0
@@ -59,8 +62,8 @@ struct Look: Equatable {
     var terms: Double
     /// Everything that is not a term: explanations and the glossary's name.
     var quiet: Double
-    /// A soft shade right behind each term, so it can be read when the panel itself is almost gone.
-    var halo: Double
+    /// Frosted glass right behind each term, so the text on the page behind it loses its shape.
+    var frost: Double
     var shade: Double
     var glass: Double
     /// 1 is a shapeless cloud, 0 is sharp and in place.

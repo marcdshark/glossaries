@@ -3,13 +3,14 @@ import CoreGraphics
 /// Decides where the panel goes. Remembered by its top right corner, so it stays put when its size changes.
 public enum PanelPlace {
     /// - Parameters:
+    ///   - share: the most of the screen's width it may take, from 0 to 1.
     ///   - corner: where you left it, or nil to start on the right of the current screen.
     ///   - screens: the usable part of every screen that is connected now.
     public static func frame(
-        size: CGSize, corner: CGPoint?, screens: [CGRect], current: CGRect, margin: CGFloat
+        size: CGSize, share: CGFloat = 1, corner: CGPoint?, screens: [CGRect], current: CGRect, margin: CGFloat
     ) -> CGRect {
         func frame(on screen: CGRect) -> CGRect {
-            let width = min(size.width, screen.width - 2 * margin)
+            let width = min(size.width, screen.width * share, screen.width - 2 * margin)
             let height = min(size.height, screen.height - 2 * margin)
             let corner = corner ?? CGPoint(x: screen.maxX - margin, y: screen.midY + height / 2)
             return CGRect(x: corner.x - width, y: corner.y - height, width: width, height: height)

@@ -17,6 +17,7 @@ struct PanelView: View {
                         .contentShape(.rect)
                 }
                 .buttonStyle(.plain)
+                .modifier(Fading())
                 .accessibilityLabel(Words.close)
                 .padding(10)
             }
@@ -27,22 +28,22 @@ struct PanelView: View {
                     .onEnded { _ in onDrag(true) })
     }
 
-    /// The messages during setup never turn into a ghost.
+    /// A message never turns into a ghost.
     private var appearance: PanelState.Appearance {
-        model.isSettingUp && model.appearance == .ghost ? .solid : model.appearance
+        model.isMessage && model.appearance == .ghost ? .solid : model.appearance
     }
 
     @ViewBuilder private var content: some View {
         if !model.isAllowed {
             MessageView(title: Words.permissionTitle, text: Words.permissionReason, ask: model.askPermission)
+        } else if model.glossary == nil {
+            MessageView(title: Words.noGlossariesTitle, text: Words.noGlossaries(in: model.folder.path))
         } else if model.isSettingUp {
             MessageView(title: Words.readyTitle, text: Words.ready(model.keyCode, model.mode))
         } else if model.isGreeting {
             MessageView(title: Words.greetingTitle, text: Words.greeting(model.keyCode, model.mode))
         } else if let glossary = model.glossary {
             GlossaryView(glossary: glossary).id(glossary.id)
-        } else {
-            Text(Words.noGlossaries(in: model.folder.path)).padding(40)
         }
     }
 }
@@ -66,7 +67,13 @@ private struct GlossaryView: View {
                         VStack(alignment: .leading, spacing: 1) {
                             Text(term.name)
                                 .font(.system(size: 18, weight: .bold))
-                                .background { Halo() }
+                                .opacity(look.terms)
+                                .background {
+                                    Frost()
+                                        .padding(.horizontal, -Tuning.frostReach.width)
+                                        .padding(.vertical, -Tuning.frostReach.height)
+                                        .opacity(look.frost)
+                                }
                             Text(term.explanation)
                                 .font(.system(size: 12))
                                 .foregroundStyle(.primary.opacity(0.7))
@@ -96,19 +103,6 @@ private struct GlossaryView: View {
     }
 }
 
-/// A soft shade right behind a word, so it can be read when the panel itself is almost gone.
-private struct Halo: View {
-    @Environment(\.look) private var look
-
-    var body: some View {
-        Capsule()
-            .fill(Color(nsColor: .windowBackgroundColor))
-            .padding(EdgeInsets(top: -2, leading: -10, bottom: -2, trailing: -10))
-            .blur(radius: Tuning.haloBlur)
-            .opacity(look.halo)
-    }
-}
-
 private struct MessageView: View {
     let title: String
     let text: String
@@ -118,9 +112,20 @@ private struct MessageView: View {
         VStack(spacing: 14) {
             Text(title).font(.system(size: 18, weight: .bold))
             Text(text).foregroundStyle(.primary.opacity(0.7))
-            if let ask { Button(Words.permissionButton, action: ask).controlSize(.large) }
+            if let ask {
+                Button(Words.permissionButton, action: ask).controlSize(.large)
+                Text(Words.permissionHint).font(.system(size: 12)).foregroundStyle(.primary.opacity(0.7))
+            }
         }
         .multilineTextAlignment(.center)
-        .padding(40)
+        .padding(EdgeInsets(top: 20, leading: 40, bottom: 20, trailing: 40))
+        .modifier(Fading())
     }
+}
+
+/// As faded as the terms.
+private struct Fading: ViewModifier {
+    @Environment(\.look) private var look
+
+    func body(content: Content) -> some View { content.opacity(look.terms) }
 }

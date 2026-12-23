@@ -38,6 +38,19 @@ final class KeyListener {
         if let mouseTap { CGEvent.tapEnable(tap: mouseTap, enable: false) }
     }
 
+    /// False once macOS no longer lets it listen.
+    var isListening: Bool {
+        restartStoppedTaps()
+        return tap.map { CGEvent.tapIsEnabled(tap: $0) } ?? false
+    }
+
+    /// Call this before letting go of it, because macOS would keep calling it.
+    func stop() {
+        for tap in [tap, mouseTap].compactMap({ $0 }) { CFMachPortInvalidate(tap) }
+        tap = nil
+        mouseTap = nil
+    }
+
     private func listen(to types: [CGEventType]) -> CFMachPort? {
         let tap = CGEvent.tapCreate(
             tap: .cgSessionEventTap,

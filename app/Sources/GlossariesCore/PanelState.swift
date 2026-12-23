@@ -77,6 +77,7 @@ public struct PanelState {
     private var isOpen = false
     private var isGhost = false
     public private(set) var isGreeting = false
+    private var isGreetingOver = false
     public private(set) var isMouseOver = false
     /// The last click began on the panel, so a drag moves the panel itself.
     private var isHeld = false
@@ -150,8 +151,10 @@ public struct PanelState {
             setOpen(true)
             isGreeting = true
         case .greeted:
-            if isGreeting { setOpen(false) }
+            isGreetingOver = isGreeting
         }
+        // A key that is down may be about to open the panel, so wait instead of hiding it in between.
+        if isGreetingOver, !isAlone { setOpen(false) }
     }
 
     private mutating func setDictating(_ dictating: Bool) {
@@ -165,6 +168,7 @@ public struct PanelState {
         isOpen = open
         isGhost = false
         isGreeting = false
+        isGreetingOver = false
         moved = (0, 0)
     }
 

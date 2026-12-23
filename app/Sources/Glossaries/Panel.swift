@@ -69,7 +69,7 @@ final class Panel: NSPanel {
         guard let current = NSScreen.main?.visibleFrame else { return }
         setFrame(
             PanelPlace.frame(
-                size: size, corner: corner, screens: NSScreen.screens.map(\.visibleFrame),
+                size: size, share: Tuning.share, corner: corner, screens: NSScreen.screens.map(\.visibleFrame),
                 current: current, margin: Self.margin),
             display: true)
         // Takes its new size at once. Otherwise the view would grow into it while it takes shape.

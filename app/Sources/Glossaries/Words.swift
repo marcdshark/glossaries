@@ -1,3 +1,4 @@
+import Foundation
 import GlossariesCore
 
 /// Every word the app shows.
@@ -20,6 +21,7 @@ enum Words {
         """
     static let permissionMenuItem = "Allow Your Dictation Key…"
     static let permissionButton = "Open Settings"
+    static let permissionHint = "Still here after switching it on? Quit and reopen the app."
 
     static let readyTitle = "You’re all set"
     static func ready(_ keyCode: UInt16, _ mode: PanelState.Mode) -> String {
@@ -35,7 +37,10 @@ enum Words {
         "\(mode == .press ? "Press" : "Hold") \(keyName(keyCode)) and start talking."
     }
 
-    static func noGlossaries(in folder: String) -> String { "There are no glossaries in \(folder)." }
+    static let noGlossariesTitle = "No glossaries here"
+    static func noGlossaries(in folder: String) -> String {
+        "There are none in \((folder as NSString).abbreviatingWithTildeInPath). Click the book in the menu bar to choose another folder."
+    }
 
     private static func keyName(_ code: UInt16) -> String { keys.first { $0.code == code }?.name ?? "your dictation key" }
 

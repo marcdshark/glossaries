@@ -18,9 +18,15 @@ final class AppModel {
     /// The app has just started and says for a moment that it is ready.
     private(set) var isGreeting = false
     /// The panel says something instead of showing a glossary.
-    var isMessage: Bool { !isAllowed || isSettingUp || isGreeting }
+    var isMessage: Bool { !isAllowed || isSettingUp || isGreeting || glossary == nil }
 
-    var folder: URL { didSet { defaults.set(folder.path, forKey: "folder"); readFolder() } }
+    var folder: URL {
+        didSet {
+            defaults.set(folder.path, forKey: "folder")
+            readFolder()
+            show(state.appearance)
+        }
+    }
     var glossaryID: String { didSet { defaults.set(glossaryID, forKey: "glossary") } }
     var keyCode: UInt16 { didSet { defaults.set(Int(keyCode), forKey: "keyCode"); resetState() } }
     var mode: PanelState.Mode { didSet { defaults.set(mode.rawValue, forKey: "mode"); resetState() } }
@@ -31,6 +37,7 @@ final class AppModel {
     @ObservationIgnored private let defaults = UserDefaults.standard
     @ObservationIgnored private var state: PanelState
     @ObservationIgnored private var holdTimer: Task<Void, Never>?
+    @ObservationIgnored private var greetingTimer: Task<Void, Never>?
     @ObservationIgnored private var restTimer: Task<Void, Never>?
     @ObservationIgnored private var mouse = CGPoint.zero
     @ObservationIgnored private var listener: KeyListener?
@@ -46,11 +53,27 @@ final class AppModel {
         state = PanelState(key: DictationKey(code: 0), mode: .press)
         resetState()
         readFolder()
-        Task { await listen() }
+        Task { await start() }
     }
 
     func open() { handle(.open) }
     func close() { handle(.close) }
+
+    /// The app was started, or opened again while it runs. Setting up, the panel stays open to say what to do next.
+    /// After that it only says for a moment that it is ready.
+    func welcome() {
+        guard appearance == .hidden || state.isGreeting else { return }
+        if isSettingUp { handle(.open) } else { greet() }
+    }
+
+    private func greet() {
+        handle(.greet)
+        greetingTimer?.cancel()
+        greetingTimer = Task {
+            try? await Task.sleep(for: Tuning.greeting)
+            if !Task.isCancelled { handle(.greeted) }
+        }
+    }
 
     /// Adds the app to the Input Monitoring list, then opens that list.
     func askPermission() {
@@ -58,19 +81,20 @@ final class AppModel {
         NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_ListenEvent")!)
     }
 
-    /// Starts listening, or shows why it cannot and keeps trying until the permission is there.
-    /// While setting up, the panel stays open to say what to do next. After that it only says it is ready.
-    private func listen() async {
+    /// Starts listening, or shows why it cannot. Then keeps checking, because the permission can come and go at any time.
+    private func start() async {
         startListening()
         if !isAllowed { isSettingUp = true }
-        handle(isSettingUp ? .open : .greet)
-        while !isAllowed {
-            try? await Task.sleep(for: .seconds(1))
-            startListening()
+        welcome()
+        while true {
+            try? await Task.sleep(for: isAllowed ? .seconds(5) : .seconds(1))
+            if !isAllowed {
+                startListening()
+                if isAllowed { handle(.open) }
+            } else if !KeyListener.isAllowed || listener?.isListening != true {
+                stopListening()
+            }
         }
-        listener?.followsMouse = appearance != .hidden
-        try? await Task.sleep(for: Tuning.greeting)
-        handle(.greeted)
     }
 
     private func startListening() {
@@ -82,21 +106,37 @@ final class AppModel {
                 handle(.keyUp(keyCode))
             },
             onMouse: { [weak self] in self?.mouseMoved(to: $0, isDragging: $1) })
+        listener?.followsMouse = appearance != .hidden
         isAllowed = listener != nil
+    }
+
+    /// The permission is gone. Whatever the panel showed, it now says so.
+    private func stopListening() {
+        listener?.stop()
+        listener = nil
+        isAllowed = false
+        isSettingUp = true
+        state = newState()
+        handle(.open)
     }
 
     private func readFolder() { glossaries = Glossary.read(folder: folder) }
 
     private func resetState() {
         // The messages stay up while you choose your key.
+        let wasGreeting = state.isGreeting
         let keepsMessage = isSettingUp && state.appearance != .hidden
-        state = PanelState(key: DictationKey(code: keyCode), mode: mode, nudge: Tuning.nudge)
-        handle(keepsMessage ? .open : .close)
+        state = newState()
+        if wasGreeting { greet() } else { handle(keepsMessage ? .open : .close) }
+    }
+
+    private func newState() -> PanelState {
+        PanelState(key: DictationKey(code: keyCode), mode: mode, nudge: Tuning.nudge)
     }
 
     private func handle(_ event: PanelState.Event) {
         state.handle(event)
-        if state.isDictating, isAllowed, isSettingUp { isSettingUp = false }
+        if state.isDictating, isAllowed, isSettingUp, glossary != nil { isSettingUp = false }
         // The words stay while it dissolves.
         if state.appearance != .hidden, isGreeting != state.isGreeting { isGreeting = state.isGreeting }
         show(state.appearance)

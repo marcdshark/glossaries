@@ -445,6 +445,52 @@ extension PanelState {
         #expect(panel.appearance == .hidden)
     }
 
+    @Test func holdingTheKeyWhenTheMomentEndsDoesNotHideItInBetween() {
+        var panel = greeting(.hold)
+        panel.down(fn)
+        panel.handle(.greeted)
+        #expect(panel.appearance == .solid)
+        panel.handle(.heldLongEnough)
+        #expect(panel.appearance == .solid)
+        #expect(!panel.isGreeting)
+        panel.handle(.keyUp(fn))
+        #expect(panel.appearance == .hidden)
+    }
+
+    @Test func pressingTheKeyWhenTheMomentEndsDoesNotHideItInBetween() {
+        var panel = greeting()
+        panel.down(fn)
+        panel.handle(.greeted)
+        #expect(panel.appearance == .solid)
+        panel.handle(.keyUp(fn))
+        #expect(panel.appearance == .solid)
+        #expect(!panel.isGreeting)
+    }
+
+    @Test func aTapOrACombinationWhenTheMomentEndsStillLetsItGo() {
+        var tapped = greeting(.hold)
+        tapped.down(fn)
+        tapped.handle(.greeted)
+        tapped.handle(.keyUp(fn))
+        #expect(tapped.appearance == .hidden)
+
+        var combined = greeting()
+        combined.down(fn)
+        combined.handle(.greeted)
+        combined.down(leftArrow, .fn)
+        #expect(combined.appearance == .hidden)
+    }
+
+    @Test func greetedAgainItStaysForAWholeMoment() {
+        var panel = greeting()
+        panel.down(fn)
+        panel.handle(.greeted)
+        panel.handle(.greet)
+        panel.down(leftArrow, .fn)
+        #expect(panel.isGreeting)
+        #expect(panel.appearance == .solid)
+    }
+
     @Test func openingByHandReplacesIt() {
         var panel = greeting()
         panel.handle(.open)

@@ -31,6 +31,22 @@ private let size = CGSize(width: 480, height: 760)
         #expect(frame == CGRect(x: 0, y: 0, width: 480, height: 760))
     }
 
+    @Test func takesNoMoreThanItsShareOfTheWidth() {
+        let wide = CGSize(width: 1200, height: 760)
+        func width(on screen: CGRect) -> CGFloat {
+            PanelPlace.frame(size: wide, share: 0.6, corner: nil, screens: [screen], current: screen, margin: 16).width
+        }
+        #expect(width(on: laptop) == 900)
+        #expect(width(on: CGRect(x: 0, y: 0, width: 2560, height: 1440)) == 1200)
+    }
+
+    @Test func theShareIsThatOfTheScreenItIsOn() {
+        let wide = CGSize(width: 1200, height: 760)
+        let corner = CGPoint(x: 3400, y: 900)
+        let frame = PanelPlace.frame(size: wide, share: 0.6, corner: corner, screens: [laptop, monitor], current: laptop, margin: 16)
+        #expect(frame.width == 1152)
+    }
+
     @Test func shrinksToFitASmallScreen() {
         let small = CGRect(x: 0, y: 0, width: 1000, height: 600)
         let wide = CGSize(width: 1200, height: 760)

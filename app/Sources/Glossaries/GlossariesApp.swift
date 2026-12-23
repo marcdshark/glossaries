@@ -4,9 +4,11 @@ import SwiftUI
 
 @main
 struct GlossariesApp: App {
-    @State private var model = AppModel()
+    @NSApplicationDelegateAdaptor private var delegate: AppDelegate
+    private var model: AppModel { delegate.model }
 
     var body: some Scene {
+        @Bindable var model = model
         MenuBarExtra {
             if !model.isAllowed {
                 Button(Words.permissionMenuItem, action: model.open)
@@ -43,5 +45,16 @@ struct GlossariesApp: App {
         chooser.directoryURL = model.folder
         NSApp.activate()
         if chooser.runModal() == .OK, let folder = chooser.url { model.folder = folder }
+    }
+}
+
+@MainActor
+private final class AppDelegate: NSObject, NSApplicationDelegate {
+    let model = AppModel()
+
+    /// Opening the app while it already runs looks the same as starting it.
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows: Bool) -> Bool {
+        model.welcome()
+        return false
     }
 }

@@ -19,7 +19,6 @@ struct Ghostly: ViewModifier {
         let mist = reduceMotion ? 0 : look.mist
         content
             .environment(\.look, look)
-            .opacity(look.terms)
             .blur(radius: mist * Tuning.blur)
             .animation(animation(solid: Tuning.solidWords), value: appearance)
             .background {
@@ -59,6 +58,37 @@ struct Ghostly: ViewModifier {
         case .solid: .smooth(duration: solid)
         }
     }
+}
+
+/// Frosted glass with a soft edge. Blurs what is behind the window, also before macOS 26.
+struct Frost: NSViewRepresentable {
+    func makeNSView(context: Context) -> NSVisualEffectView {
+        let view = NSVisualEffectView()
+        view.material = .popover
+        view.blendingMode = .behindWindow
+        view.state = .active
+        view.maskImage = Self.mask
+        return view
+    }
+
+    func updateNSView(_ view: NSVisualEffectView, context: Context) {}
+
+    private static let mask: NSImage = {
+        let soft = Tuning.frostEdge, side = 4 * soft + 1
+        let image = NSImage(size: NSSize(width: side, height: side), flipped: false) { rect in
+            let shadow = NSShadow()
+            shadow.shadowColor = .black
+            shadow.shadowBlurRadius = soft
+            shadow.shadowOffset = NSSize(width: 0, height: 2 * side)
+            shadow.set()
+            // Only the shadow lands in the image. The shape itself is drawn below it.
+            NSBezierPath(roundedRect: rect.insetBy(dx: soft, dy: soft).offsetBy(dx: 0, dy: -2 * side), xRadius: soft, yRadius: soft).fill()
+            return true
+        }
+        image.capInsets = NSEdgeInsets(top: 2 * soft, left: 2 * soft, bottom: 2 * soft, right: 2 * soft)
+        image.resizingMode = .stretch
+        return image
+    }()
 }
 
 private struct Blur: NSViewRepresentable {
