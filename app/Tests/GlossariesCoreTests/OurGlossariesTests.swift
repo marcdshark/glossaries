@@ -9,10 +9,13 @@ private struct Home {
     let ours: OurGlossaries
     static let start = Date(timeIntervalSinceReferenceDate: 1_000_000)
 
-    init(_ glossaries: [String: String] = ["code/swift": glossary("Swift", "Actor"), "music/theory": glossary("Theory", "Chord")]) throws {
+    init(
+        _ glossaries: [String: String] = ["code/swift": glossary("Swift", "Actor"), "music/theory": glossary("Theory", "Chord")],
+        trade: @escaping OurGlossaries.Trade = OurGlossaries.trade
+    ) throws {
         folder = try TestFolder()
         fake = FakeRepo(glossaries)
-        ours = OurGlossaries(repo: fake.repo, records: folder.base.appending(path: "Records"))
+        ours = OurGlossaries(repo: fake.repo, records: folder.base.appending(path: "Records"), trade: trade)
     }
 
     var place: URL { folder.url.appending(path: "Glossaries") }
@@ -31,6 +34,13 @@ private struct Home {
     func text(_ id: String) -> String? { files["Glossaries/\(id).md"] }
     func write(_ id: String, _ text: String) throws { try folder.write("Glossaries/\(id).md", text) }
     func delete(_ id: String) throws { try folder.delete("Glossaries/\(id).md") }
+
+    func at(_ name: String) -> URL { folder.url.appending(path: name) }
+    /// Copies like the command line and Finder do, with everything macOS keeps about it.
+    func copy(_ one: String, to other: String) throws { try FileManager.default.copyItem(at: at(one), to: at(other)) }
+    func change(_ id: String, mode: Int) throws {
+        try FileManager.default.setAttributes([.posixPermissions: mode], ofItemAtPath: place.appending(path: id).path)
+    }
 
     var records: [URL] {
         (try? FileManager.default.contentsOfDirectory(at: folder.base.appending(path: "Records"), includingPropertiesForKeys: nil)) ?? []
@@ -100,15 +110,89 @@ private struct Home {
         #expect(home.fake.requests.count == 1)
     }
 
-    @Test func stoppingItLeavesNothing() async throws {
+    @Test func stoppingItLeavesNothingAndYouCanStartAgain() async throws {
         let home = try Home()
         let (ours, place) = (home.ours, home.place)
         home.fake.delay = .seconds(5)
         let task = Task { try await ours.install(at: place) }
         try await Task.sleep(for: .milliseconds(50))
         task.cancel()
+        // A new click right after that starts anew.
+        home.fake.delay = nil
+        #expect(try await ours.install(at: place).count == 2)
         await #expect(throws: (any Error).self) { try await task.value }
-        #expect(!FileManager.default.fileExists(atPath: home.place.path))
+        #expect(home.files.count == 2)
+    }
+}
+
+/// Which folders the app counts as its own.
+@Suite struct FoldersOfOurs {
+    private let newer = ["code/swift": glossary("Swift", "Task"), "music/theory": glossary("Theory", "Chord"), "games/poker": glossary("Poker", "Fold")]
+
+    @Test func aCopyIsYours() async throws {
+        let home = try Home()
+        try await home.install()
+        try home.copy("Glossaries", to: "Copy")
+        home.fake.glossaries = newer
+        #expect(await home.ours.news(in: home.at("Copy"), checkAfter: 0) == nil)
+        await #expect(throws: Trouble.noAccess) { try await home.ours.update(home.at("Copy")) }
+        #expect(home.fake.requests == [OurRepo.archive])
+        #expect(await home.news(after: 100) == News(new: 1, updated: 1))
+    }
+
+    @Test func aBackupYouPutBackIsUpdatedAgain() async throws {
+        let home = try Home()
+        try await home.install()
+        try home.copy("Glossaries", to: "Backup")
+        home.fake.glossaries = newer
+        _ = try await home.ours.update(home.place)
+        try home.write("music/theory", "mine")
+        try home.folder.delete("Glossaries")
+        // In its old place, and then as the only one left somewhere else.
+        try home.copy("Backup", to: "Glossaries")
+        #expect(await home.news() == News(new: 0, updated: 1))
+        try home.folder.delete("Glossaries")
+        #expect(try await home.ours.update(home.at("Backup")) == Outcome(updated: ["Swift"]))
+        #expect(home.files["Backup/code/swift.md"] == glossary("Swift", "Task"))
+    }
+
+    @Test(arguments: ["Glossaries/.git/HEAD", ".git/HEAD", ".git"])
+    func oneInAGitRepoIsYours(path: String) async throws {
+        let home = try Home()
+        try await home.install()
+        try home.folder.write(path, "x")
+        home.fake.glossaries = newer
+        #expect(await home.news(after: 1000) == nil)
+        await #expect(throws: Trouble.noAccess) { try await home.ours.update(home.place) }
+        #expect(home.fake.requests.count == 1)
+    }
+
+    /// What is the same as ours counts as ours. The rest counts as yours, also what is not there.
+    @Test(arguments: [true, false]) func aRecordThatIsDamagedOrGoneIsMadeAgain(isGone: Bool) async throws {
+        let home = try Home(["a/same": glossary("Same", "1"), "a/changed": glossary("Changed", "1"), "a/deleted": glossary("Deleted", "1")])
+        try await home.install()
+        try home.write("a/changed", "mine")
+        try home.delete("a/deleted")
+        if isGone { try FileManager.default.removeItem(at: home.records[0]) } else { try Data("{".utf8).write(to: home.records[0]) }
+
+        // Still ours, also while it cannot find out more.
+        home.fake.trouble = URLError(.notConnectedToInternet)
+        #expect(await home.news() == News(new: 0, updated: 0))
+        home.fake.trouble = nil
+        #expect(await home.news() == News(new: 0, updated: 0))
+
+        for id in ["same", "changed", "deleted", "new"] { home.fake.glossaries["a/\(id)"] = glossary(id.capitalized, "2") }
+        #expect(await home.news(after: 100) == News(new: 1, updated: 1))
+        #expect(try await home.ours.update(home.place) == Outcome(added: ["New"], updated: ["Same"], kept: ["Changed"], gone: ["Deleted"]))
+    }
+
+    @Test func aClickAlsoMakesTheRecordAgain() async throws {
+        let home = try Home()
+        try await home.install()
+        try Data().write(to: home.records[0])
+        #expect(try await home.ours.update(home.place) == Outcome())
+        home.fake.glossaries = newer
+        #expect(try await home.ours.update(home.place) == Outcome(added: ["Poker"], updated: ["Swift"]))
     }
 }
 
@@ -297,21 +381,25 @@ private struct Home {
         #expect(home.files["outside/two.md"] == nil)
     }
 
-    /// In one step, and in two for a disk that cannot do that.
-    @Test(arguments: [true, false])
-    func whatYouSaveInTheLastMomentStays(inOneStep: Bool) throws {
-        let folder = try TestFolder()
-        try folder.write("yours.md", "just saved")
-        try folder.write("ours.md", "new")
+    /// In one step, and in two for a disk that cannot do that. Whatever is there now and is not certainly ours goes back.
+    @Test(arguments: [true, false], ["saved", "locked", "unreadable", "link", "folder"])
+    func whatYouDoInTheLastMomentStays(inOneStep: Bool, what: String) throws {
+        let folder = try TestFolder(), files = FileManager.default
         let (yours, ours) = (folder.url.appending(path: "yours.md"), folder.url.appending(path: "ours.md"))
-        func trade(ifStill text: String) throws -> Bool {
-            let hash = Data(text.utf8).gitHash
-            return inOneStep ? try OurGlossaries.swap(ours, with: yours, ifStill: hash) : try OurGlossaries.replace(yours, with: ours, ifStill: hash)
+        try folder.write("ours.md", "new")
+        switch what {
+        case "link":
+            try folder.write("elsewhere.md", "old")
+            try files.createSymbolicLink(at: yours, withDestinationURL: folder.url.appending(path: "elsewhere.md"))
+        case "folder": try folder.write("yours.md/precious.txt", "precious")
+        default: try folder.write("yours.md", what == "saved" ? "just saved" : "old")
         }
-        #expect(try !trade(ifStill: "old"))
-        #expect(try String(contentsOf: yours, encoding: .utf8) == "just saved")
-        #expect(try trade(ifStill: "just saved"))
-        #expect(try String(contentsOf: yours, encoding: .utf8) == "new")
+        if what == "locked" { try files.setAttributes([.posixPermissions: 0o444], ofItemAtPath: yours.path) }
+        if what == "unreadable" { try files.setAttributes([.posixPermissions: 0], ofItemAtPath: yours.path) }
+        let before = try files.attributesOfItem(atPath: yours.path)[.systemFileNumber] as? Int
+        let trade: OurGlossaries.Trade = inOneStep ? OurGlossaries.trade : cannotTrade
+        #expect(try OurGlossaries.swap(ours, with: yours, ifStill: [Data("old".utf8).gitHash], trade) == .kept)
+        #expect(try files.attributesOfItem(atPath: yours.path)[.systemFileNumber] as? Int == before)
     }
 
     @Test func tagsYouGaveAFileStay() async throws {
@@ -342,19 +430,76 @@ private struct Home {
         #expect(try await home.ours.update(home.place) == Outcome(added: ["Poker"]))
     }
 
-    @Test func aPartThatCannotBeWrittenIsTriedAgain() async throws {
+    @Test func aPartThatCannotBeWrittenIsNamedAndTriedAgain() async throws {
         let home = try Home()
         try await home.install()
         home.fake.glossaries["games/poker"] = glossary("Poker", "Fold")
         home.fake.glossaries["code/swift"] = glossary("Swift", "Task")
-        let area = home.place.appending(path: "code").path
-        try FileManager.default.setAttributes([.posixPermissions: 0o555], ofItemAtPath: area)
-        await #expect(throws: Trouble.noAccess) { try await home.ours.update(home.place) }
-        try FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: area)
+        try home.change("code", mode: 0o555)
+        #expect(try await home.ours.update(home.place) == Outcome(added: ["Poker"], failed: ["Swift"]))
         #expect(home.text("code/swift") == glossary("Swift", "Actor"))
-        #expect(home.text("games/poker") == glossary("Poker", "Fold"))
         #expect(await home.news() == News(new: 0, updated: 1))
+        // Nothing worked at all.
+        await #expect(throws: Trouble.noAccess) { try await home.ours.update(home.place) }
+        try home.change("code", mode: 0o755)
         #expect(try await home.ours.update(home.place) == Outcome(updated: ["Swift"]))
+    }
+
+    @Test func aFileYouMadeReadOnlyIsLeftAlone() async throws {
+        let home = try Home()
+        try await home.install()
+        try home.change("code/swift.md", mode: 0o444)
+        try home.change("music/theory.md", mode: 0o600)
+        home.fake.glossaries = ["code/swift": glossary("Swift", "Task"), "music/theory": glossary("Theory", "Scale")]
+        #expect(try await home.ours.update(home.place) == Outcome(updated: ["Theory"], kept: ["Swift"]))
+        #expect(home.text("code/swift") == glossary("Swift", "Actor"))
+        let mode = try FileManager.default.attributesOfItem(atPath: home.place.path + "/music/theory.md")[.posixPermissions] as? Int
+        #expect(mode == 0o600)
+    }
+
+    /// You save in the last moment, and after that the disk does not trade anymore.
+    @Test func whatCannotGoBackIsKeptAndNamed() async throws {
+        let count = Count()
+        let home = try Home(trade: { new, old in
+            if count.next() > 1 { throw POSIXError(.EIO) }
+            try Data("just saved".utf8).write(to: old)
+            try OurGlossaries.trade(new, old)
+        })
+        try await home.install()
+        home.fake.glossaries["code/swift"] = glossary("Swift", "Task")
+        let outcome = try await home.ours.update(home.place)
+        #expect(outcome.updated.isEmpty)
+        let aside = try #require(outcome.aside.first)
+        #expect(try String(contentsOf: aside, encoding: .utf8) == "just saved")
+        try FileManager.default.removeItem(at: aside.deletingLastPathComponent().deletingLastPathComponent())
+    }
+
+    /// Many external disks cannot trade two files.
+    @Test func aDiskThatCannotTradeDoesItInTwoSteps() async throws {
+        let home = try Home(trade: cannotTrade)
+        try await home.install()
+        try home.write("music/theory", "mine")
+        home.fake.glossaries = ["code/swift": glossary("Swift", "Task"), "music/theory": glossary("Theory", "Scale")]
+        #expect(try await home.ours.update(home.place) == Outcome(updated: ["Swift"], kept: ["Theory"]))
+        #expect(home.text("code/swift") == glossary("Swift", "Task"))
+        #expect(home.text("music/theory") == "mine")
+    }
+
+    /// On such a disk the app quit between the two steps, so the glossary is gone. You did not delete it.
+    @Test func quittingBetweenTheTwoStepsBringsItBack() async throws {
+        let home = try Home()
+        try await home.install()
+        home.fake.glossaries["code/swift"] = glossary("Swift", "Task")
+        var record = try #require(Record(of: home.place.resolvingSymlinksInPath(), in: home.folder.base.appending(path: "Records")))
+        record.latest = home.fake.glossaries.mapValues { Data($0.utf8).gitHash }
+        record.replacing = ["code/swift"]
+        try record.save(in: home.folder.base.appending(path: "Records"))
+        try home.delete("code/swift")
+        #expect(await home.news() == News(new: 1, updated: 0))
+        #expect(try await home.ours.update(home.place) == Outcome(added: ["Swift"]))
+        // From now on it stays away when you delete it.
+        try home.delete("code/swift")
+        #expect(await home.news() == News(new: 0, updated: 0))
     }
 
     /// The app quit after it wrote down what it was about to do, with only some of it done.
@@ -362,8 +507,8 @@ private struct Home {
         let home = try Home(["a/done": glossary("Done", "1"), "a/not": glossary("Not", "1"), "a/mine": glossary("Mine", "1")])
         try await home.install()
         let next = ["a/done", "a/not", "a/mine", "a/new", "a/later"].reduce(into: [:]) { $0[$1] = glossary($1, "2") }
-        var record = try #require(Record(of: home.place, in: home.folder.base.appending(path: "Records")))
-        record.pending = next.reduce(into: [:]) { $0[$1.key] = .init(hash: Data($1.value.utf8).gitHash, place: $1.key) }
+        var record = try #require(Record(of: home.place.resolvingSymlinksInPath(), in: home.folder.base.appending(path: "Records")))
+        record.latest = next.mapValues { Data($0.utf8).gitHash }
         try record.save(in: home.folder.base.appending(path: "Records"))
         try home.write("a/done", next["a/done"]!)
         try home.write("a/new", next["a/new"]!)
@@ -400,4 +545,11 @@ private struct Home {
         #expect(Set(home.files.keys) == ["Glossaries/code/swift.md", "Glossaries/music/theory.md"])
         #expect(home.records.count == 1)
     }
+}
+
+private let cannotTrade: OurGlossaries.Trade = { _, _ in throw POSIXError(.ENOTSUP) }
+
+private final class Count: @unchecked Sendable {
+    private var count = 0
+    func next() -> Int { count += 1; return count }
 }

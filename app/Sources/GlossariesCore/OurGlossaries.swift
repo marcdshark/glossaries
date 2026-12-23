@@ -14,6 +14,10 @@ public struct Outcome: Equatable, Sendable {
     public var kept: [String] = []
     /// Left out, because you deleted or renamed them.
     public var gone: [String] = []
+    /// Could not be written, while others could.
+    public var failed: [String] = []
+    /// What you saved in the last moment and could not be put back, and where that is now.
+    public var aside: [URL] = []
 }
 
 public struct Installed: Equatable, Sendable {
@@ -25,18 +29,21 @@ public struct Installed: Equatable, Sendable {
 public actor OurGlossaries {
     private let repo: OurRepo
     private let records: URL
+    private let trade: Trade
     private var installing: Task<Installed, Error>?
 
     /// - Parameter records: where to remember what it wrote. Not in the folder with the glossaries.
-    public init(repo: OurRepo, records: URL) { (self.repo, self.records) = (repo, records) }
+    public init(repo: OurRepo, records: URL) { self.init(repo: repo, records: records, trade: Self.trade) }
+
+    init(repo: OurRepo, records: URL, trade: @escaping Trade) { (self.repo, self.records, self.trade) = (repo, records, trade) }
 
     // MARK: Installing
 
     /// Makes a new folder with all of them, or nothing at all. If there is anything at `place`, it takes the next free name.
-    /// A second click gets the same folder.
+    /// A second click gets the same folder, unless you stopped the first.
     public func install(at place: URL, now: Date = .now) async throws -> Installed {
-        let task = installing ?? Task {
-            defer { installing = nil }
+        let running = installing.flatMap { $0.isCancelled ? nil : $0 }
+        let task = running ?? Task {
             do {
                 let files = try await repo.files()
                 try Task.checkCancellation()
@@ -44,6 +51,7 @@ public actor OurGlossaries {
             } catch { throw Trouble(error) }
         }
         installing = task
+        defer { if installing == task { installing = nil } }
         return try await withTaskCancellationHandler { try await task.value } onCancel: { task.cancel() }
     }
 
@@ -51,13 +59,16 @@ public actor OurGlossaries {
         let home = place.deletingLastPathComponent(), name = place.lastPathComponent
         let workshop = try Self.workshop(for: home)
         defer { try? FileManager.default.removeItem(at: workshop) }
-        let folder = workshop.appending(path: name), record = Record(files: files, at: now)
+        let folder = workshop.appending(path: name)
+        var record = Record(files: files, at: now)
         for (id, data) in files { try Self.write(data, to: folder.appending(path: id + ".md")) }
         try record.mark(folder)
-        // Before the folder is there. A record without a folder does no harm.
-        try record.save(in: records)
+        record.isAt(folder)
         for number in 1...999 {
             let free = home.appending(path: number == 1 ? name : "\(name) \(number)")
+            // Before the folder is there. A record without a folder does no harm.
+            record.path = free.path
+            try record.save(in: records)
             if try Self.move(folder, to: free) { return Installed(folder: free, count: files.count) }
         }
         throw Trouble.noAccess
@@ -74,7 +85,7 @@ public actor OurGlossaries {
         // Read again, because a click may have changed it in the meantime.
         let folder = folder.resolvingSymlinksInPath()
         guard var record = Record(of: folder, in: records) else { return nil }
-        if let latest { (record.latest, record.checked) = (latest, now) }
+        if let latest { record.saw(latest, at: now) }
         let plan = Plan(for: record.latest, &record, in: folder)
         try? record.save(in: records)
         return News(new: plan.add.count, updated: plan.update.count)
@@ -96,43 +107,49 @@ public actor OurGlossaries {
 
     private func update(_ folder: URL, to files: [String: Data], _ record: Record, now: Date) throws -> Outcome {
         var record = record
-        (record.latest, record.checked) = (files.mapValues(\.gitHash), now)
+        record.saw(files.mapValues(\.gitHash), at: now)
         var plan = Plan(for: record.latest, &record, in: folder)
 
         let workshop = try Self.workshop(for: folder)
-        defer { try? FileManager.default.removeItem(at: workshop) }
+        var aside: [URL] = []
+        defer { if aside.isEmpty { try? FileManager.default.removeItem(at: workshop) } }
         func ready(_ id: String) -> URL { workshop.appending(path: id + ".md") }
-        for id in plan.add + plan.update {
-            try Self.write(files[id]!, to: ready(id))
-            // If the app quits after this, it finds out later which ones it had done.
-            record.pending[id] = .init(hash: record.latest[id]!, place: record.files[id]?.place ?? id)
-        }
+        for id in plan.add + plan.update { try Self.write(files[id]!, to: ready(id)) }
+        // If the app quits after this, it finds out later which ones it had done.
+        record.replacing = plan.update
         try record.save(in: records)
 
-        var done: Set<String> = [], failure: Error?
-        for (id, entry) in record.pending {
-            let place = folder.appending(path: entry.place + ".md")
+        var done: Set<String> = [], failed: [String] = [], failure: Error?
+        for id in plan.add + plan.update {
+            let old = record.files[id], place = folder.appending(path: (old?.place ?? id) + ".md")
             do {
-                let isDone = if let old = record.files[id] {
-                    try Self.swap(ready(id), with: place, ifStill: old.hash)
+                let result: Swap = if let old {
+                    try Self.swap(ready(id), with: place, ifStill: old.earlier.union([old.hash]), trade)
                 } else {
-                    try Self.add(ready(id), at: place)
+                    try Self.add(ready(id), at: place) ? .done : .kept
                 }
-                if isDone { done.insert(id) } else { plan.kept.append(id) }
-            } catch { failure = failure ?? error }
+                switch result {
+                case .done: done.insert(id)
+                case .kept: plan.kept.append(id)
+                case .aside(let file): aside.append(file)
+                }
+            } catch {
+                failed.append(id)
+                failure = failure ?? error
+            }
         }
-        for id in done { record.files[id] = record.pending[id] }
-        record.pending = [:]
-        // If this fails, what is pending sorts it out later.
+        for id in done { record.wrote(record.latest[id]!, for: id) }
+        record.replacing = []
+        // If this fails, it finds out later as well.
         try? record.save(in: records)
-        if let failure { throw failure }
+        if let failure, done.isEmpty, aside.isEmpty { throw failure }
 
         func names(_ ids: [String]) -> [String] {
             ids.map { Glossary(id: $0, text: String(decoding: files[$0]!, as: UTF8.self))?.name ?? $0 }
         }
         return Outcome(
             added: names(plan.add.filter(done.contains)), updated: names(plan.update.filter(done.contains)),
-            kept: names(plan.kept), gone: names(plan.gone))
+            kept: names(plan.kept), gone: names(plan.gone), failed: names(failed), aside: aside)
     }
 
     // MARK: Files
@@ -163,31 +180,48 @@ public actor OurGlossaries {
         return try move(new, to: place)
     }
 
-    /// Trades the two files in one step, and trades them back if you saved something in the last moment.
-    static func swap(_ new: URL, with old: URL, ifStill hash: String) throws -> Bool {
-        // Your tags and comments on the file.
+    /// Puts each of the two files in the place of the other, in one step.
+    typealias Trade = @Sendable (URL, URL) throws -> Void
+    static let trade: Trade = {
+        if renamex_np($0.path, $1.path, UInt32(RENAME_SWAP)) != 0 { throw POSIXError.last }
+    }
+
+    enum Swap: Equatable {
+        case done
+        case kept
+        /// Yours could not go back, and is here now.
+        case aside(URL)
+    }
+
+    /// Trades the two files, and trades them back unless the old one is certainly ours. You may have saved it in the last moment.
+    static func swap(_ new: URL, with old: URL, ifStill hashes: Set<String>, _ trade: Trade) throws -> Swap {
+        // Your tags and comments on the file, and who may read it.
         copyfile(old.path, new.path, nil, copyfile_flags_t(COPYFILE_XATTR | COPYFILE_ACL))
-        guard renamex_np(new.path, old.path, UInt32(RENAME_SWAP)) == 0 else {
-            guard errno == ENOTSUP else { throw POSIXError.last }
-            return try replace(old, with: new, ifStill: hash)
-        }
-        if try Data(contentsOf: new).gitHash == hash { return true }
-        guard renamex_np(new.path, old.path, UInt32(RENAME_SWAP)) == 0 else { throw POSIXError.last }
-        return false
+        let mode = try FileManager.default.attributesOfItem(atPath: old.path)[.posixPermissions] ?? 0o644
+        try FileManager.default.setAttributes([.posixPermissions: mode], ofItemAtPath: new.path)
+        do { try trade(new, old) } catch POSIXError.ENOTSUP { return try replace(old, with: new, ifStill: hashes) }
+        if isOurs(new, hashes) { return .done }
+        do { try trade(new, old) } catch { return .aside(new) }
+        return .kept
     }
 
     /// The same in two steps, for a disk that cannot trade, such as many external ones.
-    static func replace(_ old: URL, with new: URL, ifStill hash: String) throws -> Bool {
+    private static func replace(_ old: URL, with new: URL, ifStill hashes: Set<String>) throws -> Swap {
         let aside = new.appendingPathExtension("old")
-        guard try move(old, to: aside) else { return false }
-        let isDone = (try? Data(contentsOf: aside).gitHash == hash && move(new, to: old)) == true
-        if !isDone { _ = try move(aside, to: old) }
-        return isDone
+        guard try move(old, to: aside) else { return .kept }
+        let isOurs = isOurs(aside, hashes)
+        if isOurs, (try? move(new, to: old)) == true { return .done }
+        let isBack = (try? move(aside, to: old)) == true
+        return isBack || isOurs ? .kept : .aside(aside)
+    }
+
+    private static func isOurs(_ file: URL, _ hashes: Set<String>) -> Bool {
+        if case .file(let hash) = Spot(file) { hashes.contains(hash) } else { false }
     }
 }
 
 /// What to do with each of our glossaries, by id. Looks at your folder and changes nothing in it.
-private struct Plan {
+struct Plan {
     var add: [String] = []
     var update: [String] = []
     var kept: [String] = []
@@ -200,12 +234,13 @@ private struct Plan {
                 record.files[id] = record.files.removeValue(forKey: old)
             }
             let known = record.files[id]
-            if known?.hash == hash { continue }
-            switch (Spot(known?.place ?? id, in: folder), known) {
-            case (.free, nil): add.append(id)
-            case (.free, _): gone.append(id)
-            case (.file(hash), _): record.files[id] = .init(hash: hash, place: known?.place ?? id)
-            case (.file(let now), let known?) where now == known.hash: update.append(id)
+            switch Spot(known?.place ?? id, in: folder) {
+            case .file(hash): record.wrote(hash, for: id)
+            case .file(let now) where known?.isOurs(now) == true: update.append(id)
+            // You changed or deleted it, and there is nothing newer.
+            case _ where known?.hash == hash: break
+            case .free where known == nil: add.append(id)
+            case .free: gone.append(id)
             default: kept.append(id)
             }
         }

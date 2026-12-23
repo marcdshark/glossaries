@@ -21,7 +21,10 @@ struct GlossariesApp: App {
                 Text(Words.press).tag(PanelState.Mode.press)
                 Text(Words.hold).tag(PanelState.Mode.hold)
             }
-            if model.ours.isOurs { Button(Words.getLatest, action: model.getLatest).disabled(model.ours.note == .getting) }
+            // It answers in the full list, and that is not there without glossaries.
+            if model.ours.isOurs, !model.glossaries.isEmpty {
+                Button(Words.getLatest, action: model.getLatest).disabled(model.ours.note == .getting)
+            }
             Button(Words.chooseFolder, action: delegate.chooseFolder)
             Button(Words.startingSize, action: model.backToStartingSize).disabled(model.ownSize == OwnSize())
             Divider()

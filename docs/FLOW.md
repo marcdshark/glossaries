@@ -89,23 +89,23 @@ When you click:
 
 - New glossaries are added.
 - Ones you never touched are updated.
-- Ones you changed, or made yourself with the same name, stay as they are.
+- Ones you changed, made read-only, or made yourself with the same name, stay as they are.
 - Ones you deleted stay away. One you renamed is yours from then on.
 
-Then the note says in one sentence what happened, such as "Added 10 glossaries, updated Typography, kept your own Evals and left out Databases, which you deleted." It is gone the next time you open the list.
+Then the note says in one sentence what happened, such as "Added 10 glossaries, updated Typography, kept your own Evals and left out Databases, which you deleted." It is gone the next time you open the list. If some could not be saved, it still tells you what did work, names the ones that didn’t, and offers "Try Again".
 
 If we drop a glossary, you keep yours. If we move one to another area, yours stays where it is and still gets updates.
 
-For a folder the app did not make, there is no checking and no "Get Latest Glossaries". You can move or rename the folder it made; choose it again and it still knows.
+For a folder the app did not make, there is no checking and no "Get Latest Glossaries". The same goes for a copy of the folder it made, and for a folder in a git repo: those are yours. You can move or rename the folder it made, or put back a backup of it; choose it again and it still knows. While there are no glossaries in it, "Get Latest Glossaries" is not in the menu.
 
 ### 8. When something is wrong
 
-One sentence and one button each: folder missing, folder empty, a download that fails, permission missing. When there are no glossaries to show, the first button is "Use Our Glossaries" and "Choose Folder…" is a quieter second one. If the permission is taken away while the app runs, it says so within a few seconds.
+One sentence and one button each: folder missing, folder empty, a download that fails, permission missing. When there are no glossaries to show, the first button is "Use Our Glossaries" and "Choose Folder…" is a quieter second one. If a folder you chose is missing, it is the other way around. If the permission is taken away while the app runs, it says so within a few seconds.
 
 - **Folder missing** (moved, renamed, or on a disk that is not connected): choose the folder again. About a second after it is back, so are your glossaries, on the one you were reading.
 - **Folder not allowed:** your Mac does not let the app open it. Choose it again.
 - **Folder empty:** glossaries appear by themselves, or choose another folder.
-- **A download that fails** (no internet, too slow, disk full): it says which, with "Try Again". Your folder is as it was: a new one is there completely or not at all, and no glossary is ever half written.
+- **A download that fails** (no internet, too slow, disk full): it says which, with "Try Again". A new folder is there completely or not at all, and no glossary is ever half written.
 - **Your home folder, or the whole disk:** the app does not accept these and says why, because too much changes in there.
 
 ## Settings

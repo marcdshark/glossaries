@@ -84,7 +84,8 @@ enum Words {
         switch note {
         case .news(let news): news.new > 0 ? "Add" : "Update"
         case .failed: tryAgain
-        case .getting, .installed, .done: nil
+        case .done(let outcome): outcome.failed.isEmpty ? nil : tryAgain
+        case .getting, .installed: nil
         }
     }
 
@@ -95,9 +96,14 @@ enum Words {
             some(outcome.updated, outcome.added.count > 2 ? "" : "glossaries").map { "updated \($0)" },
             names(outcome.kept).map { "kept your own \($0)" }, names(outcome.gone).map { "left out \($0), which you deleted" },
         ].compactMap { $0 }
-        if outcome.added.isEmpty, outcome.updated.isEmpty { parts.insert("you have the latest", at: 0) }
-        let sentence = parts.formatted(.list(type: .and).locale(Locale(identifier: "en_GB")))
-        return sentence.prefix(1).uppercased() + sentence.dropFirst() + "."
+        if outcome.added.isEmpty, outcome.updated.isEmpty, outcome.failed.isEmpty, outcome.aside.isEmpty {
+            parts.insert("you have the latest", at: 0)
+        }
+        let all = parts.formatted(.list(type: .and).locale(Locale(identifier: "en_GB")))
+        let failed = names(outcome.failed).map { "couldn’t save \($0)" }
+        let sentence = [all.isEmpty ? nil : all, failed].compactMap { $0 }.joined(separator: ", but ")
+        return ([sentence.prefix(1).uppercased() + sentence.dropFirst()] + outcome.aside.map { "What you just saved is now in \(short($0.path))" })
+            .filter { !$0.isEmpty }.map { $0 + "." }.joined(separator: " ")
     }
 
     /// By name when there are only a few.

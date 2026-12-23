@@ -54,7 +54,8 @@ final class Ours {
 
     @ObservationIgnored private let glossaries = OurGlossaries(
         repo: OurRepo(quiet: Tuning.quiet, whole: Tuning.whole),
-        records: .applicationSupportDirectory.appending(path: Bundle.main.bundleIdentifier ?? Words.appName))
+        // Always this name, also when the app gets another one. Or it would no longer know which folders it made.
+        records: .applicationSupportDirectory.appending(path: "dev.glossaries"))
     @ObservationIgnored private var folder = place
     @ObservationIgnored private var news: News?
     @ObservationIgnored private var work: Task<Void, Never>?

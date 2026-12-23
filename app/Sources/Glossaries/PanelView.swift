@@ -70,19 +70,19 @@ struct PanelView: View {
             case (.failed(let trouble), _):
                 MessageView(
                     title: Words.troubleTitle, text: Words.trouble(trouble),
-                    button: Words.tryAgain, action: model.ours.install, chooseFolder: model.chooseFolder)
+                    button: Words.tryAgain, action: model.ours.install, second: (Words.chooseFolder, model.chooseFolder))
             case (_, .found):
                 MessageView(
                     title: Words.noGlossariesTitle, text: Words.noGlossaries(in: model.folder.path),
-                    button: Words.useOurs, action: model.ours.install, chooseFolder: model.chooseFolder)
+                    button: Words.useOurs, action: model.ours.install, second: (Words.chooseFolder, model.chooseFolder))
             case (_, .missing) where model.isFirstFolder:
                 MessageView(
                     title: Words.offerTitle, text: Words.offer(at: model.folder.path),
-                    button: Words.useOurs, action: model.ours.install, chooseFolder: model.chooseFolder)
+                    button: Words.useOurs, action: model.ours.install, second: (Words.chooseFolder, model.chooseFolder))
             case (_, .missing):
                 MessageView(
                     title: Words.noFolderTitle, text: Words.noFolder(at: model.folder.path, why: .missing),
-                    button: Words.useOurs, action: model.ours.install, chooseFolder: model.chooseFolder)
+                    button: Words.chooseFolder, action: model.chooseFolder, second: (Words.useOurs, model.ours.install))
             case (_, .refused), (_, .failed):
                 MessageView(
                     title: Words.noFolderTitle, text: Words.noFolder(at: model.folder.path, why: model.library.folder),
@@ -263,8 +263,8 @@ private struct MessageView: View {
     var button: String?
     var action: () -> Void = {}
     var hint: String?
-    /// The quieter second button.
-    var chooseFolder: (() -> Void)?
+    /// A quieter button below it.
+    var second: (title: String, action: () -> Void)?
     var isBusy = false
 
     var body: some View {
@@ -273,8 +273,8 @@ private struct MessageView: View {
             Text(text).foregroundStyle(.primary.opacity(0.7))
             if isBusy { ProgressView().controlSize(.small) }
             if let button { Button(button, action: action).controlSize(.large) }
-            if let chooseFolder {
-                NameButton(isOpen: false, action: chooseFolder) { Text(Words.chooseFolder).font(.system(size: 12, weight: .medium)) }
+            if let second {
+                NameButton(isOpen: false, action: second.action) { Text(second.title).font(.system(size: 12, weight: .medium)) }
             }
             if let hint { Text(hint).font(.system(size: 12)).foregroundStyle(.primary.opacity(0.7)) }
         }
