@@ -214,6 +214,7 @@ private struct ListView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 10) {
+                if model.ours.note != nil { NoteView(ours: model.ours).transition(.mist) }
                 ForEach(areas, id: \.self) { area in
                     HStack(alignment: .top, spacing: 0) {
                         Text(area.capitalized)
@@ -234,6 +235,7 @@ private struct ListView: View {
             // Also while it is empty. Otherwise the first names spread out from the middle.
             .frame(maxWidth: .infinity, alignment: .leading)
             .animation(.shape, value: model.glossaries.map(\.id))
+            .animation(.shape, value: model.ours.note)
             .padding(EdgeInsets(top: SoftEnds.top, leading: Tuning.edge, bottom: Tuning.edge, trailing: Tuning.edge))
             .modifier(ScrollBarFade(opacity: look.quiet))
         }
@@ -256,7 +258,7 @@ private struct ListView: View {
 }
 
 /// A name you can click: quiet, brighter under the mouse, marked when it is the open one.
-private struct NameButton<Label: View>: View {
+struct NameButton<Label: View>: View {
     static var side: Double { 8 }
     let isOpen: Bool
     /// How bright it is when nothing is going on.

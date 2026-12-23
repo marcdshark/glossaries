@@ -24,7 +24,7 @@ public struct FolderContents: Sendable {
     private(set) var places: Set<String>
 
     /// A file with more bytes than this is no glossary. Ours stay below 10,000.
-    private static let mostBytes = 1_000_000
+    static let mostBytes = 1_000_000
 
     public init(of folder: URL) {
         places = [Self.place(of: folder)]

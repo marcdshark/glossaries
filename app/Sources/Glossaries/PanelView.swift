@@ -61,14 +61,28 @@ struct PanelView: View {
                 title: Words.permissionTitle, text: Words.permissionReason,
                 button: Words.permissionButton, action: model.askPermission, hint: Words.permissionHint)
         } else if model.glossaries.isEmpty {
-            switch model.library.folder {
-            case .unread:
+            switch (model.ours.offer, model.library.folder) {
+            case (.getting, _), (.arriving, _):
+                MessageView(title: Words.gettingTitle, text: Words.getting, isBusy: true)
+            case (_, .unread):
                 MessageView(title: Words.openingTitle, text: Words.opening)
-            case .found:
+            case (.failed(let trouble), _):
+                MessageView(
+                    title: Words.troubleTitle, text: Words.trouble(trouble),
+                    button: Words.tryAgain, action: model.ours.install, chooseFolder: model.chooseFolder)
+            case (_, .found):
                 MessageView(
                     title: Words.noGlossariesTitle, text: Words.noGlossaries(in: model.folder.path),
-                    button: Words.chooseFolder, action: model.chooseFolder)
-            case .missing, .refused, .failed:
+                    button: Words.useOurs, action: model.ours.install, chooseFolder: model.chooseFolder)
+            case (_, .missing) where model.isFirstFolder:
+                MessageView(
+                    title: Words.offerTitle, text: Words.offer(at: model.folder.path),
+                    button: Words.useOurs, action: model.ours.install, chooseFolder: model.chooseFolder)
+            case (_, .missing):
+                MessageView(
+                    title: Words.noFolderTitle, text: Words.noFolder(at: model.folder.path, why: .missing),
+                    button: Words.useOurs, action: model.ours.install, chooseFolder: model.chooseFolder)
+            case (_, .refused), (_, .failed):
                 MessageView(
                     title: Words.noFolderTitle, text: Words.noFolder(at: model.folder.path, why: model.library.folder),
                     button: Words.chooseFolder, action: model.chooseFolder)
@@ -248,12 +262,19 @@ private struct MessageView: View {
     var button: String?
     var action: () -> Void = {}
     var hint: String?
+    /// The quieter second button.
+    var chooseFolder: (() -> Void)?
+    var isBusy = false
 
     var body: some View {
         VStack(spacing: 14) {
             Text(title).font(.system(size: 18, weight: .bold))
             Text(text).foregroundStyle(.primary.opacity(0.7))
+            if isBusy { ProgressView().controlSize(.small) }
             if let button { Button(button, action: action).controlSize(.large) }
+            if let chooseFolder {
+                NameButton(isOpen: false, action: chooseFolder) { Text(Words.chooseFolder).font(.system(size: 12, weight: .medium)) }
+            }
             if let hint { Text(hint).font(.system(size: 12)).foregroundStyle(.primary.opacity(0.7)) }
         }
         .multilineTextAlignment(.center)

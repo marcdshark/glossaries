@@ -84,7 +84,7 @@ final class Panel: NSPanel {
         }
     }
 
-    private static let untilGone = Duration.seconds(Tuning.panel.leave * 1.5)
+    static let untilGone = Duration.seconds(Tuning.panel.leave * 1.5)
 
     func setSearching(_ searching: Bool) {
         if searching { search.open(on: self) } else { search.close() }

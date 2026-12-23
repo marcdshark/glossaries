@@ -21,6 +21,7 @@ struct GlossariesApp: App {
                 Text(Words.press).tag(PanelState.Mode.press)
                 Text(Words.hold).tag(PanelState.Mode.hold)
             }
+            if model.ours.isOurs { Button(Words.getLatest, action: model.getLatest).disabled(model.ours.note == .getting) }
             Button(Words.chooseFolder, action: delegate.chooseFolder)
             Button(Words.startingSize, action: model.backToStartingSize).disabled(model.ownSize == OwnSize())
             Divider()

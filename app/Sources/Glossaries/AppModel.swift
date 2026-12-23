@@ -21,9 +21,14 @@ final class AppModel {
     /// The panel says something instead of showing a glossary.
     var isMessage: Bool { !isAllowed || isSettingUp || isGreeting || glossaries.isEmpty }
 
+    let ours = Ours()
+    /// You never chose a folder, so one that is missing is no problem yet.
+    var isFirstFolder: Bool { defaults.string(forKey: "folder") == nil }
+
     var folder: URL {
         didSet {
             defaults.set(folder.path, forKey: "folder")
+            ours.follow(folder)
             watch.stop()
             watch = Self.watch(folder)
             follow(watch)
@@ -93,7 +98,7 @@ final class AppModel {
 
     init() {
         let folder = defaults.string(forKey: "folder").map { URL(filePath: $0) }
-            ?? .homeDirectory.appending(path: "Glossaries")
+            ?? Ours.place
         (self.folder, watch) = (folder, Self.watch(folder))
         recents = Recents(row: defaults.stringArray(forKey: "recentRow") ?? [], used: defaults.stringArray(forKey: "recentUsed") ?? [])
         keyCode = (defaults.object(forKey: "keyCode") == nil ? nil : UInt16(exactly: defaults.integer(forKey: "keyCode"))) ?? 63
@@ -102,6 +107,8 @@ final class AppModel {
         ownSize = OwnSize(width: defaults.object(forKey: "width") as? CGFloat, height: defaults.object(forKey: "height") as? CGFloat)
         state = PanelState(key: DictationKey(code: 0), mode: .press)
         resetState()
+        ours.onInstalled = { [weak self] in self?.folder = $0 }
+        ours.follow(folder)
         Task { await start() }
     }
 
@@ -126,6 +133,13 @@ final class AppModel {
         side = place(of: new) < place(of: page) ? -1 : 1
         page = new
         visit += 1
+        updateOurs()
+    }
+
+    /// Whether you can see what it says about our glossaries.
+    private func updateOurs() {
+        ours.isOpen = appearance != .hidden
+        ours.isShown = ours.isOpen && !isMessage && page == .list
     }
 
     /// The full list stands before the first of the row.
@@ -133,6 +147,13 @@ final class AppModel {
 
     /// The full list, and with a second click back to what you were reading.
     func toggleList() { turn(to: page == .list && !showsResults ? lastPage : .list) }
+
+    /// Shows the full list, because that is where it says what it did.
+    func getLatest() {
+        open()
+        turn(to: .list)
+        ours.getLatest()
+    }
 
     func toggleSearch() { handle(isSearching ? .searchEnded : .searchBegan) }
 
@@ -265,6 +286,8 @@ final class AppModel {
     /// Files changed, or you chose another folder. You stay where you are, unless that is gone.
     private func changed(to new: Library, _ finder: Finder, renamed: [String: String] = [:]) {
         let isFirst = library.folder == .unread
+        if library.folder != new.folder { ours.follow(folder) }
+        ours.arrived()
         library = new
         if !renamed.isEmpty { recents.follow(renamed) }
         let next = page.after(renamed: renamed, in: glossaries, backTo: isAway ? recents.last : nil)
@@ -323,6 +346,7 @@ final class AppModel {
 
     private func show(_ new: PanelState.Appearance) {
         guard new != .hidden || appearance != .hidden else { return }
+        defer { updateOurs() }
         if appearance == .hidden {
             turn(to: lastPage)
             lookAgain()

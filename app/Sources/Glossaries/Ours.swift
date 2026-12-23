@@ -1,0 +1,137 @@
+import Foundation
+import GlossariesCore
+import Observation
+
+/// Our glossaries in the panel: the first offer, the daily check, and what the note in the full list says.
+@MainActor
+@Observable
+final class Ours {
+    /// The first time, instead of a glossary.
+    enum Offer: Equatable {
+        case open
+        case getting
+        /// They are in the folder. The panel shows them in a moment.
+        case arriving
+        case failed(Trouble)
+    }
+
+    /// At the top of the full list.
+    enum Note: Equatable {
+        case news(News)
+        case getting
+        case installed(Installed)
+        case done(Outcome)
+        case failed(Trouble)
+    }
+
+    private(set) var offer = Offer.open
+    private(set) var note: Note?
+    /// The app made this folder. For any other folder there is nothing to check or to get.
+    private(set) var isOurs = false
+
+    /// The panel is open. Once you closed it on a failure, that makes way for the offer.
+    var isOpen = false {
+        didSet {
+            guard oldValue, !isOpen, case .failed = offer else { return }
+            let seen = offer
+            whenOutOfSight { [self] in if !isOpen, offer == seen { offer = .open } }
+        }
+    }
+    /// The full list is on the screen. What the note says changes when it is not, so nothing moves under your mouse.
+    var isShown = false {
+        didSet {
+            guard oldValue, !isShown else { return }
+            let seen = note
+            whenOutOfSight { [self] in
+                guard !isShown else { return }
+                if note == seen, note != .getting { note = nil }
+                refresh()
+            }
+        }
+    }
+
+    @ObservationIgnored var onInstalled: (URL) -> Void = { _ in }
+
+    @ObservationIgnored private let glossaries = OurGlossaries(
+        repo: OurRepo(quiet: Tuning.quiet, whole: Tuning.whole),
+        records: .applicationSupportDirectory.appending(path: Bundle.main.bundleIdentifier ?? Words.appName))
+    @ObservationIgnored private var folder = place
+    @ObservationIgnored private var news: News?
+    @ObservationIgnored private var work: Task<Void, Never>?
+    @ObservationIgnored private var checking: Task<Void, Never>?
+
+    /// Where they go, unless there is something already.
+    static let place = URL.homeDirectory.appending(path: "Glossaries")
+
+    /// Looks what is new in this folder, now and from time to time. That goes on by itself after sleep.
+    func follow(_ folder: URL) {
+        if folder != self.folder, offer != .arriving { stop() }
+        self.folder = folder
+        checking?.cancel()
+        checking = Task {
+            while !Task.isCancelled {
+                await look()
+                try? await Task.sleep(for: Tuning.look)
+            }
+        }
+    }
+
+    private func look() async {
+        let folder = folder, new = await glossaries.news(in: folder, checkAfter: Tuning.check)
+        guard folder == self.folder else { return }
+        (news, isOurs) = (new, new != nil)
+        if !isShown { refresh() }
+    }
+
+    /// Shows the news, unless there is something you have not seen yet.
+    private func refresh() {
+        switch note {
+        case nil, .news: note = news.flatMap { $0.new + $0.updated > 0 ? .news($0) : nil }
+        default: break
+        }
+    }
+
+    private func whenOutOfSight(_ change: @escaping () -> Void) {
+        Task {
+            try? await Task.sleep(for: Panel.untilGone)
+            change()
+        }
+    }
+
+    /// You chose another folder in the meantime.
+    private func stop() {
+        work?.cancel()
+        (offer, note, news, isOurs) = (.open, nil, nil, false)
+    }
+
+    /// The panel shows what is in the folder.
+    func arrived() { if offer == .arriving { offer = .open } }
+
+    func install() {
+        guard offer != .getting, offer != .arriving else { return }
+        offer = .getting
+        work = Task {
+            do {
+                let installed = try await glossaries.install(at: Self.place)
+                if Task.isCancelled { return }
+                (offer, note) = (.arriving, .installed(installed))
+                onInstalled(installed.folder)
+            } catch {
+                if !Task.isCancelled { offer = .failed(Trouble(error)) }
+            }
+        }
+    }
+
+    func getLatest() {
+        guard isOurs, note != .getting else { return }
+        note = .getting
+        let folder = folder
+        work = Task {
+            let result: Note
+            do { result = .done(try await glossaries.update(folder)) } catch { result = .failed(Trouble(error)) }
+            if Task.isCancelled { return }
+            note = result
+            await look()
+        }
+    }
+}

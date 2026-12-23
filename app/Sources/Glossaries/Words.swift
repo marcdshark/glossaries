@@ -43,9 +43,79 @@ enum Words {
         "\(mode == .press ? "Press" : "Hold") \(keyName(keyCode)) and start talking."
     }
 
+    static let offerTitle = "Start with our glossaries"
+    static func offer(at folder: String) -> String {
+        "They cover everything from film to fundraising. One click puts them in \(short(folder)), and from then on they’re yours to change."
+    }
+    static let useOurs = "Use Our Glossaries"
+    static let gettingTitle = "Getting your glossaries"
+    static let getting = "This only takes a few seconds."
+    static let tryAgain = "Try Again"
+
+    static let troubleTitle = "That didn’t work"
+    static func trouble(_ trouble: Trouble) -> String {
+        switch trouble {
+        case .offline: "You seem to be offline, so try again when you have internet."
+        case .noAnswer: "Our glossaries didn’t come through, so try again in a moment."
+        case .diskFull: "Your disk is full, so make some room and try again."
+        case .noAccess: "The app can’t save in that folder right now, so check it and try again."
+        }
+    }
+
+    static let getLatest = "Get Latest Glossaries"
+
+    /// The line at the top of the full list.
+    static func note(_ note: Ours.Note) -> String {
+        switch note {
+        case .news(let news):
+            switch (news.new, news.updated) {
+            case (let new, 0): count(new, "new glossary", "new glossaries")
+            case (0, let updated): count(updated, "glossary has an update", "glossaries have an update")
+            case (let new, let updated): count(new, "new glossary", "new glossaries") + " and " + count(updated, "update", "updates")
+            }
+        case .getting: "Getting the latest…"
+        case .installed(let installed): "\(installed.count) glossaries, all yours to change. They’re in \(short(installed.folder.path))."
+        case .done(let outcome): done(outcome)
+        case .failed(let trouble): self.trouble(trouble)
+        }
+    }
+
+    static func button(_ note: Ours.Note) -> String? {
+        switch note {
+        case .news(let news): news.new > 0 ? "Add" : "Update"
+        case .failed: tryAgain
+        case .getting, .installed, .done: nil
+        }
+    }
+
+    /// Such as: Added 10 glossaries, updated Swift, kept your own Finance and left out Poker, which you deleted.
+    private static func done(_ outcome: Outcome) -> String {
+        var parts = [
+            some(outcome.added, "glossaries").map { "added \($0)" },
+            some(outcome.updated, outcome.added.count > 2 ? "" : "glossaries").map { "updated \($0)" },
+            names(outcome.kept).map { "kept your own \($0)" }, names(outcome.gone).map { "left out \($0), which you deleted" },
+        ].compactMap { $0 }
+        if outcome.added.isEmpty, outcome.updated.isEmpty { parts.insert("you have the latest", at: 0) }
+        let sentence = parts.formatted(.list(type: .and).locale(Locale(identifier: "en_GB")))
+        return sentence.prefix(1).uppercased() + sentence.dropFirst() + "."
+    }
+
+    /// By name when there are only a few.
+    private static func some(_ names: [String], _ what: String) -> String? {
+        names.count > 2 ? "\(names.count) \(what)".trimmingCharacters(in: .whitespaces) : self.names(names)
+    }
+
+    private static func names(_ names: [String]) -> String? {
+        let most = 3, rest = names.count - most
+        let shown = names.prefix(most) + (rest > 0 ? ["\(rest) more"] : [])
+        return names.isEmpty ? nil : shown.formatted(.list(type: .and).locale(Locale(identifier: "en_GB")))
+    }
+
+    private static func count(_ number: Int, _ one: String, _ more: String) -> String { "\(number) \(number == 1 ? one : more)" }
+
     static let noGlossariesTitle = "No glossaries here"
     static func noGlossaries(in folder: String) -> String {
-        "As soon as there are glossaries in \(short(folder)), they show up here."
+        "Start with ours, or put your own in \(short(folder)) and they show up here."
     }
 
     static let noFolderTitle = "Your glossaries are out of reach"
@@ -53,7 +123,7 @@ enum Words {
         switch why {
         case .refused: "Your Mac doesn’t let the app open \(short(folder)), so choose it again to allow it."
         case .failed: "The app can’t open \(short(folder)) right now, so check the disk it is on."
-        default: "The app can’t find \(short(folder)) right now, so choose your folder again if it moved."
+        default: "The app can’t find \(short(folder)) right now, so choose it again if it moved, or start fresh with ours."
         }
     }
 

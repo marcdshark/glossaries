@@ -20,7 +20,7 @@ The test for every decision: can you find the right word in about a second, mid-
 ### 1. First open
 
 1. **Choose your glossaries.** Two options:
-   - **Use ours**: copies the glossaries from the public repo into a folder you own. A link lets you look at them first.
+   - **Use ours**: puts all our glossaries in a new folder that is yours, `~/Glossaries`, in a few seconds. If there is anything with that name, the folder is called “Glossaries 2”. A link lets you look at them first.
    - **Make your own**: copies a message to send to your agent. The agent asks which topics you want and whether you already have notes to point it at. It turns them into glossaries, which appear here as it writes them.
 2. **Press your dictation key.** Then say whether you hold it while you talk, or press once to start and once to stop.
 3. **Allow the permission.** One macOS permission, with one sentence on why. macOS then quits and reopens the app; the window comes back by itself and goes on with step 4.
@@ -83,26 +83,34 @@ They do so within about two seconds, also while you read, search or dictate, and
 
 ### 7. Get the latest glossaries
 
-If you chose "Use ours", the app checks quietly once a day. When there is something new, a small note says so, such as "10 new glossaries", with a button to add them. The note sits in the full list, never over a glossary you are reading while you talk. "Get latest" in Settings does the same by hand.
+If you chose "Use ours", the app checks quietly once a day. When there is something new, a small note says so, such as "10 new glossaries", with a button to add them. The note is the first line of the full list, never over a glossary you are reading while you talk. It does not appear while you are looking at the list, but the next time you open it, so nothing moves under your mouse. "Get Latest Glossaries" does the same by hand. It is in the menu bar until there are settings.
 
 When you click:
 
 - New glossaries are added.
 - Ones you never touched are updated.
-- Ones you changed or deleted are left alone, and the app says which.
+- Ones you changed, or made yourself with the same name, stay as they are.
+- Ones you deleted stay away. One you renamed is yours from then on.
+
+Then the note says in one sentence what happened, such as "Added 10 glossaries, updated Typography, kept your own Evals and left out Databases, which you deleted." It is gone the next time you open the list.
+
+If we drop a glossary, you keep yours. If we move one to another area, yours stays where it is and still gets updates.
+
+For a folder the app did not make, there is no checking and no "Get Latest Glossaries". You can move or rename the folder it made; choose it again and it still knows.
 
 ### 8. When something is wrong
 
-One sentence and one button each: folder missing, folder empty, no internet during a download, permission missing. If the permission is taken away while the app runs, it says so within a few seconds.
+One sentence and one button each: folder missing, folder empty, a download that fails, permission missing. When there are no glossaries to show, the first button is "Use Our Glossaries" and "Choose Folder…" is a quieter second one. If the permission is taken away while the app runs, it says so within a few seconds.
 
 - **Folder missing** (moved, renamed, or on a disk that is not connected): choose the folder again. About a second after it is back, so are your glossaries, on the one you were reading.
 - **Folder not allowed:** your Mac does not let the app open it. Choose it again.
 - **Folder empty:** glossaries appear by themselves, or choose another folder.
+- **A download that fails** (no internet, too slow, disk full): it says which, with "Try Again". Your folder is as it was: a new one is there completely or not at all, and no glossary is ever half written.
 - **Your home folder, or the whole disk:** the app does not accept these and says why, because too much changes in there.
 
 ## Settings
 
-- Glossaries folder, and Get latest
+- Glossaries folder, and Get Latest Glossaries
 - Dictation key, and hold or press
 - Text size
 - Optional shortcuts: show or hide, next and previous glossary, search

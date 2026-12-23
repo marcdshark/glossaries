@@ -45,6 +45,18 @@ enum Tuning {
     /// How long you keep seeing the good version of a file that someone emptied or broke.
     static let patience = 10.0
 
+    // MARK: Our glossaries
+
+    /// How often the app asks whether there are new ones, in seconds: once a day.
+    static let check = 24.0 * 60 * 60
+    /// How often it looks whether that is due. After a check that failed, this is also when it tries again.
+    static let look: Duration = .seconds(60 * 60)
+    /// How long it waits when nothing arrives, and for the whole download, in seconds. Then it says so.
+    static let quiet = 15.0
+    static let whole = 60.0
+
+    // MARK: Messages
+
     /// How long the panel says it is ready after the app starts.
     static let greeting: Duration = .seconds(3)
 
