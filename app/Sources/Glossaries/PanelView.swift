@@ -37,72 +37,71 @@ struct PanelView: View {
     @ViewBuilder private var content: some View {
         if !model.isAllowed {
             MessageView(title: Words.permissionTitle, text: Words.permissionReason, ask: model.askPermission)
-        } else if model.glossary == nil {
+        } else if model.glossaries.isEmpty {
             MessageView(title: Words.noGlossariesTitle, text: Words.noGlossaries(in: model.folder.path))
         } else if model.isSettingUp {
             MessageView(title: Words.readyTitle, text: Words.ready(model.keyCode, model.mode))
         } else if model.isGreeting {
             MessageView(title: Words.greetingTitle, text: Words.greeting(model.keyCode, model.mode))
-        } else if let glossary = model.glossary {
-            GlossaryView(glossary: glossary).id(glossary.id)
+        } else {
+            PagesView(model: model)
         }
     }
 }
 
-private struct GlossaryView: View {
-    /// Between the name and the first row.
-    private static let top = 12.0
+struct GlossaryView: View {
     let glossary: Glossary
     @Environment(\.look) private var look
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            Text(glossary.name)
-                .font(.system(size: 13, weight: .medium))
-                .foregroundStyle(.secondary)
-                .opacity(look.quiet)
-                .padding(EdgeInsets(top: 16, leading: Tuning.edge, bottom: 4, trailing: 48))
-            ScrollView {
-                LazyVGrid(columns: [column], spacing: Tuning.gap.height) {
-                    ForEach(Array(glossary.terms.enumerated()), id: \.offset) { _, term in
-                        VStack(alignment: .leading, spacing: 1) {
-                            Text(term.name)
-                                .font(.system(size: 18, weight: .bold))
-                                .opacity(look.terms)
-                                .background {
-                                    Frost()
-                                        .padding(.horizontal, -Tuning.frostReach.width)
-                                        .padding(.vertical, -Tuning.frostReach.height)
-                                        .opacity(look.frost)
-                                }
-                            Text(term.explanation)
-                                .font(.system(size: 12))
-                                .foregroundStyle(.primary.opacity(0.7))
-                                .opacity(look.quiet)
-                        }
-                        .fixedSize(horizontal: false, vertical: true)
+        ScrollView {
+            LazyVGrid(columns: [column], spacing: Tuning.gap.height) {
+                ForEach(Array(glossary.terms.enumerated()), id: \.offset) { _, term in
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text(term.name)
+                            .font(.system(size: 18, weight: .bold))
+                            .opacity(look.terms)
+                            .background {
+                                Frost()
+                                    .padding(.horizontal, -Tuning.frostReach.width)
+                                    .padding(.vertical, -Tuning.frostReach.height)
+                                    .opacity(look.frost)
+                            }
+                        Text(term.explanation)
+                            .font(.system(size: 12))
+                            .foregroundStyle(.primary.opacity(0.7))
+                            .opacity(look.quiet)
                     }
+                    .fixedSize(horizontal: false, vertical: true)
                 }
-                .padding(EdgeInsets(top: Self.top, leading: Tuning.edge, bottom: Tuning.edge, trailing: Tuning.edge))
             }
-            .mask { softEnds }
-            // Next to the edge you can hold, not under it.
-            .contentMargins(.trailing, Tuning.grab, for: .scrollIndicators)
+            .padding(EdgeInsets(top: SoftEnds.top, leading: Tuning.edge, bottom: Tuning.edge, trailing: Tuning.edge))
         }
-    }
-
-    /// What scrolls out of sight fades instead of being cut through. As small as the empty space, so at rest nothing fades.
-    private var softEnds: some View {
-        VStack(spacing: 0) {
-            LinearGradient(colors: [.clear, .black], startPoint: .top, endPoint: .bottom).frame(height: Self.top)
-            Color.black
-            LinearGradient(colors: [.black, .clear], startPoint: .top, endPoint: .bottom).frame(height: Tuning.edge)
-        }
+        .modifier(SoftEnds())
     }
 
     /// As many columns as fit. A block may be squeezed a little, for a scroll bar or a slightly smaller screen.
     private var column: GridItem {
         GridItem(.adaptive(minimum: Tuning.block * 0.9), spacing: Tuning.gap.width, alignment: .topLeading)
+    }
+}
+
+/// What scrolls out of sight fades instead of being cut through. As small as the empty space, so at rest nothing fades.
+struct SoftEnds: ViewModifier {
+    /// Between the row of names and what is below it.
+    static let top = 10.0
+
+    func body(content: Content) -> some View {
+        content
+            .mask {
+                VStack(spacing: 0) {
+                    LinearGradient(colors: [.clear, .black], startPoint: .top, endPoint: .bottom).frame(height: Self.top)
+                    Color.black
+                    LinearGradient(colors: [.black, .clear], startPoint: .top, endPoint: .bottom).frame(height: Tuning.edge)
+                }
+            }
+            // Next to the edge you can hold, not under it.
+            .contentMargins(.trailing, Tuning.grab, for: .scrollIndicators)
     }
 }
 

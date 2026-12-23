@@ -21,6 +21,18 @@ enum Tuning {
     /// For a message instead of a glossary. It sits in the same corner.
     static let messageSize = CGSize(width: 440, height: 270)
 
+    // MARK: Switching to another glossary
+
+    /// How many recent glossaries the row at the top keeps.
+    static let recents = 8
+    /// How far your fingers go, in points, to swipe to the next one. A short flick of half of it counts too.
+    static let swipe = 60.0
+    /// How much the terms move along with your fingers. 0 is not at all.
+    static let give = 0.3
+    /// How far the next glossary slides in, in points, and how long that takes, in seconds.
+    static let slide = 32.0
+    static let switching = 0.22
+
     /// How long the panel says it is ready after the app starts.
     static let greeting: Duration = .seconds(3)
 

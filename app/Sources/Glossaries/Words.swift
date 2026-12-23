@@ -6,12 +6,12 @@ enum Words {
     static let appName = "Glossaries"
     static let close = "Close"
     static let quit = "Quit"
+    static let allGlossaries = "All Glossaries"
 
     static let key = "Dictation Key"
     static let mode = "How You Use It"
     static let press = "Press to start, press to stop"
     static let hold = "Hold while talking"
-    static let glossary = "Glossary"
     static let startingSize = "Back to Original Size"
     static let chooseFolder = "Choose Folder…"
 

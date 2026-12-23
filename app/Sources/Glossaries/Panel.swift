@@ -13,6 +13,10 @@ final class Panel: NSPanel {
     /// The edge you hold to resize the panel, with the frame and the mouse as they were when you took it.
     private var held: (edge: PanelEdge, frame: CGRect, mouse: CGPoint)?
 
+    private var swipe = Swipe(distance: Tuning.swipe)
+    /// The start of a gesture that may still turn out to be a swipe.
+    private var waiting: NSEvent?
+
     /// The top right corner where you left it. Nil until you drag it for the first time.
     private var corner: CGPoint? {
         get { UserDefaults.standard.string(forKey: "corner").map(NSPointFromString) }
@@ -94,8 +98,25 @@ final class Panel: NSPanel {
         case .leftMouseDown where takeEdge(at: convertPoint(toScreen: event.locationInWindow)): break
         case .leftMouseDragged where held != nil: resize()
         case .leftMouseUp where held != nil: letGoOfEdge()
+        case .scrollWheel where isSwipe(event): break
         default: super.sendEvent(event)
         }
+    }
+
+    /// A swipe never reaches the scroll view, not even its first points. So the two cannot fight.
+    private func isSwipe(_ event: NSEvent) -> Bool {
+        // Fingers that only rest on the trackpad.
+        if event.phase == .mayBegin { return true }
+        guard isShown, !isMessage, let phase = Swipe.Phase(event) else { return false }
+        let answer = swipe.handle(phase, x: event.scrollingDeltaX, y: event.scrollingDeltaY)
+        if answer == .scroll {
+            if let waiting { super.sendEvent(waiting) }
+            waiting = nil
+            return false
+        }
+        waiting = phase == .began ? event : answer == .wait ? waiting : nil
+        model.swiped(answer)
+        return true
     }
 
     private func takeEdge(at mouse: CGPoint) -> Bool {
@@ -156,6 +177,19 @@ final class Panel: NSPanel {
     private func endDrag() {
         grip = nil
         corner = CGPoint(x: frame.maxX, y: frame.maxY)
+    }
+}
+
+extension Swipe.Phase {
+    /// Nil for a mouse with a wheel, which can only scroll.
+    fileprivate init?(_ event: NSEvent) {
+        if !event.momentumPhase.isEmpty { self = .momentum; return }
+        switch event.phase {
+        case .began: self = .began
+        case .changed, .stationary: self = .changed
+        case .ended, .cancelled: self = .ended
+        default: return nil
+        }
     }
 }
 

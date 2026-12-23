@@ -18,7 +18,7 @@ final class AppModel {
     /// The app has just started and says for a moment that it is ready.
     private(set) var isGreeting = false
     /// The panel says something instead of showing a glossary.
-    var isMessage: Bool { !isAllowed || isSettingUp || isGreeting || glossary == nil }
+    var isMessage: Bool { !isAllowed || isSettingUp || isGreeting || glossaries.isEmpty }
 
     var folder: URL {
         didSet {
@@ -27,7 +27,6 @@ final class AppModel {
             show(state.appearance)
         }
     }
-    var glossaryID: String { didSet { defaults.set(glossaryID, forKey: "glossary") } }
     var keyCode: UInt16 { didSet { defaults.set(Int(keyCode), forKey: "keyCode"); resetState() } }
     var mode: PanelState.Mode { didSet { defaults.set(mode.rawValue, forKey: "mode"); resetState() } }
 
@@ -41,8 +40,20 @@ final class AppModel {
     /// The edge under the mouse, or the one you hold.
     private(set) var edge: PanelEdge?
 
-    /// The one that was open last, or the first.
-    var glossary: Glossary? { glossaries.first { $0.id == glossaryID } ?? glossaries.first }
+    /// The full list, or one glossary.
+    private(set) var page = Page.list
+    private var recents: Recents {
+        didSet {
+            defaults.set(recents.row, forKey: "recentRow")
+            defaults.set(recents.used, forKey: "recentUsed")
+        }
+    }
+    /// The recent glossaries, without the ones whose file is gone.
+    var row: [Glossary] { recents.row.compactMap(glossary) }
+    /// Where that page came from: 1 is the right, -1 the left.
+    private(set) var side = 1.0
+    /// How far your fingers went sideways, while it is not yet enough to switch.
+    private(set) var pull = 0.0
 
     @ObservationIgnored private let defaults = UserDefaults.standard
     @ObservationIgnored private var state: PanelState
@@ -56,7 +67,7 @@ final class AppModel {
     init() {
         folder = defaults.string(forKey: "folder").map { URL(filePath: $0) }
             ?? .homeDirectory.appending(path: "Glossaries")
-        glossaryID = defaults.string(forKey: "glossary") ?? ""
+        recents = Recents(row: defaults.stringArray(forKey: "recentRow") ?? [], used: defaults.stringArray(forKey: "recentUsed") ?? [])
         keyCode = (defaults.object(forKey: "keyCode") == nil ? nil : UInt16(exactly: defaults.integer(forKey: "keyCode"))) ?? 63
         mode = defaults.string(forKey: "mode").flatMap(PanelState.Mode.init) ?? .press
         isSettingUp = defaults.object(forKey: "isSettingUp") as? Bool ?? true
@@ -69,6 +80,32 @@ final class AppModel {
 
     func open() { handle(.open) }
     func close() { handle(.close) }
+
+    func glossary(_ id: String) -> Glossary? { glossaries.first { $0.id == id } }
+
+    func turn(to new: Page) {
+        if case .glossary(let id) = new { recents.use(id, most: Tuning.recents) }
+        side = place(of: new) < place(of: page) ? -1 : 1
+        page = new
+        pull = 0
+    }
+
+    /// The full list stands before the first of the row.
+    private func place(of page: Page) -> Int { row.firstIndex { .glossary($0.id) == page } ?? -1 }
+
+    /// The full list, and with a second click back to what you were reading.
+    func toggleList() { turn(to: page == .list ? lastPage : .list) }
+
+    func swiped(_ answer: Swipe.Answer) {
+        switch answer {
+        case .pull(let distance): pull = distance
+        case .step(let step): if let next = page.moved(by: step, in: row.map(\.id)) { turn(to: next) } else { pull = 0 }
+        case .wait, .scroll, .nothing: break
+        }
+    }
+
+    /// The glossary you had open last. The full list when there is none, or when its file is gone.
+    var lastPage: Page { recents.last.flatMap(glossary).map { .glossary($0.id) } ?? .list }
 
     /// The app was started, or opened again while it runs. Setting up, the panel stays open to say what to do next.
     /// After that it only says for a moment that it is ready.
@@ -153,7 +190,10 @@ final class AppModel {
         handle(.open)
     }
 
-    private func readFolder() { glossaries = Glossary.read(folder: folder) }
+    private func readFolder() {
+        glossaries = Glossary.read(folder: folder)
+        if case .glossary(let id) = page, glossary(id) == nil { page = .list }
+    }
 
     private func resetState() {
         // The messages stay up while you choose your key.
@@ -169,7 +209,7 @@ final class AppModel {
 
     private func handle(_ event: PanelState.Event) {
         state.handle(event)
-        if state.isDictating, isAllowed, isSettingUp, glossary != nil { isSettingUp = false }
+        if state.isDictating, isAllowed, isSettingUp, !glossaries.isEmpty { isSettingUp = false }
         // The words stay while it dissolves.
         if state.appearance != .hidden, isGreeting != state.isGreeting { isGreeting = state.isGreeting }
         show(state.appearance)
@@ -187,6 +227,7 @@ final class AppModel {
 
     private func show(_ new: PanelState.Appearance) {
         guard new != .hidden || appearance != .hidden else { return }
+        if appearance == .hidden { turn(to: lastPage) }
         // The window comes first, so the view is there to be seen changing.
         panel.setShown(new != .hidden)
         if edge != nil, new != .solid || isMessage { edge = nil }

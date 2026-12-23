@@ -54,11 +54,11 @@ How see-through and how fast are tuned by eye in the running app.
 
 Switching must take as few clicks as possible, and the app you are dictating to keeps focus.
 
-- **One click:** a small row at the top holds the glossaries you used recently. It fills itself.
-- **No click:** swipe sideways with two fingers on the panel to move to the next one.
-- **Everything else:** open the full list, grouped by area.
+- **One click:** the line at the top holds up to eight glossaries you used recently, with the open one marked. It fills itself. A new one comes first; one that is already there stays where it is, so nothing moves under your mouse. When there are more than fit, the line moves along with you.
+- **No click:** swipe sideways with two fingers on the panel to move one along that line. One swipe is one step, however far. The full list comes before the first.
+- **Everything else:** the small grid icon in front opens the full list, grouped by area. Click a glossary to open it, or the icon again to go back to what you were reading.
 
-Before designing this, study how the best current apps handle quick switching.
+The terms move along a little with your fingers, then the next glossary slides in. In a ghost, the line and the full list fade away like everything else that is not a term.
 
 ### 4. Find a glossary or a term
 
