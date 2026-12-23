@@ -57,41 +57,14 @@ struct PanelView: View {
     }
 
     @ViewBuilder private var words: some View {
-        if let step = model.own.step {
+        if model.setup.step != nil {
+            SetupView(model: model)
+        } else if let step = model.own.step {
             own(step).id(step)
         } else if !model.isAllowed {
-            MessageView(
-                title: Words.permissionTitle, text: Words.permissionReason,
-                button: Words.permissionButton, action: model.askPermission, hint: Words.permissionHint)
+            PermissionView(model: model)
         } else if model.glossaries.isEmpty {
-            switch (model.ours.offer, model.library.folder) {
-            case (.getting, _), (.arriving, _):
-                MessageView(title: Words.gettingTitle, text: Words.getting, isBusy: true)
-            case (_, .unread):
-                MessageView(title: Words.openingTitle, text: Words.opening)
-            case (.failed(let trouble), _):
-                MessageView(
-                    title: Words.troubleTitle, text: Words.trouble(trouble),
-                    button: Words.tryAgain, action: model.useOurs, second: (Words.chooseFolder, model.chooseFolder))
-            case (_, .found):
-                MessageView(
-                    title: Words.noGlossariesTitle, text: Words.noGlossaries(in: model.folder.path),
-                    button: Words.useOurs, action: model.useOurs, makeOwn: model.makeOwn, second: (Words.chooseFolder, model.chooseFolder))
-            case (_, .missing) where model.isFirstFolder:
-                MessageView(
-                    title: Words.offerTitle, text: Words.offer(at: model.folder.path),
-                    button: Words.useOurs, action: model.useOurs, makeOwn: model.makeOwn, second: (Words.chooseFolder, model.chooseFolder))
-            case (_, .missing):
-                MessageView(
-                    title: Words.noFolderTitle, text: Words.noFolder(at: model.folder.path, why: .missing),
-                    button: Words.chooseFolder, action: model.chooseFolder, second: (Words.useOurs, model.useOurs))
-            case (_, .refused), (_, .failed):
-                MessageView(
-                    title: Words.noFolderTitle, text: Words.noFolder(at: model.folder.path, why: model.library.folder),
-                    button: Words.chooseFolder, action: model.chooseFolder)
-            }
-        } else if model.isSettingUp {
-            MessageView(title: Words.readyTitle, text: Words.ready(model.keys.dictation, model.mode))
+            NoGlossariesView(model: model)
         } else if model.isGreeting {
             MessageView(title: Words.greetingTitle, text: Words.greeting(model.keys.dictation, model.mode))
         }
@@ -282,7 +255,41 @@ private struct EdgeGlow: View {
     }
 }
 
-private struct MessageView: View {
+/// There is nothing to show. Says why, and what you can do about it.
+struct NoGlossariesView: View {
+    let model: AppModel
+
+    var body: some View { ZStack { words.transition(.mist) } }
+
+    @ViewBuilder private var words: some View {
+        switch (model.ours.offer, model.library.folder) {
+        case (.getting, _), (.arriving, _):
+            MessageView(title: Words.gettingTitle, text: Words.getting, isBusy: true)
+        case (_, .unread):
+            MessageView(title: Words.openingTitle, text: Words.opening)
+        case (.failed(let trouble), _):
+            MessageView(
+                title: Words.troubleTitle, text: Words.trouble(trouble),
+                button: Words.tryAgain, action: model.useOurs, second: (Words.chooseFolder, model.chooseFolder))
+        case (_, .found),
+             (_, .missing) where model.isFirstFolder:
+            MessageView(
+                title: Words.noGlossariesTitle, text: Words.noGlossaries(in: model.folder.path),
+                button: Words.useOurs, action: model.useOurs, makeOwn: model.makeOwn, second: (Words.chooseFolder, model.chooseFolder))
+        case (_, .missing):
+            MessageView(
+                title: Words.noFolderTitle, text: Words.noFolder(at: model.folder.path, why: .missing),
+                button: Words.chooseFolder, action: model.chooseFolder, second: (Words.useOurs, model.useOurs))
+        case (_, .refused), (_, .failed):
+            MessageView(
+                title: Words.noFolderTitle, text: Words.noFolder(at: model.folder.path, why: model.library.folder),
+                button: Words.chooseFolder, action: model.chooseFolder)
+        }
+    }
+}
+
+struct MessageView: View {
+    typealias Other = (title: String, action: () -> Void)
     let title: String
     let text: String
     var button: String?
@@ -291,7 +298,7 @@ private struct MessageView: View {
     /// Next to the first one.
     var makeOwn: (() -> Void)?
     /// A quieter one below.
-    var second: (title: String, action: () -> Void)?
+    var second: Other?
     var isBusy = false
     var isDone = false
 
@@ -308,10 +315,10 @@ private struct MessageView: View {
                 }
                 .controlSize(.large)
             }
+            if let hint { Text(hint).font(.system(size: 12)).foregroundStyle(.primary.opacity(0.7)) }
             if let second {
                 NameButton(isOpen: false, action: second.action) { Text(second.title).font(.system(size: 12, weight: .medium)) }
             }
-            if let hint { Text(hint).font(.system(size: 12)).foregroundStyle(.primary.opacity(0.7)) }
         }
         .multilineTextAlignment(.center)
         .padding(EdgeInsets(top: 20, leading: 40, bottom: 20, trailing: 40))

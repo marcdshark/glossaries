@@ -11,15 +11,19 @@ final class AppModel {
 
     private(set) var library = Library(settle: Tuning.settle, patience: Tuning.patience)
     var glossaries: [Glossary] { library.glossaries }
-    private(set) var isAllowed = false
     private(set) var appearance = PanelState.Appearance.hidden
-    /// From the moment the permission is missing until the first dictation. Saved, because macOS restarts the app in between.
-    private(set) var isSettingUp: Bool { didSet { defaults.set(isSettingUp, forKey: "isSettingUp") } }
+    /// The first time. Saved, because macOS may restart the app halfway.
+    private(set) var setup: Setup { didSet { for (key, value) in setup.saved { defaults.set(value, forKey: key) } } }
+    var isAllowed: Bool { setup.isAllowed }
+    /// You went to System Settings for the permission. From then on the panel also offers to reopen the app.
+    private(set) var hasAsked = false
 
     /// The app has just started and says for a moment that it is ready.
     private(set) var isGreeting = false
     /// The panel says something instead of showing a glossary.
-    var isMessage: Bool { !isAllowed || isSettingUp || isGreeting || glossaries.isEmpty || own.step != nil }
+    var isMessage: Bool { setup.step != nil || !isAllowed || isGreeting || glossaries.isEmpty || own.step != nil }
+    /// While you set up, what is in a folder you did not choose does not count.
+    var hasGlossaries: Bool { !glossaries.isEmpty && (setup.step == nil || !isFirstFolder) }
 
     private(set) var own = OwnMaker()
     let ours = Ours()
@@ -121,10 +125,11 @@ final class AppModel {
         recents = Recents(row: defaults.stringArray(forKey: "recentRow") ?? [], used: defaults.stringArray(forKey: "recentUsed") ?? [])
         textSize = defaults.string(forKey: "textSize").flatMap(TextSize.init) ?? .normal
         mode = defaults.string(forKey: "mode").flatMap(PanelState.Mode.init) ?? .press
-        isSettingUp = defaults.object(forKey: "isSettingUp") as? Bool ?? true
+        setup = Setup(saved: defaults.dictionaryRepresentation(), isAllowed: KeyListener.isAllowed)
         ownSize = OwnSize(width: defaults.object(forKey: "width") as? CGFloat, height: defaults.object(forKey: "height") as? CGFloat)
         state = PanelState(key: DictationKey(code: 0), mode: .press)
         resetState()
+        keys.onStop = { [weak self] in self?.panel.setChoosingKey(false) }
         ours.onInstalled = { [weak self] in self?.folder = $0 }
         ours.follow(folder)
         Task { await start() }
@@ -192,7 +197,60 @@ final class AppModel {
     func toggleList() { turn(to: page == .list && !showsResults ? lastPage : .list) }
 
     /// Our glossaries, in a folder that is there.
-    func useOurs() { ours.install(leaving: isOutOfReach ? folder : nil) }
+    func useOurs() {
+        setUp { $0.choose(.ours) }
+        if setup.step != nil, ours.isOurs, !glossaries.isEmpty {
+            // They are there already. You went back, or you had the app before.
+            defaults.set(folder.path, forKey: "folder")
+        } else {
+            ours.install(leaving: isOutOfReach ? folder : nil)
+        }
+    }
+
+    /// A folder you have.
+    func use(_ folder: URL) {
+        setUp { $0.choose(.folder) }
+        self.folder = folder
+    }
+
+    // MARK: Setting up
+
+    func nextStep() { setUp { $0.next() } }
+    func previousStep() { setUp { $0.back() } }
+
+    /// Every step goes through here.
+    private func setUp(_ change: (inout Setup) -> Void) {
+        var new = setup
+        change(&new)
+        guard new != setup else { return }
+        let old = setup.step
+        setup = new
+        guard new.step != old else { return }
+        // Your agent still has the message.
+        own.end()
+        if old == .key { keys.cancel() }
+        if new.step == .key, !keys.isChosen { chooseKey() }
+    }
+
+    /// The next key you press is your dictation key. Only after you did something in the panel, because it takes the keyboard for it.
+    func chooseKey() {
+        keys.choose(for: .dictation)
+        panel.setChoosingKey(true)
+    }
+
+    func choose(_ mode: PanelState.Mode) {
+        self.mode = mode
+        nextStep()
+    }
+
+    /// Opens the app anew, because macOS may only let it notice your key after that.
+    func reopen() {
+        let anew = NSWorkspace.OpenConfiguration()
+        anew.createsNewApplicationInstance = true
+        NSWorkspace.shared.openApplication(at: Bundle.main.bundleURL, configuration: anew) { app, _ in
+            if app != nil { Task { @MainActor in NSApp.terminate(nil) } }
+        }
+    }
 
     /// Says how to add to your glossaries.
     func addOrEdit() {
@@ -211,13 +269,15 @@ final class AppModel {
     /// Copies the message for your agent. If there is no folder yet that you chose or the app made, it makes one now.
     func makeOwn() {
         if isOutOfReach { return sayOutOfReach() }
-        if glossaries.isEmpty, isFirstFolder {
+        if isFirstFolder, !hasGlossaries {
             guard let new = try? ours.makeFolder() else { return own.fail() }
             folder = new
         }
         let board = NSPasteboard.general
         board.clearContents()
-        if board.setString(AgentMessage.text(for: folder), forType: .string) { own.copied(for: folder, library) }
+        guard board.setString(AgentMessage.text(for: folder), forType: .string) else { return }
+        own.copied(for: folder, library)
+        setUp { $0.choose(.own) }
     }
 
     /// Back to your glossaries, or to the other choices.
@@ -257,11 +317,11 @@ final class AppModel {
     /// The glossary you had open last. The full list when there is none, or when its file is gone.
     var lastPage: Page { recents.last.flatMap(glossary).map { .glossary($0.id) } ?? .list }
 
-    /// The app was started, or opened again while it runs. Setting up, the panel stays open to say what to do next.
-    /// After that it only says for a moment that it is ready, once the glossaries are.
+    /// The app was started, or opened again while it runs. When there is something to do first, the panel stays open to say so.
+    /// Otherwise it only says for a moment that it is ready, once the glossaries are.
     func welcome() {
-        guard appearance == .hidden || state.isGreeting, !isAllowed || library.folder != .unread else { return }
-        if isSettingUp { handle(.open) } else { greet() }
+        guard appearance == .hidden || state.isGreeting else { return }
+        if setup.step != nil || !isAllowed { handle(.open) } else if library.folder != .unread { greet() }
     }
 
     func backToStartingSize() {
@@ -293,6 +353,7 @@ final class AppModel {
 
     /// Adds the app to the Input Monitoring list, then opens that list.
     func askPermission() {
+        hasAsked = true
         CGRequestListenEventAccess()
         NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_ListenEvent")!)
     }
@@ -300,14 +361,13 @@ final class AppModel {
     /// Starts listening, or shows why it cannot. Then keeps checking, because the permission can come and go at any time.
     private func start() async {
         startListening()
-        if !isAllowed { isSettingUp = true }
         follow(watch)
         welcome()
         while true {
             try? await Task.sleep(for: isAllowed ? .seconds(5) : .seconds(1))
             if !isAllowed {
                 startListening()
-                if isAllowed { handle(.open) }
+                if isAllowed { if setup.step == nil { greet() } else { handle(.open) } }
             } else if !canListen {
                 // A single wrong answer must not close what you are reading.
                 try? await Task.sleep(for: .seconds(1))
@@ -319,7 +379,7 @@ final class AppModel {
     private var canListen: Bool { KeyListener.isAllowed && listener?.isListening == true }
 
     private func startListening() {
-        guard KeyListener.isAllowed else { return }
+        guard KeyListener.isAllowed else { return setUp { $0.allowed(false) } }
         listener = KeyListener(
             onEvent: { [weak self] in self?.heard($0) },
             onGap: { [weak self] in
@@ -328,13 +388,13 @@ final class AppModel {
             },
             onMouse: { [weak self] in self?.mouseMoved(to: $0, isDragging: $1) })
         listener?.followsMouse = appearance != .hidden
-        isAllowed = listener != nil
+        setUp { $0.allowed(listener != nil) }
     }
 
-    /// While you choose a key, the panel does not react to any.
+    /// While you choose a key, the panel does not react to any. In the setup it only does once you try it.
     private func heard(_ event: PanelState.Event) {
         switch event {
-        case .keyDown, .keyUp: if keys.choosing == nil { handle(event) } else { keys.heardAnywhere(event) }
+        case .keyDown, .keyUp: if keys.choosing != nil { keys.heardAnywhere(event) } else if (setup.step ?? .tryIt) == .tryIt { handle(event) }
         default: handle(event)
         }
     }
@@ -343,9 +403,8 @@ final class AppModel {
     private func stopListening() {
         listener?.stop()
         listener = nil
-        isAllowed = false
+        setUp { $0.allowed(false) }
         own.end()
-        isSettingUp = true
         state = newState()
         handle(.open)
     }
@@ -379,6 +438,7 @@ final class AppModel {
         let isReading = appearance != .hidden && !isMessage
         let made = own.changed(to: new, except: ours.written)
         library = new
+        setUp { $0.looked(hasGlossaries: hasGlossaries) }
         if !renamed.isEmpty { recents.follow(renamed) }
         let next = page.after(renamed: renamed, in: glossaries, backTo: isAway ? recents.last : nil)
         // One with a new name is still the same visit.
@@ -396,14 +456,21 @@ final class AppModel {
         if isReading { for one in made { recents.add(one.id, most: Tuning.recents) } } else if !made.isEmpty { welcomeOwn(made) }
         // A message has no place for search.
         if isMessage { endSearch() }
+        tried()
         show(state.appearance)
-        if isFirst { welcome() }
+        if isFirst {
+            if setup.isStillGetting(library, isFirstFolder: isFirstFolder) { ours.install(leaving: nil) }
+            welcome()
+        }
     }
+
+    /// You are dictating with a glossary in front of you, and that ends the setup.
+    private func tried() { if state.isDictating { setUp { $0.dictated(hasGlossaries: hasGlossaries) } } }
 
     private func resetState() {
         // What you opened by hand stays, and so do the messages while you choose your key.
         let wasGreeting = state.isGreeting
-        let stays = state.appearance != .hidden && (isSettingUp || !state.isDictating)
+        let stays = state.appearance != .hidden && (setup.step != nil || !state.isDictating)
         state = newState()
         if wasGreeting { greet() } else { handle(stays ? .open : .close) }
     }
@@ -423,7 +490,7 @@ final class AppModel {
             if isSearching { (query, picked, pull) = ("", nil, 0) }
             panel.setSearching(isSearching)
         }
-        if state.isDictating, isAllowed, isSettingUp, !glossaries.isEmpty { isSettingUp = false }
+        tried()
         // The words stay while it dissolves.
         if state.appearance != .hidden, isGreeting != state.isGreeting { isGreeting = state.isGreeting }
         show(state.appearance)
@@ -456,6 +523,7 @@ final class AppModel {
         appearance = new
         if new == .hidden {
             own.closed()
+            if setup.step == .key { keys.cancel() }
             isSample = false
         }
         listener?.followsMouse = new != .hidden

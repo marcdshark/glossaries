@@ -32,7 +32,7 @@ final class MenuBar: NSObject {
         func add(_ title: String, key: String = "", isEnabled: Bool = true, _ act: @escaping () -> Void) {
             menu.addItem(Item(title, key: key, isEnabled: isEnabled, act))
         }
-        add(Words.addOrEdit, isEnabled: model.library.folder != .unread && !model.ours.isInstalling, model.addOrEdit)
+        add(Words.addOrEdit, isEnabled: model.setup.step == nil && model.library.folder != .unread && !model.ours.isInstalling, model.addOrEdit)
         if model.ownSize != OwnSize() { add(Words.startingSize, model.backToStartingSize) }
         add(Words.openSettings, key: ",", model.openSettings)
         menu.addItem(.separator())

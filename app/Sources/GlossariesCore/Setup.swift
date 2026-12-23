@@ -1,0 +1,87 @@
+/// The four steps from opening the app for the first time to seeing a glossary while you talk, and what it remembers of them.
+public struct Setup: Equatable, Sendable {
+    public enum Step: String, CaseIterable, Sendable { case glossaries, key, permission, tryIt }
+
+    public enum Choice: String, Sendable {
+        case ours, own
+        /// One you had already.
+        case folder
+    }
+
+    /// Nil once it is done. It never comes back after that.
+    public private(set) var step: Step?
+    public private(set) var choice: Choice?
+    public private(set) var isAllowed = false
+    private var hasWorked: Bool
+
+    /// The permission was there before. So it is not the first time you give it, and something went wrong.
+    public var isBroken: Bool { hasWorked && !isAllowed }
+    public var canGoBack: Bool { step != nil && (step != .glossaries || choice == .own) }
+
+    /// - Parameter saved: all settings of the app. Before it had these steps it saved other things.
+    public init(saved: [String: Any], isAllowed: Bool) {
+        choice = (saved["setupChoice"] as? String).flatMap(Choice.init)
+        let hasFolder = saved["folder"] != nil, hasKey = saved["keyCode"] != nil
+        // Without the permission you could not open a glossary.
+        let wasUsed = saved["isSettingUp"] as? Bool == false || (saved["recentUsed"] as? [String])?.isEmpty == false
+        hasWorked = saved["hasWorked"] as? Bool ?? wasUsed
+        if let step = saved["setupStep"] as? String {
+            self.step = Step(rawValue: step)
+        } else if !hasWorked, !(hasFolder && hasKey && isAllowed) {
+            step = !hasFolder ? .glossaries : !hasKey ? .key : .permission
+        }
+    }
+
+    public var saved: [String: Any] {
+        ["setupStep": step?.rawValue ?? "done", "setupChoice": choice?.rawValue ?? "", "hasWorked": hasWorked]
+    }
+
+    /// For your own you first paste the message, and a folder must have glossaries in it. Ours arrive while you go on.
+    public mutating func choose(_ new: Choice) {
+        guard step != nil else { return }
+        choice = new
+        if step == .glossaries, new == .ours { step = .key }
+    }
+
+    /// The app has read your folder.
+    public mutating func looked(hasGlossaries: Bool) {
+        if step == .glossaries, choice == .folder, hasGlossaries { step = .key }
+    }
+
+    public mutating func next() {
+        switch step {
+        case .glossaries where choice != nil: step = .key
+        case .key: step = isAllowed ? .tryIt : .permission
+        default: break
+        }
+    }
+
+    public mutating func back() {
+        switch step {
+        case .glossaries: choice = nil
+        case .key:
+            step = .glossaries
+            if choice != .own { choice = nil }
+        case .permission, .tryIt: step = .key
+        case nil: break
+        }
+    }
+
+    /// Whether macOS lets the app notice your key now.
+    public mutating func allowed(_ isAllowed: Bool) {
+        self.isAllowed = isAllowed
+        hasWorked = hasWorked || isAllowed
+        if step == .permission, isAllowed { step = .tryIt } else if step == .tryIt, !isAllowed { step = .permission }
+    }
+
+    /// You are dictating. With a glossary on the screen, that was the last step.
+    public mutating func dictated(hasGlossaries: Bool) {
+        if step == .tryIt, hasGlossaries { step = nil }
+    }
+
+    /// You asked for ours, and the app quit before they were there.
+    public func isStillGetting(_ library: Library, isFirstFolder: Bool) -> Bool {
+        guard let step, step != .glossaries, choice == .ours else { return false }
+        return isFirstFolder || library.folder == .found && library.glossaries.isEmpty
+    }
+}

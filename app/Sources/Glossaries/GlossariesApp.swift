@@ -66,7 +66,7 @@ private final class AppDelegate: NSObject, NSApplicationDelegate, NSOpenSavePane
             .first { $0.path == "/" || FileManager.default.fileExists(atPath: $0.path) }
         isChoosing = true
         NSApp.activate()
-        if chooser.runModal() == .OK, let folder = chooser.url { model.folder = folder }
+        if chooser.runModal() == .OK, let folder = chooser.url { model.use(folder) }
         isChoosing = false
         if !settings.isOpen { giveBack() }
     }

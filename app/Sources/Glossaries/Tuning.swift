@@ -67,6 +67,8 @@ enum Tuning {
 
     // MARK: Messages
 
+    /// How long the setup waits for your key before it says what may be wrong.
+    static let keyHelp: Duration = .seconds(8)
     /// How long the panel says it is ready after the app starts.
     static let greeting: Duration = .seconds(3)
 

@@ -16,6 +16,7 @@ final class Panel: NSPanel {
     private var held: (edge: PanelEdge, frame: CGRect, mouse: CGPoint)?
 
     private lazy var search = SearchField(model: model)
+    private lazy var keyField = KeyField { [model] in model.keys.lostKeyboard() }
 
     private var swipe = Swipe(distance: Tuning.swipe)
     /// The start of a gesture that may still turn out to be scrolling.
@@ -91,6 +92,8 @@ final class Panel: NSPanel {
         forgetSwipe()
         search.open(on: self)
     }
+
+    func setChoosingKey(_ choosing: Bool) { if choosing { keyField.open(on: self) } else { keyField.close() } }
 
     /// With room for what makes way, for as long as that dissolves.
     private func putInPlace(with leaving: CGRect? = nil) {

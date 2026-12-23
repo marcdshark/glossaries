@@ -13,6 +13,8 @@ final class Keys {
     }
 
     private(set) var dictation: Keystroke
+    /// You pressed it yourself. Until then it is Fn, which most people use.
+    private(set) var isChosen: Bool
     private(set) var shortcuts: [Shortcut: Keystroke]
     /// What you are choosing a key for now.
     private(set) var choosing: KeyUse?
@@ -25,6 +27,8 @@ final class Keys {
     @ObservationIgnored private var monitor: Any?
     @ObservationIgnored private let defaults: UserDefaults
     @ObservationIgnored private let onDictationKey: () -> Void
+    /// You chose one, or not after all.
+    @ObservationIgnored var onStop: () -> Void = {}
     @ObservationIgnored private let hotKeys: HotKeys
 
     init(defaults: UserDefaults, onDictationKey: @escaping () -> Void, onShortcut: @escaping (Shortcut) -> Void) {
@@ -32,6 +36,7 @@ final class Keys {
         hotKeys = HotKeys(onPress: onShortcut)
         let code = defaults.object(forKey: "keyCode") == nil ? nil : UInt16(exactly: defaults.integer(forKey: "keyCode"))
         dictation = Keystroke(code: code ?? 63, modifiers: Modifiers(rawValue: code == nil ? 0 : defaults.integer(forKey: "keyModifiers")))
+        isChosen = code != nil
         let saved = defaults.dictionary(forKey: "shortcuts") as? [String: [Int]] ?? [:]
         shortcuts = saved.reduce(into: [:]) { shortcuts, item in
             guard let shortcut = Shortcut(rawValue: item.key), item.value.count == 2, let code = UInt16(exactly: item.value[0]) else { return }
@@ -65,6 +70,7 @@ final class Keys {
         if let monitor { NSEvent.removeMonitor(monitor) }
         monitor = nil
         hotKeys.listen(to: shortcuts)
+        onStop()
     }
 
     func remove(_ shortcut: Shortcut) {
@@ -105,7 +111,7 @@ final class Keys {
         }
         refusal = nil
         switch use {
-        case .dictation: dictation = key
+        case .dictation: (dictation, isChosen) = (key, true)
         case .shortcut(let shortcut): shortcuts[shortcut] = key
         }
         cancel()
@@ -114,8 +120,10 @@ final class Keys {
     }
 
     private func save() {
-        defaults.set(Int(dictation.code), forKey: "keyCode")
-        defaults.set(dictation.modifiers.rawValue, forKey: "keyModifiers")
+        if isChosen {
+            defaults.set(Int(dictation.code), forKey: "keyCode")
+            defaults.set(dictation.modifiers.rawValue, forKey: "keyModifiers")
+        }
         defaults.set(Dictionary(uniqueKeysWithValues: shortcuts.map { ($0.rawValue, [Int($1.code), $1.modifiers.rawValue]) }), forKey: "shortcuts")
         hotKeys.listen(to: shortcuts)
     }
