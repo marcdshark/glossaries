@@ -216,6 +216,33 @@ extension PanelState {
         #expect(panel.appearance == .solid)
     }
 
+    /// While you choose another key, the app does not tell that you let go of this one.
+    @Test func aHoldEndsWhenKeysAreNoLongerHeard() {
+        var panel = PanelState(key: DictationKey(code: fn), mode: .hold)
+        panel.down(fn)
+        panel.handle(.keysIgnored)
+        panel.handle(.heldLongEnough)
+        #expect(panel.appearance == .hidden)
+        panel.down(fn)
+        panel.handle(.heldLongEnough)
+        #expect(panel.appearance == .solid)
+        panel.handle(.keysIgnored)
+        #expect(panel.appearance == .hidden)
+        #expect(!panel.isDictating)
+    }
+
+    @Test(arguments: [PanelState.Mode.press, .hold]) func whatIsOpenStaysWhenKeysAreNoLongerHeard(mode: PanelState.Mode) {
+        var panel = PanelState(key: DictationKey(code: fn), mode: mode)
+        panel.handle(.open)
+        panel.handle(.keysIgnored)
+        #expect(panel.appearance == .solid)
+        guard mode == .press else { return }
+        panel.tap(fn)
+        panel.handle(.keysIgnored)
+        #expect(panel.isDictating)
+        #expect(panel.appearance == .solid)
+    }
+
     @Test func combinationLeavesAPanelOpenedByHand() {
         var panel = PanelState(key: DictationKey(code: fn), mode: .hold)
         panel.handle(.open)

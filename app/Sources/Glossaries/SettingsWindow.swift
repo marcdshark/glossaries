@@ -11,6 +11,8 @@ final class SettingsWindow: NSObject, NSWindowDelegate {
     /// Made anew each time, so nothing goes on while it is closed.
     private var window: NSWindow?
     var isOpen: Bool { window != nil }
+    /// It has the keyboard.
+    var isKey: Bool { window?.isKeyWindow == true }
 
     init(model: AppModel, onClose: @escaping () -> Void) { (self.model, self.onClose) = (model, onClose) }
 
@@ -22,17 +24,39 @@ final class SettingsWindow: NSObject, NSWindowDelegate {
     }
 
     private func make() -> NSWindow {
-        let window = NSWindow(contentViewController: NSHostingController(rootView: SettingsView(model: model, login: OpenAtLogin(MacLogin()))))
-        window.styleMask = [.titled, .closable]
+        let style: NSWindow.StyleMask = [.titled, .closable]
+        let title = NSWindow.frameRect(forContentRect: .zero, styleMask: style).height
+        let room = NSScreen.main.map { $0.visibleFrame.height - title } ?? .infinity
+        let view = SettingsView(model: model, login: OpenAtLogin(MacLogin()), room: room)
+        let window = NSWindow(contentViewController: NSHostingController(rootView: view))
+        window.styleMask = style
         window.title = Words.settings
         window.collectionBehavior = [.moveToActiveSpace, .fullScreenAuxiliary]
         window.isReleasedWhenClosed = false
         window.delegate = self
         window.center()
+        if let panel = model.panelPlace, let screen = window.screen?.visibleFrame {
+            window.setFrame(PanelPlace.beside(panel, window.frame, on: screen, gap: Tuning.margin), display: false)
+        }
+        keepOnScreen(window)
         return window
     }
 
-    func windowDidResignKey(_ notification: Notification) { model.keys.lostKeyboard() }
+    /// It gets taller when it has more to say, such as why you cannot have a key.
+    func windowDidResize(_ notification: Notification) { if let window { keepOnScreen(window) } }
+
+    private func keepOnScreen(_ window: NSWindow) {
+        guard let screen = window.screen?.visibleFrame, window.frame.minY < screen.minY else { return }
+        window.setFrameOrigin(CGPoint(x: window.frame.minX, y: min(screen.minY, screen.maxY - window.frame.height)))
+    }
+
+    /// Above the panel, for when there is no room next to it. But never above another app you are in.
+    func windowDidBecomeKey(_ notification: Notification) { window?.level = .statusBar + 1 }
+
+    func windowDidResignKey(_ notification: Notification) {
+        window?.level = .normal
+        model.keys.lostKeyboard()
+    }
 
     func windowWillClose(_ notification: Notification) {
         window = nil
@@ -58,8 +82,14 @@ private struct MacLogin: LoginItem {
 struct SettingsView: View {
     @Bindable var model: AppModel
     let login: OpenAtLogin
+    /// The most height there is. Then it scrolls.
+    let room: CGFloat
 
     var body: some View {
+        AsTallAsNeeded(most: room) { form }.frame(width: 500)
+    }
+
+    private var form: some View {
         Form {
             folder
             Section(Words.dictationSection) {
@@ -86,8 +116,6 @@ struct SettingsView: View {
             Section { openAtLogin }
         }
         .formStyle(.grouped)
-        .frame(width: 500)
-        .fixedSize(horizontal: false, vertical: true)
         // You can change it in System Settings while this is open.
         .task {
             while !Task.isCancelled {
@@ -129,6 +157,20 @@ struct SettingsView: View {
             Text(Words.openAtLogin)
             if login.status == .needsYou { Text(Words.loginNeedsYou) } else if login.failed { Text(Words.loginFailed) }
         }
+    }
+}
+
+/// A form by itself takes all the height it can get.
+private struct AsTallAsNeeded: Layout {
+    let most: CGFloat
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let size = subviews[0].sizeThatFits(ProposedViewSize(width: proposal.width, height: nil))
+        return CGSize(width: size.width, height: min(size.height, most))
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        subviews[0].place(at: bounds.origin, proposal: ProposedViewSize(bounds.size))
     }
 }
 

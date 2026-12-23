@@ -12,19 +12,23 @@ public enum KeyUse: Hashable, Sendable {
 }
 
 extension DictationKey {
-    /// F1 to F20.
-    private static let functionKeys: Set<UInt16> = [
+    /// F1 to F20, in that order.
+    public static let functionKeys: [UInt16] = [
         122, 120, 99, 118, 96, 97, 98, 100, 101, 109, 103, 111, 105, 107, 113, 106, 64, 79, 80, 90,
     ]
-    /// Arrows, Home, End, Page Up and Down, Forward Delete and Help. macOS marks these and the function keys as if Fn were held.
-    private static let marked: Set<UInt16> = functionKeys.union([123, 124, 125, 126, 115, 119, 116, 121, 117, 114])
+    /// The one with a microphone on it, where F5 is.
+    private static let microphone: UInt16 = 176
+    private static let arrows: Set<UInt16> = [123, 124, 125, 126]
+    /// These, Home, End, Page Up and Down, Forward Delete and Help. macOS marks them as if Fn were held.
+    private static let marked = arrows.union(functionKeys).union([microphone, 115, 119, 116, 121, 117, 114])
 
     /// As macOS tells it, without an Fn that says nothing.
     public init(pressed code: UInt16, with held: Modifiers) {
         self.init(code: code, modifiers: Self.marked.contains(code) ? held.subtracting(.fn) : held)
     }
 
-    var isFunctionKey: Bool { Self.functionKeys.contains(code) }
+    var isFunctionKey: Bool { Self.functionKeys.contains(code) || code == Self.microphone }
+    var isArrow: Bool { Self.arrows.contains(code) }
 }
 
 /// Finds out which key you press. It counts when you let go, so nothing of that press is left for anything else.
@@ -37,6 +41,9 @@ public struct KeyRecorder {
     private let use: KeyUse
     /// What you hold now, once it is more than modifiers.
     public private(set) var found: Keystroke?
+    /// What to do with it when something else gets the keyboard. For a shortcut the app can then say why not. But a dictation key
+    /// may be almost anything, and you probably only went to look something up.
+    public var foundOnLosingKeyboard: Keystroke? { use == .dictation ? nil : found }
     /// The modifier you hold, as long as there is nothing else with it.
     private var alone: UInt16?
 
@@ -76,6 +83,8 @@ public enum KeyTrouble: Equatable, Sendable {
     case shortcut(Shortcut)
     /// Another app has it. macOS only tells when that app asked for it to be the only one.
     case otherApp
+    /// The app cannot tell you which key it is.
+    case nameless
 }
 
 public struct KeyRules {
@@ -92,13 +101,19 @@ public struct KeyRules {
         if let other = shortcuts.first(where: { $0.value == key && .shortcut($0.key) != use }) { return .shortcut(other.key) }
         let extra = key.modifiers.subtracting(.shift)
         if use == .dictation {
+            // It takes you somewhere else, such as Spotlight or another space.
+            if mac.contains(key), extra.contains(.command) || key.isArrow { return .mac }
             // The app only listens to it, so it may be one that something else uses. That is your dictation app.
             return !key.isModifier && !key.isFunctionKey && extra.isEmpty ? .typing : nil
         }
         if key == dictation { return .dictation }
         if mac.contains(key) { return .mac }
         if key.isFunctionKey { return nil }
-        if extra.subtracting(.fn).isEmpty { return .typing }
-        return extra == .command || extra == .option ? .apps : nil
+        // With one of these you copy, type a symbol, or stop something in a terminal.
+        switch extra.subtracting(.fn).rawValue.nonzeroBitCount {
+        case 0: return .typing
+        case 1: return .apps
+        default: return nil
+        }
     }
 }

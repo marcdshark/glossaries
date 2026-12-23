@@ -108,3 +108,34 @@ private let size = CGSize(width: 480, height: 760)
         #expect(own == OwnSize(width: 1800, height: 500))
     }
 }
+
+/// The settings next to the panel, so both can be seen.
+@Suite struct SettingsPlace {
+    private let laptop = CGRect(x: 0, y: 80, width: 1470, height: 840)
+    private let settings = CGSize(width: 500, height: 700)
+
+    private func place(_ panel: CGRect, on screen: CGRect) -> CGRect {
+        let middle = CGRect(x: screen.midX - 250, y: screen.maxY - 740, width: settings.width, height: settings.height)
+        return PanelPlace.beside(panel, middle, on: screen, gap: 20)
+    }
+
+    @Test func staysInTheMiddleWhenItIsClear() {
+        let screen = CGRect(x: 0, y: 0, width: 2560, height: 1400)
+        #expect(place(CGRect(x: 1840, y: 1058, width: 700, height: 322), on: screen).minX == 1030)
+        // The panel is on another screen.
+        #expect(place(CGRect(x: 1600, y: 500, width: 700, height: 322), on: laptop).minX == 485)
+    }
+
+    @Test func goesToTheSideWithTheMostRoom() {
+        let left = place(CGRect(x: 750, y: 578, width: 700, height: 322), on: laptop)
+        #expect(left == CGRect(x: 230, y: 180, width: 500, height: 700))
+        let right = place(CGRect(x: 20, y: 578, width: 700, height: 322), on: laptop)
+        #expect(right.minX == 740)
+    }
+
+    @Test func coversAsLittleAsItCanWhenThereIsNoRoom() {
+        let screen = CGRect(x: 100, y: 0, width: 1100, height: 700)
+        #expect(place(CGRect(x: 480, y: 358, width: 700, height: 322), on: screen).minX == 100)
+        #expect(place(CGRect(x: 120, y: 358, width: 700, height: 322), on: screen).maxX == 1200)
+    }
+}

@@ -10,7 +10,7 @@ The test for every decision: can you find the right word in about a second, mid-
 
 ## Rules
 
-1. **You keep working while you talk.** Many people press to start and press to stop, and they click, type and switch apps in between. The panel never takes your keyboard, except in search.
+1. **You keep working while you talk.** Many people press to start and press to stop, and they click, type and switch apps in between. The panel never takes your keyboard, except in search, and in the setup while it waits for your dictation key.
 2. **No shortcut conflicts.** The app ships with no global shortcuts. Everything works by click. Shortcuts are optional, chosen by the user, and refused if macOS already uses them. The app only listens to the dictation key; it never blocks it.
 3. **Plain words.** Every sentence in the app makes sense to someone who has never heard of Markdown, repos or permissions.
 4. **Your folder is yours.** Glossaries are plain files. The app never overwrites one you changed, and changes nothing in your folder unless you click. It goes online only to check for and download our glossaries, and sends nothing about you or your files.
@@ -19,12 +19,20 @@ The test for every decision: can you find the right word in about a second, mid-
 
 ### 1. First open
 
+Four steps, one at a time, in the panel itself. Four dots show how far you are, and an arrow at the top left goes back.
+
 1. **Choose your glossaries.** Two options:
-   - **Use ours**: puts all our glossaries in a new folder that is yours, `~/Glossaries`, in a few seconds. If there is anything with that name, the folder is called “Glossaries 2”. A link lets you look at them first.
-   - **Make your own**: copies a message to send to your agent. The agent asks which topics you want and whether you already have notes to point it at. It turns them into glossaries, which appear here as it writes them.
-2. **Press your dictation key.** Then say whether you hold it while you talk, or press once to start and once to stop.
-3. **Allow the permission.** One macOS permission, with one sentence on why. macOS then quits and reopens the app; the window comes back by itself and goes on with step 4.
-4. **Try it.** "Start dictating and say something." The panel appears, and setup is done.
+   - **Use ours**: puts all our glossaries in a new folder that is yours, `~/Glossaries`, in a few seconds. If there is anything with that name, the folder is called “Glossaries 2”. “See Them Online” lets you look at them first. You go on right away, while they download.
+   - **Make your own**: copies a message to send to your agent. The agent asks which topics you want and whether you already have notes to point it at. It turns them into glossaries, which appear here as it writes them. Once you have pasted it, click “Next” and go on while your agent works.
+
+   “I Already Have Glossaries…” is a quiet line below these two, for someone who has a folder. If there are none in it, the panel says so and you stay here.
+2. **Press your dictation key.** The panel shows its name. Then say whether you press it to start and to stop, or hold it while you talk. If it is the wrong one, press another.
+3. **Allow the permission.** One macOS permission, with one sentence on why, and a button to the right place in System Settings. The panel goes on by itself once it is allowed. macOS may quit and reopen the app; the panel then comes back by itself with step 4. If it is on and nothing happens, a quiet button reopens the app.
+4. **Try it.** You press your key, the panel shows your glossaries, and setup is done. With ours that is the full list, so you can pick your topic. If there are none yet, it says that they are still on their way, or that your agent is still making the first one. If the download failed, it says so here, with “Try Again”.
+
+If you quit halfway, you go on at the same step, and a download that was not done starts again. × only closes the panel: a click on the menu bar icon brings the step back. Once done, the setup never comes back, also not after an update.
+
+**The keyboard.** The panel only takes it in step 2, after you clicked something in it, and gives it back as soon as you have pressed your key. The app you were in stays in front. If you go to another app first, the panel stops waiting and shows a button to start again. It never takes the keyboard when the app starts by itself.
 
 After setup, starting the app, or opening it again while it runs, shows for about three seconds that it is ready and which key to press. Then that dissolves. Pressing the key works during it too. If there are no glossaries to show, the message about that stays until you close it.
 
@@ -69,7 +77,7 @@ Click the magnifying glass at the top, type, pick. The names in the line make ro
 - **Pick** with a click, or with the arrow keys and Return. The glossary opens with the term in view, marked for a moment.
 - **Close** with Esc or the magnifying glass. You are back where you were.
 
-Search is the only moment the panel takes the keyboard. Your own app stays in front, and gets the keyboard back as soon as you pick, close search, click in another app, go to another Space or dictate. So dictated text never lands in search. The panel stays solid while search is open.
+After the setup, search is the only moment the panel takes the keyboard. Your own app stays in front, and gets the keyboard back as soon as you pick, close search, click in another app, go to another Space or dictate. So dictated text never lands in search. The panel stays solid while search is open.
 
 ### 5. Browse without dictating
 
@@ -94,7 +102,7 @@ As soon as your agent has made the first one, the panel shows it by itself. If t
 
 - **You closed the panel:** it stays closed, and the new glossary is there when you open it.
 - **You are reading or dictating:** nothing changes under your eyes. The new one is added to the names at the top.
-- **You never dictated with the app yet:** the panel first says that you are all set, and which key to press. The glossary is there when you do.
+- **You are still setting up:** the panel stays at the step you are at. The glossary is there when you try your key.
 
 If your agent saved something the app cannot show, in the wrong place or written in another way, the panel says so after about ten seconds, and to ask your agent to check it. If you choose another folder after copying, it says that the message still names the old one, with "Copy Again".
 
@@ -124,6 +132,7 @@ For a folder the app did not make, there is no checking and no "Get Latest Gloss
 
 One sentence and one button each: folder missing, folder empty, a download that fails, permission missing. When there are no glossaries to show, "Use Our Glossaries" comes first, then "Make Your Own", and "Choose Folder…" is a quieter one below. If a folder you chose is missing, "Choose Folder…" comes first and "Use Our Glossaries" is the quieter one. If the permission is taken away while the app runs, it says so within a few seconds.
 
+- **The permission stopped working,** such as after an update: the panel says that your key stopped working, not that you should set it up. In System Settings the switch may still be on. Then you remove the app from the list with − and add it again with +. Once it works, the panel says that it is ready, and goes.
 - **Folder missing** (moved, renamed, or on a disk that is not connected): choose the folder again. About a second after it is back, so are your glossaries, on the one you were reading. The app never makes another folder in its place, so "Make Your Own" is not there. If you click "Use Our Glossaries", it says that you now see ours, and how to go back to your own folder.
 - **Folder not allowed:** your Mac does not let the app open it. Choose it again.
 - **Folder empty:** glossaries appear by themselves, or choose another folder.
@@ -133,10 +142,10 @@ One sentence and one button each: folder missing, folder empty, a download that 
 
 ## Settings
 
-One small window, from the menu of the icon or the last line of the full list. Every change works at once; there is nothing to save. It is a normal window, so it takes the keyboard. When you close it, you are back in the app you came from.
+One small window, from the menu of the icon or the last line of the full list. Every change works at once; there is nothing to save. It is a normal window, so it takes the keyboard. When you close it, you are back in the app you came from. It opens next to the panel, so you can see both. On a small screen it may cover part of the panel, and if it does not fit, it scrolls.
 
 - **Glossaries folder:** which one it is and how many glossaries are in it, "Show in Finder" and "Choose Folder…". Choosing a folder only reads it. "Get Latest Glossaries" is here too, if the app made the folder.
-- **Dictation key:** click it and press the key you want. It counts when you let go. Esc or "Cancel" leaves it as it was. The panel does not react to any key meanwhile. A key you type with, such as K by itself, is refused. Below it: hold or press.
+- **Dictation key:** click it and press the key you want. It counts when you let go. Esc or "Cancel" leaves it as it was. The panel does not react to any key meanwhile. If you go to another app meanwhile, it also stays as it was. A key you type with, such as K by itself, is refused. So are ⌘W, ⌘Q, and what macOS uses with ⌘ or an arrow, such as ⌘Space, because those take you somewhere else. Below it: hold or press.
 - **Text size:** small, normal, large or largest. The panel shows it straight away, and goes again with the settings if it was closed. Only your glossaries get bigger, not the line at the top or the messages. The blocks get wider too, so there may be fewer next to each other.
 - **Shortcuts:** none until you choose one, the same way as the dictation key.
   - Show or hide your notes: the same as a click on the menu bar icon.
@@ -144,7 +153,7 @@ One small window, from the menu of the icon or the last line of the full list. E
   - Previous and next glossary: along the line at the top. If the panel is closed, the first press opens it.
 - **Open at login:** shows what macOS really does, also if you changed it in System Settings. If you switched it off there, only you can switch it on there, and there is a button that takes you to it.
 
-A shortcut is refused, with the reason, if macOS uses it, if it is your dictation key or another shortcut, or if you need it in your apps: a key by itself, or with only ⌘ or only ⌥ (⇧ does not count). Function keys are fine by themselves. The app cannot always tell that another app uses it. Then both do something, and you pick a different one.
+A shortcut is refused, with the reason, if macOS uses it, if it is your dictation key or another shortcut, or if you need it in your apps: a key by itself, or with only one of ⌃, ⌥ and ⌘ (⇧ does not count), because ⌃C stops something in a terminal. So it takes two of them, or a function key by itself. The app cannot always tell that another app uses it. Then both do something, and you pick a different one.
 
 ## How the panel knows you are dictating
 
