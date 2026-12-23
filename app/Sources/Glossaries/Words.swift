@@ -49,9 +49,17 @@ enum Words {
     }
 
     static let noFolderTitle = "Your glossaries are out of reach"
-    static func noFolder(at folder: String) -> String {
-        "The app can’t find \(short(folder)) right now, so choose your folder again if it moved."
+    static func noFolder(at folder: String, why: FolderContents.Folder) -> String {
+        switch why {
+        case .refused: "Your Mac doesn’t let the app open \(short(folder)), so choose it again to allow it."
+        case .failed: "The app can’t open \(short(folder)) right now, so check the disk it is on."
+        default: "The app can’t find \(short(folder)) right now, so choose your folder again if it moved."
+        }
     }
+
+    static let openingTitle = "One moment"
+    static let opening = "Your glossaries are still opening."
+    static let folderTooWide = "Your whole home folder is too much to keep an eye on, so choose the folder with your glossaries in it."
 
     private static func short(_ folder: String) -> String { (folder as NSString).abbreviatingWithTildeInPath }
 

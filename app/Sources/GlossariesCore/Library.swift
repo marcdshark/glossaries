@@ -3,8 +3,8 @@ import Foundation
 /// The glossaries the panel shows, while the files behind them come, change and go.
 /// A change counts once the file has stayed the same for a moment, so a half-written one never takes the place of a good one.
 public struct Library: Sendable {
-    public private(set) var glossaries: [Glossary]
-    public private(set) var isMissing: Bool
+    public private(set) var glossaries: [Glossary] = []
+    public private(set) var folder = FolderContents.Folder.unread
 
     /// How long a file must stay the same, in seconds.
     private let settle: Double
@@ -20,33 +20,32 @@ public struct Library: Sendable {
         var due: Double
     }
 
-    public init(_ contents: FolderContents, settle: Double, patience: Double) {
-        (glossaries, isMissing) = (contents.glossaries, contents.isMissing)
+    public init(settle: Double, patience: Double) {
         (self.settle, self.patience) = (settle, patience)
     }
 
     /// When to look at the folder again, even if macOS reports nothing new.
     var nextLook: Double? { waiting.values.map(\.due).min() }
 
-    /// Takes over what changed for long enough.
+    /// Takes over what changed for long enough. The first time that is everything, so starting the app never waits.
     /// - Returns: the renamed ones, from their old id to their new one.
     mutating func take(_ contents: FolderContents, at now: Double) -> [String: String] {
-        isMissing = contents.isMissing
-        // With nothing on show there is nothing to keep calm.
-        guard !glossaries.isEmpty else {
-            (glossaries, waiting) = (contents.glossaries, [:])
+        guard folder != .unread else {
+            (glossaries, folder) = (contents.glossaries, contents.folder)
             return [:]
         }
         let found = Dictionary(contents.glossaries.map { ($0.id, $0) }) { first, _ in first }
         let old = Dictionary(glossaries.map { ($0.id, $0) }) { first, _ in first }
         var shown = old
-        waiting = waiting.filter { found[$0.key] != old[$0.key] }
+        // What cannot be read now keeps its good version.
+        waiting = waiting.filter { found[$0.key] != old[$0.key] && !contents.isClosed($0.key) }
         for (id, glossary) in found where glossary != old[id] {
             if isDue(id, glossary, at: now) { shown[id] = glossary }
         }
         // After the new ones, so a renamed file can be told from a deleted one.
         var gone: [Glossary] = []
-        for (id, glossary) in old where found[id] == nil && isDue(id, nil, isUnfinished: contents.unfinished.contains(id), at: now) {
+        for (id, glossary) in old where found[id] == nil && !contents.isClosed(id) {
+            guard isDue(id, nil, isUnfinished: contents.unfinished.contains(id), at: now) else { continue }
             if let twin = waiting.values.first(where: { $0.glossary?.terms == glossary.terms }) {
                 waiting[id] = Change(glossary: nil, isUnfinished: false, due: twin.due)
             } else {
@@ -55,6 +54,8 @@ public struct Library: Sendable {
             }
         }
         glossaries = shown.values.sorted(by: Glossary.isBefore)
+        // A folder that is back does not count as empty while its glossaries wait.
+        if contents.folder != .found || !glossaries.isEmpty || waiting.isEmpty { folder = contents.folder }
         return gone.reduce(into: [:]) { renamed, glossary in
             let twins = glossaries.filter { $0.terms == glossary.terms }
             if twins.count == 1 { renamed[glossary.id] = twins[0].id }

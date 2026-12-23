@@ -47,7 +47,9 @@ public enum Page: Hashable, Sendable {
 
     /// Where you are after the files changed. A deleted glossary leads to the full list.
     /// Without any glossaries there is no list either, and you stay, for when they come back.
-    public func after(renamed: [String: String], in glossaries: [Glossary]) -> Page {
+    /// - Parameter last: what you were reading before every glossary was gone. You go back there as soon as it is.
+    public func after(renamed: [String: String], in glossaries: [Glossary], backTo last: String? = nil) -> Page {
+        if let last, glossaries.contains(where: { $0.id == last }) { return .glossary(last) }
         guard case .glossary(let id) = self else { return self }
         let new = renamed[id] ?? id
         return glossaries.isEmpty || glossaries.contains { $0.id == new } ? .glossary(new) : .list

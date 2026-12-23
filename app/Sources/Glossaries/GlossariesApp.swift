@@ -32,7 +32,7 @@ struct GlossariesApp: App {
 }
 
 @MainActor
-private final class AppDelegate: NSObject, NSApplicationDelegate {
+private final class AppDelegate: NSObject, NSApplicationDelegate, NSOpenSavePanelDelegate {
     let model = AppModel()
     /// The app you were in last. At the start that is the one with the menu bar, because this app may already be in front but never has one.
     private var yours = NSWorkspace.shared.menuBarOwningApplication
@@ -71,6 +71,7 @@ private final class AppDelegate: NSObject, NSApplicationDelegate {
         let chooser = NSOpenPanel()
         chooser.canChooseDirectories = true
         chooser.canChooseFiles = false
+        chooser.delegate = self
         // For a folder that is gone, starts where it was, because it may only have another name now.
         chooser.directoryURL = sequence(first: model.folder) { $0.deletingLastPathComponent() }
             .first { $0.path == "/" || FileManager.default.fileExists(atPath: $0.path) }
@@ -79,6 +80,11 @@ private final class AppDelegate: NSObject, NSApplicationDelegate {
         if chooser.runModal() == .OK, let folder = chooser.url { model.folder = folder }
         isChoosing = false
         giveBack()
+    }
+
+    /// macOS shows the sentence, and you can choose another one.
+    func panel(_ sender: Any, validate url: URL) throws {
+        if FolderWatch.isTooWide(url) { throw CocoaError(.fileReadUnknown,userInfo: [NSLocalizedDescriptionKey: Words.folderTooWide]) }
     }
 
     /// Opening the app while it already runs looks the same as starting it.

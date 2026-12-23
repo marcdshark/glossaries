@@ -26,7 +26,7 @@ The test for every decision: can you find the right word in about a second, mid-
 3. **Allow the permission.** One macOS permission, with one sentence on why. macOS then quits and reopens the app; the window comes back by itself and goes on with step 4.
 4. **Try it.** "Start dictating and say something." The panel appears, and setup is done.
 
-After setup, starting the app, or opening it again while it runs, shows for about three seconds that it is ready and which key to press. Then that dissolves. Pressing the key works during it too.
+After setup, starting the app, or opening it again while it runs, shows for about three seconds that it is ready and which key to press. Then that dissolves. Pressing the key works during it too. If there are no glossaries to show, the message about that stays until you close it.
 
 ### 2. Dictate (almost all use)
 
@@ -79,7 +79,7 @@ Click the menu bar icon. The panel opens and stays until you close it.
 
 "Add or edit your glossaries" opens a small sheet with one "Copy prompt" button. The prompt contains your real folder path, and tells the agent to ask for existing notes it can turn into glossaries. New and changed files appear without a restart.
 
-They do so within about two seconds, also while you read, search or dictate, and nothing jumps: the glossary you are reading stays where you scrolled to, search keeps what you typed, and the line at the top keeps its order. If the glossary you are reading is deleted, you land on the full list. If its file only gets another name, you stay in it. A file that is still being written shows once it is quiet for a second; until then you keep seeing the good version.
+They do so within about two seconds, also while you read, search or dictate, and nothing jumps: the glossary you are reading stays where you scrolled to, search keeps what you typed, and the line at the top keeps its order. If the glossary you are reading is deleted, you land on the full list. If its file only gets another name, you stay in it. A file that is still being written shows once it is quiet for a second, also your very first; until then you keep seeing the good version. The same goes for a file that cannot be read for a while.
 
 ### 7. Get the latest glossaries
 
@@ -95,8 +95,10 @@ When you click:
 
 One sentence and one button each: folder missing, folder empty, no internet during a download, permission missing. If the permission is taken away while the app runs, it says so within a few seconds.
 
-- **Folder missing** (moved, renamed, or on a disk that is not connected): choose the folder again. As soon as it is back, so are your glossaries, on the one you were reading.
+- **Folder missing** (moved, renamed, or on a disk that is not connected): choose the folder again. About a second after it is back, so are your glossaries, on the one you were reading.
+- **Folder not allowed:** your Mac does not let the app open it. Choose it again.
 - **Folder empty:** glossaries appear by themselves, or choose another folder.
+- **Your home folder, or the whole disk:** the app does not accept these and says why, because too much changes in there.
 
 ## Settings
 

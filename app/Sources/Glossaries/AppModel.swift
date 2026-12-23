@@ -9,7 +9,7 @@ final class AppModel {
     /// How long a modifier must be held alone before it counts as dictating, so Fn+arrow does not flash the panel.
     private static let holdDelay: Duration = .milliseconds(250)
 
-    private(set) var library: Library
+    private(set) var library = Library(settle: Tuning.settle, patience: Tuning.patience)
     var glossaries: [Glossary] { library.glossaries }
     private(set) var isAllowed = false
     private(set) var appearance = PanelState.Appearance.hidden
@@ -27,7 +27,6 @@ final class AppModel {
             watch.stop()
             watch = Self.watch(folder)
             follow(watch)
-            changed(to: watch.library, Finder(watch.library.glossaries))
         }
     }
     var keyCode: UInt16 { didSet { defaults.set(Int(keyCode), forKey: "keyCode"); resetState() } }
@@ -79,7 +78,9 @@ final class AppModel {
 
     @ObservationIgnored private let defaults = UserDefaults.standard
     @ObservationIgnored private var state: PanelState
-    @ObservationIgnored private var finder: Finder
+    @ObservationIgnored private var finder = Finder([])
+    /// There were no glossaries, and you went nowhere since. So you go back to what you were reading once that is there.
+    @ObservationIgnored private var isAway = true
     @ObservationIgnored private var watch: FolderWatch
     /// Lets you choose another folder.
     @ObservationIgnored var chooseFolder: () -> Void = {}
@@ -93,10 +94,7 @@ final class AppModel {
     init() {
         let folder = defaults.string(forKey: "folder").map { URL(filePath: $0) }
             ?? .homeDirectory.appending(path: "Glossaries")
-        let watch = Self.watch(folder)
-        (self.folder, self.watch) = (folder, watch)
-        library = watch.library
-        finder = Finder(watch.library.glossaries)
+        (self.folder, watch) = (folder, Self.watch(folder))
         recents = Recents(row: defaults.stringArray(forKey: "recentRow") ?? [], used: defaults.stringArray(forKey: "recentUsed") ?? [])
         keyCode = (defaults.object(forKey: "keyCode") == nil ? nil : UInt16(exactly: defaults.integer(forKey: "keyCode"))) ?? 63
         mode = defaults.string(forKey: "mode").flatMap(PanelState.Mode.init) ?? .press
@@ -104,7 +102,6 @@ final class AppModel {
         ownSize = OwnSize(width: defaults.object(forKey: "width") as? CGFloat, height: defaults.object(forKey: "height") as? CGFloat)
         state = PanelState(key: DictationKey(code: 0), mode: .press)
         resetState()
-        follow(watch)
         Task { await start() }
     }
 
@@ -117,6 +114,7 @@ final class AppModel {
         // Its file may be gone by now.
         let new = new.after(renamed: [:], in: glossaries)
         picked = match
+        isAway = glossaries.isEmpty
         if case .glossary(let id) = new { recents.use(id, most: Tuning.recents) }
         go(to: new)
         pull = 0
@@ -160,9 +158,9 @@ final class AppModel {
     var lastPage: Page { recents.last.flatMap(glossary).map { .glossary($0.id) } ?? .list }
 
     /// The app was started, or opened again while it runs. Setting up, the panel stays open to say what to do next.
-    /// After that it only says for a moment that it is ready.
+    /// After that it only says for a moment that it is ready, once the glossaries are.
     func welcome() {
-        guard appearance == .hidden || state.isGreeting else { return }
+        guard appearance == .hidden || state.isGreeting, !isAllowed || library.folder != .unread else { return }
         if isSettingUp { handle(.open) } else { greet() }
     }
 
@@ -189,7 +187,7 @@ final class AppModel {
         greetingTimer?.cancel()
         greetingTimer = Task {
             try? await Task.sleep(for: Tuning.greeting)
-            if !Task.isCancelled { handle(.greeted) }
+            if !Task.isCancelled { handle(glossaries.isEmpty ? .needsYou : .greeted) }
         }
     }
 
@@ -203,6 +201,7 @@ final class AppModel {
     private func start() async {
         startListening()
         if !isAllowed { isSettingUp = true }
+        follow(watch)
         welcome()
         while true {
             try? await Task.sleep(for: isAllowed ? .seconds(5) : .seconds(1))
@@ -265,10 +264,15 @@ final class AppModel {
 
     /// Files changed, or you chose another folder. You stay where you are, unless that is gone.
     private func changed(to new: Library, _ finder: Finder, renamed: [String: String] = [:]) {
+        let isFirst = library.folder == .unread
         library = new
         if !renamed.isEmpty { recents.follow(renamed) }
-        let next = page.after(renamed: renamed, in: glossaries)
-        if next == .list { go(to: .list) } else if next != page { page = next }
+        let next = page.after(renamed: renamed, in: glossaries, backTo: isAway ? recents.last : nil)
+        // One with a new name is still the same visit.
+        if page == .list || next == .list { go(to: next) } else if next != page { page = next }
+        isAway = glossaries.isEmpty || isAway && page == .list
+        // Otherwise you would be taken to it again when an older version comes back.
+        if let match = picked, glossary(match.glossary.id) != match.glossary { picked = nil }
 
         let (result, place) = (selectedResult, selected)
         self.finder = finder
@@ -278,6 +282,7 @@ final class AppModel {
         // A message has no place for search.
         if isMessage { endSearch() }
         show(state.appearance)
+        if isFirst { welcome() }
     }
 
     private func resetState() {

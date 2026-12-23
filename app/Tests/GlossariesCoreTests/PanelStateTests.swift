@@ -445,6 +445,18 @@ extension PanelState {
         #expect(panel.appearance == .hidden)
     }
 
+    /// For example because the folder is missing.
+    @Test func whatNeedsYouStaysUntilYouCloseIt() {
+        var panel = greeting()
+        panel.handle(.needsYou)
+        #expect(!panel.isGreeting)
+        panel.handle(.greeted)
+        #expect(panel.appearance == .solid)
+        panel.handle(.close)
+        panel.handle(.needsYou)
+        #expect(panel.appearance == .hidden)
+    }
+
     @Test func neverTurnsIntoAGhost() {
         var panel = greeting()
         panel.handle(.clicked)

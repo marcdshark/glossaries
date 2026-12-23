@@ -71,6 +71,8 @@ public struct PanelState {
         case greet
         /// The caller sends this when that moment is over.
         case greeted
+        /// Or this, when there is something you have to do first. Then it stays.
+        case needsYou
     }
 
     public enum Appearance { case hidden, ghost, solid }
@@ -176,6 +178,8 @@ public struct PanelState {
             isGreeting = true
         case .greeted:
             isGreetingOver = isGreeting
+        case .needsYou:
+            if isGreeting { setOpen(true) }
         }
         // A key that is down may be about to open the panel, so wait instead of hiding it in between.
         if isGreetingOver, !isAlone { setOpen(false) }

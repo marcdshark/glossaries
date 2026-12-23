@@ -11,7 +11,8 @@ private struct Watched {
     init(_ files: [String: String] = [:]) throws {
         folder = try TestFolder()
         for (path, text) in files { try folder.write(path, text) }
-        library = Library(folder.contents, settle: 1, patience: 10)
+        library = Library(settle: 1, patience: 10)
+        look()
     }
 
     var ids: [String] { library.glossaries.map(\.id) }
@@ -25,9 +26,16 @@ private struct Watched {
 }
 
 @Suite struct WhenFilesChange {
+    @Test func beforeTheFirstLookItSaysSo() {
+        let library = Library(settle: 1, patience: 10)
+        #expect(library.folder == .unread)
+        #expect(library.glossaries.isEmpty)
+    }
+
     @Test func whatIsThereAtTheStartShowsAtOnce() throws {
         let watched = try Watched(["music/theory.md": glossary("Theory", "Chord"), "code/swift.md": glossary("Swift", "Actor")])
         #expect(watched.ids == ["code/swift", "music/theory"])
+        #expect(watched.library.folder == .found)
         #expect(watched.library.nextLook == nil)
     }
 
@@ -42,11 +50,16 @@ private struct Watched {
         #expect(watched.library.nextLook == nil)
     }
 
-    @Test func theFirstOnesShowAtOnce() throws {
+    @Test func theVeryFirstOneNeverShowsHalfEither() throws {
         var watched = try Watched()
-        try watched.folder.write("a/one.md", glossary("One", "x"))
+        try watched.folder.write("a/one.md", "# One\n- x: What x")
         watched.look()
-        #expect(watched.ids == ["a/one"])
+        #expect(watched.ids.isEmpty)
+        try watched.folder.write("a/one.md", glossary("One", "x", "y"))
+        watched.look(after: 0.9)
+        #expect(watched.ids.isEmpty)
+        watched.look(after: 1)
+        #expect(watched.terms("a/one") == ["x", "y"])
     }
 
     @Test(arguments: [false, true]) func aChangedOneShowsOnceItStaysTheSame(whole: Bool) throws {
@@ -137,6 +150,57 @@ private struct Watched {
     }
 }
 
+@Suite struct WhatCannotBeRead {
+    private func lock(_ url: URL, _ isLocked: Bool = true) throws {
+        try FileManager.default.setAttributes([.posixPermissions: isLocked ? 0 : 0o755], ofItemAtPath: url.path)
+    }
+
+    @Test(arguments: ["a", "a/one.md"]) func keepsItsGoodVersion(path: String) throws {
+        var watched = try Watched(["a/one.md": glossary("One", "x"), "b/two.md": glossary("Two", "y")])
+        let item = watched.folder.url.appending(path: path)
+        try lock(item)
+        watched.look()
+        watched.look(after: 100)
+        #expect(watched.ids == ["a/one", "b/two"])
+        #expect(watched.library.nextLook == nil)
+        try lock(item, false)
+        try watched.folder.delete("a/one.md")
+        watched.look()
+        watched.look(after: 1)
+        #expect(watched.ids == ["b/two"])
+    }
+
+    @Test func alsoWhenItStartedToChange() throws {
+        var watched = try Watched(["a/one.md": glossary("One", "x")])
+        try watched.folder.write("a/one.md", glossary("One", "y"))
+        watched.look()
+        try lock(watched.folder.url.appending(path: "a/one.md"))
+        watched.look(after: 0.5)
+        #expect(watched.library.nextLook == nil)
+        #expect(watched.terms("a/one") == ["x"])
+    }
+
+    @Test func aFolderYouMayNotOpenIsNotMissing() throws {
+        var watched = try Watched(["a/one.md": glossary("One", "x")])
+        try lock(watched.folder.url)
+        defer { try? lock(watched.folder.url, false) }
+        watched.look()
+        watched.look(after: 100)
+        #expect(watched.library.folder == .refused)
+        #expect(watched.ids == ["a/one"])
+        #expect(watched.folder.contents.folder == .refused)
+    }
+
+    /// Reading a pipe waits forever, and a file this big is no glossary.
+    @Test(.timeLimit(.minutes(1))) func pipesAndHugeFilesAreLeftAlone() throws {
+        let folder = try TestFolder()
+        try folder.write("a/one.md", glossary("One", "x"))
+        try folder.write("a/huge.md", glossary("Huge", String(repeating: "x", count: 1_000_000)))
+        #expect(mkfifo(folder.url.appending(path: "a/pipe.md").path, 0o644) == 0)
+        #expect(folder.contents.glossaries.map(\.id) == ["a/one"])
+    }
+}
+
 @Suite struct WhenAFileIsRenamed {
     @Test(arguments: ["a/new.md", "b/one.md", "a/ONE.md"]) func itIsKnownByItsTerms(new: String) throws {
         var watched = try Watched(["a/one.md": glossary("One", "x"), "b/two.md": glossary("Two", "y")])
@@ -196,15 +260,15 @@ private struct Watched {
 
 @Suite struct WhenTheFolderIsGone {
     @Test func missingIsNotEmpty() throws {
-        #expect(try !Watched().library.isMissing)
-        #expect(try TestFolder(make: false).contents.isMissing)
+        #expect(try Watched().library.folder == .found)
+        #expect(try TestFolder(make: false).contents.folder == .missing)
         // A file is not a folder.
         let folder = try TestFolder(make: false)
         try Data().write(to: folder.url)
-        #expect(folder.contents.isMissing)
+        #expect(folder.contents.folder == .missing)
     }
 
-    @Test func itsGlossariesStayForAMomentAndComeBackAtOnce() throws {
+    @Test func itsGlossariesStayForAMomentAndComeBack() throws {
         var watched = try Watched(["a/one.md": glossary("One", "x"), "a/two.md": glossary("Two", "y")])
         let away = watched.folder.base.appending(path: "Away")
         try FileManager.default.moveItem(at: watched.folder.url, to: away)
@@ -212,11 +276,14 @@ private struct Watched {
         #expect(watched.ids == ["a/one", "a/two"])
         watched.look(after: 1)
         #expect(watched.ids.isEmpty)
-        #expect(watched.library.isMissing)
+        #expect(watched.library.folder == .missing)
         try FileManager.default.moveItem(at: away, to: watched.folder.url)
         watched.look(after: 5)
+        // Not yet found and empty, because that would say so for a second.
+        #expect(watched.library.folder == .missing)
+        watched.look(after: 1)
         #expect(watched.ids == ["a/one", "a/two"])
-        #expect(!watched.library.isMissing)
+        #expect(watched.library.folder == .found)
     }
 }
 
@@ -239,6 +306,14 @@ private struct Watched {
     /// For example a disk that is unplugged for a moment.
     @Test func withoutAnyGlossariesItWaitsForItsOwn() {
         #expect(Page.glossary("a").after(renamed: [:], in: []) == .glossary("a"))
+    }
+
+    @Test func afterEverythingWasGoneYouGoBackToWhatYouWereReading() {
+        #expect(Page.list.after(renamed: [:], in: glossaries("a", "b"), backTo: "b") == .glossary("b"))
+        // It may come back later than the others.
+        #expect(Page.list.after(renamed: [:], in: glossaries("a"), backTo: "b") == .list)
+        #expect(Page.glossary("b").after(renamed: [:], in: glossaries("a"), backTo: "b") == .list)
+        #expect(Page.list.after(renamed: [:], in: [], backTo: "b") == .list)
     }
 
     @Test func aRenamedOneKeepsItsPlaceInTheRow() {

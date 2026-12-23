@@ -14,7 +14,7 @@ private final class Watching: @unchecked Sendable {
     init(_ folder: TestFolder, at url: URL? = nil) {
         self.folder = folder
         watch = FolderWatch(url ?? folder.url, settle: 0.2, patience: 1)
-        now = watch.library
+        now = Library(settle: 0.2, patience: 1)
         watch.start { [weak self] library, renamed in
             self?.lock.withLock {
                 self?.now = library
@@ -52,7 +52,7 @@ private final class Watching: @unchecked Sendable {
 
     @Test func addedChangedRenamedAndDeleted() async throws {
         let watching = Watching(try folder("a/one.md"))
-        #expect(watching.library.glossaries.map(\.id) == ["a/one"])
+        #expect(await watching.sees("a/one"))
         try watching.folder.write("b/two.md", glossary("Two", "x"))
         #expect(await watching.sees("a/one", "b/two"))
         try watching.folder.write("b/two.md", glossary("Two", "x", "y"), whole: true)
@@ -69,17 +69,18 @@ private final class Watching: @unchecked Sendable {
     @Test func aFolderThatIsNotThereYet() async throws {
         let folder = try TestFolder(make: false)
         let watching = Watching(folder, at: folder.url.appending(path: "Deep"))
-        #expect(watching.library.isMissing)
+        #expect(await watching.sees { $0.folder == .missing })
         try folder.write("Deep/a/one.md", glossary("One", "x"))
         #expect(await watching.sees("a/one"))
-        #expect(!watching.library.isMissing)
+        #expect(watching.library.folder == .found)
     }
 
     @Test func aFolderThatMovesAwayAndBack() async throws {
         let watching = Watching(try folder("a/one.md"))
         let away = watching.folder.base.appending(path: "Away")
+        #expect(await watching.sees("a/one"))
         try FileManager.default.moveItem(at: watching.folder.url, to: away)
-        #expect(await watching.sees { $0.isMissing && $0.glossaries.isEmpty })
+        #expect(await watching.sees { $0.folder == .missing && $0.glossaries.isEmpty })
         try FileManager.default.moveItem(at: away, to: watching.folder.url)
         #expect(await watching.sees("a/one"))
         try watching.folder.write("a/two.md", glossary("Two", "y"))
@@ -89,9 +90,9 @@ private final class Watching: @unchecked Sendable {
     @Test func aFolderAboveItThatMovesAway() async throws {
         let folder = try folder("a/b/one.md")
         let watching = Watching(folder, at: folder.url.appending(path: "a"))
-        #expect(watching.library.glossaries.map(\.id) == ["b/one"])
+        #expect(await watching.sees("b/one"))
         try FileManager.default.moveItem(at: folder.url, to: folder.base.appending(path: "Away"))
-        #expect(await watching.sees { $0.isMissing && $0.glossaries.isEmpty })
+        #expect(await watching.sees { $0.folder == .missing && $0.glossaries.isEmpty })
     }
 
     @Test func throughLinks() async throws {
@@ -103,7 +104,7 @@ private final class Watching: @unchecked Sendable {
         let link = folder.base.appending(path: "Link")
         try files.createSymbolicLink(at: link, withDestinationURL: folder.url)
         let watching = Watching(folder, at: link)
-        #expect(watching.library.glossaries.map(\.id) == ["a/one", "a/two"])
+        #expect(await watching.sees("a/one", "a/two"))
         try outside.delete("in/one.md")
         #expect(await watching.sees("a/two"))
         try outside.write("file.md", glossary("File", "x"))
@@ -118,6 +119,7 @@ private final class Watching: @unchecked Sendable {
         let link = one.base.appending(path: "Link")
         try files.createSymbolicLink(at: link, withDestinationURL: one.url)
         let watching = Watching(one, at: link)
+        #expect(await watching.sees("a/one"))
         try files.removeItem(at: link)
         try files.createSymbolicLink(at: link, withDestinationURL: two.url)
         watching.check()
@@ -130,7 +132,7 @@ private final class Watching: @unchecked Sendable {
         let folder = try TestFolder(make: false), link = folder.base.appending(path: "Link")
         try FileManager.default.createSymbolicLink(at: link, withDestinationURL: folder.url)
         let watching = Watching(folder, at: link)
-        #expect(watching.library.isMissing)
+        #expect(await watching.sees { $0.folder == .missing })
         try folder.write("a/one.md", glossary("One", "x"))
         #expect(await watching.sees("a/one"))
     }
@@ -140,6 +142,7 @@ private final class Watching: @unchecked Sendable {
         let folder = try folder("a/one.md"), other = folder.base.appending(path: "mINE")
         guard FileManager.default.fileExists(atPath: other.path) else { return }
         let watching = Watching(folder, at: other)
+        #expect(await watching.sees("a/one"))
         try folder.write("a/two.md", glossary("Two", "y"))
         #expect(await watching.sees("a/one", "a/two"))
     }
@@ -148,7 +151,7 @@ private final class Watching: @unchecked Sendable {
         let folder = try TestFolder(make: false), other = folder.base.appending(path: "mINE/dEEP")
         guard FileManager.default.fileExists(atPath: folder.base.path.uppercased()) else { return }
         let watching = Watching(folder, at: other)
-        #expect(watching.library.isMissing)
+        #expect(await watching.sees { $0.folder == .missing })
         try folder.write("Deep/a/one.md", glossary("One", "x"))
         #expect(await watching.sees("a/one"))
         try folder.write("Deep/a/two.md", glossary("Two", "y"))
@@ -163,14 +166,35 @@ private final class Watching: @unchecked Sendable {
 
     @Test func whatIsNoGlossaryChangesNothing() async throws {
         let watching = Watching(try folder("a/one.md"))
+        #expect(await watching.sees("a/one"))
         for path in [".git/index", "a/.hidden.md", "a/notes.txt", "a/deep/er.md", "README.md"] { try watching.folder.write(path, glossary("No", "x")) }
         try await Task.sleep(for: .seconds(1))
-        #expect(watching.changes == 0)
+        #expect(watching.changes == 1)
+    }
+
+    @Test func onlyWhatCanBeAGlossaryIsWorthALook() {
+        func matters(_ path: String, isFile: Bool = true) -> Bool { FolderWatch.matters(path, isFile: isFile, in: ["/Mine"]) }
+        for path in ["/Mine/a/one.md", "/Mine/a/ONE.MD", "/Mine/one.md"] { #expect(matters(path)) }
+        for path in ["/Mine", "/Mine/a", "/Mine/a/folder.md"] { #expect(matters(path, isFile: false)) }
+        for path in ["/Mine/notes.txt", "/Mine/a/log.txt", "/Mine/a/b/one.md", "/Mine/.git/one.md", "/Mine/a/.one.md"] { #expect(!matters(path)) }
+        for path in ["/Mine/a/build", "/Mine/.git", "/Mine/a/b/c"] { #expect(!matters(path, isFile: false)) }
+        // A folder above it, which moved.
+        #expect(matters("/", isFile: false))
+    }
+
+    @Test func aFolderAroundEverythingIsTooWide() throws {
+        let home = URL.homeDirectory
+        for folder in [home, home.deletingLastPathComponent(), URL(filePath: "/")] { #expect(FolderWatch.isTooWide(folder)) }
+        for folder in [home.appending(path: "Glossaries"), URL(filePath: "/Volumes/Disk")] { #expect(!FolderWatch.isTooWide(folder)) }
+        let link = try TestFolder(make: false)
+        try FileManager.default.createSymbolicLink(at: link.url, withDestinationURL: home)
+        #expect(FolderWatch.isTooWide(link.url))
     }
 
     @Test func afterStoppingItIsQuiet() async throws {
         let folder = try folder("a/one.md"), watch = FolderWatch(folder.url, settle: 0.1, patience: 1)
-        watch.start { _, _ in Issue.record("It still watches") }
+        watch.start { library, _ in if library.glossaries.count > 1 { Issue.record("It still watches") } }
+        try await Task.sleep(for: .seconds(0.5))
         try folder.write("a/two.md", glossary("Two", "x"))
         watch.stop()
         try await Task.sleep(for: .seconds(1))

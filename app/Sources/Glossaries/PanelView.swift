@@ -61,13 +61,16 @@ struct PanelView: View {
                 title: Words.permissionTitle, text: Words.permissionReason,
                 button: Words.permissionButton, action: model.askPermission, hint: Words.permissionHint)
         } else if model.glossaries.isEmpty {
-            if model.library.isMissing {
-                MessageView(
-                    title: Words.noFolderTitle, text: Words.noFolder(at: model.folder.path),
-                    button: Words.chooseFolder, action: model.chooseFolder)
-            } else {
+            switch model.library.folder {
+            case .unread:
+                MessageView(title: Words.openingTitle, text: Words.opening)
+            case .found:
                 MessageView(
                     title: Words.noGlossariesTitle, text: Words.noGlossaries(in: model.folder.path),
+                    button: Words.chooseFolder, action: model.chooseFolder)
+            case .missing, .refused, .failed:
+                MessageView(
+                    title: Words.noFolderTitle, text: Words.noFolder(at: model.folder.path, why: model.library.folder),
                     button: Words.chooseFolder, action: model.chooseFolder)
             }
         } else if model.isSettingUp {
