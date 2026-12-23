@@ -25,6 +25,7 @@ final class Ours {
     }
 
     private(set) var offer = Offer.open
+    var isInstalling: Bool { offer == .getting || offer == .arriving }
     private(set) var note: Note?
     /// The app made this folder. For any other folder there is nothing to check or to get.
     private(set) var isOurs = false
@@ -108,15 +109,26 @@ final class Ours {
     /// The panel shows what is in the folder.
     func arrived() { if offer == .arriving { offer = .open } }
 
+    /// For the ones you make yourself.
+    func makeFolder() throws -> URL { try glossaries.makeFolder(at: Self.place) }
+
+    /// In the folder the app made for your own, or else in a new one.
     func install() {
-        guard offer != .getting, offer != .arriving else { return }
+        guard !isInstalling else { return }
         offer = .getting
+        let folder = folder
         work = Task {
             do {
-                let installed = try await glossaries.install(at: Self.place)
+                var (new, result) = (folder, Note?.none)
+                if let outcome = try await glossaries.install(in: folder) {
+                    result = .done(outcome)
+                } else {
+                    let installed = try await glossaries.install(at: Self.place)
+                    (new, result) = (installed.folder, .installed(installed))
+                }
                 if Task.isCancelled { return }
-                (offer, note) = (.arriving, .installed(installed))
-                onInstalled(installed.folder)
+                (offer, note) = (.arriving, result)
+                onInstalled(new)
             } catch {
                 if !Task.isCancelled { offer = .failed(Trouble(error)) }
             }

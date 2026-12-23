@@ -21,9 +21,16 @@ struct Record: Codable {
     var files: [String: Entry]
     /// What the app was about to update. Only there if it quit halfway.
     var replacing: [String] = []
-    /// The fingerprints in our repo when the app looked last. Empty if the record was lost and it has not looked since.
+    /// The fingerprints in our repo when the app looked last. Empty as long as you did not ask for ours.
     var latest: [String: String]
     var checked: Date
+    /// It was lost or damaged, and the app has not looked in our repo since.
+    private var isLost = false
+
+    /// The app made the folder, and it never had one of ours in it.
+    var hasNoneOfOurs: Bool { files.isEmpty && !isLost }
+    /// You only wanted a folder for your own, so there is nothing to check.
+    var isForYourOwn: Bool { hasNoneOfOurs && latest.isEmpty }
 
     init(files: [String: Data], at date: Date) {
         id = UUID()
@@ -33,7 +40,7 @@ struct Record: Codable {
     }
 
     /// For a folder with a mark and no record, because that got lost or damaged.
-    private init(lost id: UUID) { (self.id, files, latest, checked) = (id, [:], [:], .distantPast) }
+    private init(lost id: UUID) { (self.id, files, latest, checked, isLost) = (id, [:], [:], .distantPast, true) }
 
     /// Nil for a folder that is yours: the app did not make it, it is a copy, or it may be one and is in a git repo.
     init?(of folder: URL, in records: URL) {
@@ -50,7 +57,8 @@ struct Record: Codable {
 
     /// What is in our repo now. After the record was lost, it counts what is the same as ours, and the rest as yours.
     mutating func saw(_ latest: [String: String], at date: Date) {
-        if self.latest.isEmpty { for (id, hash) in latest { wrote(hash, for: id) } }
+        if isLost { for (id, hash) in latest { wrote(hash, for: id) } }
+        isLost = false
         (self.latest, checked) = (latest, date)
     }
 

@@ -167,7 +167,7 @@ final class AppModel {
     /// Copies the message for your agent. If there is no folder yet that you chose or the app made, it makes one now.
     func makeOwn() {
         if glossaries.isEmpty, library.folder == .missing || isFirstFolder {
-            guard let new = try? FreeName.makeFolder(at: Ours.place) else { return own.fail() }
+            guard let new = try? ours.makeFolder() else { return own.fail() }
             folder = new
         }
         own.copy(for: folder)

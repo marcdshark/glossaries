@@ -217,6 +217,82 @@ private struct Home {
     }
 }
 
+/// Ours and the ones you make with your agent live in one folder.
+@Suite struct OneFolderForBoth {
+    private let own = glossary("Mine", "Word")
+
+    @Test func aFolderForYourOwnIsNotCheckedUntilYouWantOurs() async throws {
+        let home = try Home()
+        #expect(try home.ours.makeFolder(at: home.place) == home.place)
+        #expect(home.files.isEmpty)
+        #expect(await home.news(after: 1000) == nil)
+        #expect(home.fake.requests.isEmpty)
+    }
+
+    @Test func oursGoInTheFolderItMadeForYourOwn() async throws {
+        let home = try Home()
+        let folder = try home.ours.makeFolder(at: home.place)
+        // Your agent was quicker, also with one that we have too.
+        try home.write("food/tea", own)
+        try home.write("code/swift", own)
+        #expect(try await home.ours.install(in: folder) == Outcome(added: ["Theory"], kept: ["Swift"]))
+        #expect(await home.ours.written == ["music/theory"])
+        #expect(home.files.keys.allSatisfy { $0.hasPrefix("Glossaries/") })
+        #expect(await home.news() == News(new: 0, updated: 0))
+
+        // Yours stay yours.
+        home.fake.glossaries = ["code/swift": glossary("Swift", "2"), "music/theory": glossary("Theory", "2"), "food/tea": glossary("Tea", "2")]
+        #expect(try await home.ours.update(folder) == Outcome(updated: ["Theory"], kept: ["Swift", "Tea"]))
+        #expect(home.text("food/tea") == own)
+        #expect(home.text("code/swift") == own)
+    }
+
+    /// Anything else is not its folder to fill, or had ours before.
+    @Test(arguments: ["your own", "ours, emptied", "not there", "record lost"])
+    func anyOtherFolderIsLeftAlone(what: String) async throws {
+        let home = try Home()
+        switch what {
+        case "your own": try home.write("food/tea", own)
+        case "ours, emptied":
+            try await home.install()
+            for id in ["code/swift", "music/theory"] { try home.delete(id) }
+        case "record lost":
+            _ = try home.ours.makeFolder(at: home.place)
+            try FileManager.default.removeItem(at: home.records[0])
+        default: break
+        }
+        let (files, requests) = (home.files, home.fake.requests.count)
+        #expect(try await home.ours.install(in: home.place) == nil)
+        #expect(home.files == files)
+        #expect(home.fake.requests.count == requests)
+    }
+
+    @Test func afterAFailureItStillGoesInTheSameFolder() async throws {
+        let home = try Home()
+        let folder = try home.ours.makeFolder(at: home.place)
+        home.fake.trouble = URLError(.notConnectedToInternet)
+        await #expect(throws: Trouble.offline) { try await home.ours.install(in: folder) }
+        #expect(home.files.isEmpty)
+        home.fake.trouble = nil
+        // Now it cannot write there.
+        try home.change("", mode: 0o555)
+        await #expect(throws: Trouble.noAccess) { try await home.ours.install(in: folder) }
+        try home.change("", mode: 0o755)
+        #expect(try await home.ours.install(in: folder)?.added == ["Swift", "Theory"])
+    }
+
+    /// The other way around: ours were first.
+    @Test func whatYouAddToOursIsYours() async throws {
+        let home = try Home()
+        try await home.install()
+        try home.write("games/poker", own)
+        home.fake.glossaries["games/poker"] = glossary("Poker", "Fold")
+        #expect(await home.news(after: 1000) == News(new: 0, updated: 0))
+        #expect(try await home.ours.update(home.place) == Outcome(kept: ["Poker"]))
+        #expect(home.text("games/poker") == own)
+    }
+}
+
 @Suite struct LookingForNewOnes {
     @Test func asksOnceADayAndOnlyForTheList() async throws {
         let home = try Home()

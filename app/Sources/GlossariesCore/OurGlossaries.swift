@@ -31,6 +31,8 @@ public actor OurGlossaries {
     private let records: URL
     private let trade: Trade
     private var installing: Task<Installed, Error>?
+    /// The ids of what it added and updated since the app started.
+    public private(set) var written: Set<String> = []
 
     /// - Parameter records: where to remember what it wrote. Not in the folder with the glossaries.
     public init(repo: OurRepo, records: URL) { self.init(repo: repo, records: records, trade: Self.trade) }
@@ -69,15 +71,36 @@ public actor OurGlossaries {
             try record.save(in: records)
             return try Self.move(folder, to: free)
         }
+        written.formUnion(files.keys)
         return Installed(folder: free, count: files.count)
+    }
+
+    // MARK: One folder for ours and your own
+
+    /// Makes a new, empty folder for the ones you make yourself.
+    public nonisolated func makeFolder(at place: URL) throws -> URL {
+        let folder = try FreeName.makeFolder(at: place)
+        var record = Record(files: [:], at: .now)
+        record.isAt(folder)
+        // Without these it is still a good folder, but ours would go in another one.
+        try? record.save(in: records)
+        try? record.mark(folder)
+        return folder
+    }
+
+    /// Adds ours to a folder that `makeFolder` made.
+    /// - Returns: nil for any other folder. That stays as it is.
+    public func install(in folder: URL) async throws -> Outcome? {
+        guard Record(of: folder.resolvingSymlinksInPath(), in: records)?.hasNoneOfOurs == true else { return nil }
+        return try await update(folder)
     }
 
     // MARK: Looking for new ones
 
-    /// Nil for a folder the app did not make. For that it never goes online.
+    /// Nil for a folder without ours. For that it never goes online.
     /// - Parameter age: asks the repo when the last time is this many seconds ago. If that fails, it goes by what it knew.
     public func news(in folder: URL, checkAfter age: Double, now: Date = .now) async -> News? {
-        guard let known = Record(of: folder.resolvingSymlinksInPath(), in: records) else { return nil }
+        guard let known = Record(of: folder.resolvingSymlinksInPath(), in: records), !known.isForYourOwn else { return nil }
         // A clock that was wrong can put the last time in the future.
         let latest = abs(now.timeIntervalSince(known.checked)) >= age ? try? await repo.hashes() : nil
         // Read again, because a click may have changed it in the meantime.
@@ -137,6 +160,7 @@ public actor OurGlossaries {
             }
         }
         for id in done { record.wrote(record.latest[id]!, for: id) }
+        written.formUnion(done)
         record.replacing = []
         // If this fails, it finds out later as well.
         try? record.save(in: records)

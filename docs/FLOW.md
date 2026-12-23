@@ -79,7 +79,7 @@ Click the menu bar icon. The panel opens and stays until you close it.
 
 You send a message to your own agent, such as Claude Code or Codex, and it makes the glossaries with you. The app writes that message for you, with your real folder in it.
 
-- **No glossaries yet:** one click on "Make Your Own" copies the message. Only then, and only if there is no folder yet that you chose or the app made, the app makes a new one: `~/Glossaries`, or "Glossaries 2" if there is anything with that name.
+- **No glossaries yet:** one click on "Make Your Own" copies the message. Only then, and only if there is no folder yet that you chose or the app made, the app makes a new one: `~/Glossaries`, or "Glossaries 2" if there is anything with that name. If you want ours after that, they go in the same folder.
 - **You have some:** "Add or Edit Your Glossaries…", at the end of the full list and in the menu bar, opens a small sheet with one button, "Copy the Message".
 
 Then the panel says that it is copied and what to do: paste it to your agent. A second copy shows too. Close the panel and open it again before there is anything, and it says it is waiting for your first glossary. If you do have glossaries, you get those back when you close it, click "Back" or start dictating.
@@ -101,6 +101,7 @@ When you click:
 - New glossaries are added.
 - Ones you never touched are updated.
 - Ones you changed, made read-only, or made yourself with the same name, stay as they are.
+- Ones your agent makes in the same folder are yours, also when we have one with that name.
 - Ones you deleted stay away. One you renamed is yours from then on.
 
 Then the note says in one sentence what happened, such as "Added 10 glossaries, updated Typography, kept your own Evals and left out Databases, which you deleted." It is gone the next time you open the list. If some could not be saved, it still tells you what did work, names the ones that didn’t, and offers "Try Again".
