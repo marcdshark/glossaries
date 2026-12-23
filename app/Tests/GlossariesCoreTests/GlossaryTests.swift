@@ -61,7 +61,9 @@ import Testing
         #expect(FolderContents(of: URL(filePath: "/nowhere/at/all")).glossaries.isEmpty)
     }
 
-    static let real = URL(filePath: ProcessInfo.processInfo.environment["GLOSSARIES"] ?? NSHomeDirectory() + "/glossaries")
+    /// The glossaries in this repo.
+    static let real = ProcessInfo.processInfo.environment["GLOSSARIES"].map { URL(filePath: $0) }
+        ?? URL(filePath: #filePath).appending(path: "../../../../glossaries").standardizedFileURL
 
     /// Rebuilds every file from what was read and compares it with the file itself, so a lost term or word fails.
     @Test(.enabled(if: FileManager.default.fileExists(atPath: real.path)))
