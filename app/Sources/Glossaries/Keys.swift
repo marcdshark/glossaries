@@ -24,11 +24,15 @@ final class Keys {
     private var recorder: KeyRecorder?
     @ObservationIgnored private var monitor: Any?
     @ObservationIgnored private let defaults: UserDefaults
+    @ObservationIgnored private let onChoosing: () -> Void
     @ObservationIgnored private let onDictationKey: () -> Void
     @ObservationIgnored private let hotKeys: HotKeys
 
-    init(defaults: UserDefaults, onDictationKey: @escaping () -> Void, onShortcut: @escaping (Shortcut) -> Void) {
-        (self.defaults, self.onDictationKey) = (defaults, onDictationKey)
+    init(
+        defaults: UserDefaults, onChoosing: @escaping () -> Void, onDictationKey: @escaping () -> Void,
+        onShortcut: @escaping (Shortcut) -> Void
+    ) {
+        (self.defaults, self.onChoosing, self.onDictationKey) = (defaults, onChoosing, onDictationKey)
         hotKeys = HotKeys(onPress: onShortcut)
         let code = defaults.object(forKey: "keyCode") == nil ? nil : UInt16(exactly: defaults.integer(forKey: "keyCode"))
         dictation = Keystroke(code: code ?? 63, modifiers: Modifiers(rawValue: code == nil ? 0 : defaults.integer(forKey: "keyModifiers")))
@@ -50,6 +54,7 @@ final class Keys {
     /// The next key you press in this app is the one.
     func choose(for use: KeyUse) {
         (choosing, recorder, refusal) = (use, KeyRecorder(for: use), nil)
+        onChoosing()
         // Or pressing the one you have now would do what it is for.
         hotKeys.listen(to: [:])
         guard monitor == nil else { return }
@@ -61,14 +66,18 @@ final class Keys {
 
     func cancel() {
         guard choosing != nil else { return }
-        (choosing, recorder) = (nil, nil)
-        if let monitor { NSEvent.removeMonitor(monitor) }
-        monitor = nil
+        stop()
         hotKeys.listen(to: shortcuts)
     }
 
+    private func stop() {
+        (choosing, recorder) = (nil, nil)
+        if let monitor { NSEvent.removeMonitor(monitor) }
+        monitor = nil
+    }
+
     func remove(_ shortcut: Shortcut) {
-        cancel()
+        stop()
         (shortcuts[shortcut], refusal) = (nil, nil)
         save()
     }
@@ -81,7 +90,7 @@ final class Keys {
 
     /// Something else has the keyboard now, maybe because of what you pressed.
     func lostKeyboard() {
-        if let use = choosing, let key = found { take(key, for: use) }
+        if let use = choosing, let key = recorder?.foundOnLosingKeyboard { take(key, for: use) }
         cancel()
     }
 
@@ -99,7 +108,9 @@ final class Keys {
     /// After a refusal you can press another one straight away.
     private func take(_ key: Keystroke, for use: KeyUse) {
         let rules = KeyRules(dictation: dictation, shortcuts: shortcuts, mac: HotKeys.ofMac())
-        if let why = rules.trouble(with: key, for: use) ?? (use == .dictation || hotKeys.isFree(key) ? nil : .otherApp) {
+        let why = !KeyNames.isKnown(key) ? .nameless
+            : rules.trouble(with: key, for: use) ?? (use == .dictation || hotKeys.isFree(key) ? nil : .otherApp)
+        if let why {
             refusal = Refusal(use: use, key: key, why: why)
             return
         }
@@ -108,7 +119,7 @@ final class Keys {
         case .dictation: dictation = key
         case .shortcut(let shortcut): shortcuts[shortcut] = key
         }
-        cancel()
+        stop()
         save()
         if use == .dictation { onDictationKey() }
     }

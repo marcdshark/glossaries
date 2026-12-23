@@ -62,9 +62,9 @@ final class HotKeys {
         }
     }
 
-    /// Lock the screen, full screen, and hide the other apps. macOS leaves these out of its list.
+    /// Lock the screen, full screen, hide the other apps, quit, and close a window. macOS leaves these out of its list.
     private static var unlisted: [Keystroke] {
-        [("Q", Modifiers([.control, .command])), ("F", [.control, .command]), ("H", [.option, .command])]
+        [("Q", Modifiers([.control, .command])), ("F", [.control, .command]), ("H", [.option, .command]), ("Q", .command), ("W", .command)]
             .compactMap { letter, held in KeyNames.code(of: letter).map { Keystroke(code: $0, modifiers: held) } }
     }
 }

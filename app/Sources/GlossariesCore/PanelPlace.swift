@@ -32,6 +32,17 @@ public enum PanelPlace {
         frame.origin.y = min(max(frame.minY, screen.minY), screen.maxY - frame.height)
         return frame
     }
+
+    /// Moves a window sideways when it would share its place with the panel. Without enough room it covers as little as it can.
+    public static func beside(_ panel: CGRect, _ window: CGRect, on screen: CGRect, gap: CGFloat) -> CGRect {
+        guard window.intersects(panel) else { return window }
+        let isLeft = panel.minX - screen.minX > screen.maxX - panel.maxX
+        var window = window
+        window.origin.x = isLeft
+            ? max(panel.minX - gap - window.width, screen.minX)
+            : min(panel.maxX + gap, screen.maxX - window.width)
+        return window
+    }
 }
 
 /// The size you gave the panel yourself. A side is nil until you drag it.

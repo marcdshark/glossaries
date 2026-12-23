@@ -92,15 +92,19 @@ final class Panel: NSPanel {
         search.open(on: self)
     }
 
-    /// With room for what makes way, for as long as that dissolves.
-    private func putInPlace(with leaving: CGRect? = nil) {
-        guard let current = NSScreen.main?.visibleFrame else { return }
+    func place(isMessage: Bool) -> CGRect? {
+        guard let current = NSScreen.main?.visibleFrame else { return nil }
         let screens = NSScreen.screens.map(\.visibleFrame)
-        let place = isMessage
+        return isMessage
             ? PanelPlace.frame(size: Tuning.messageSize, corner: corner, screens: screens, current: current, margin: Tuning.margin)
             : PanelPlace.frame(
                 size: Tuning.size, own: model.ownSize, least: Tuning.least,
                 corner: corner, screens: screens, current: current, margin: Tuning.margin)
+    }
+
+    /// With room for what makes way, for as long as that dissolves.
+    private func putInPlace(with leaving: CGRect? = nil) {
+        guard let place = place(isMessage: isMessage) else { return }
         trim?.task.cancel()
         trim = nil
         let both = leaving.map(place.union) ?? place

@@ -65,11 +65,12 @@ enum Words {
         let name = KeyNames.name(of: key)
         return switch why {
         case .typing: "You need \(name) for typing, so pick another one."
-        case .apps: "Your apps use \(name) themselves, so add ⌃ or another key to it."
+        case .apps: "Your apps use \(name) themselves, so use two of ⌃, ⌥ and ⌘, or a function key."
         case .mac: "Your Mac already uses \(name), so pick another one."
         case .dictation: "\(name) is your dictation key, so pick another one."
         case .shortcut(let other): "You already use \(name) for “\(self.name(of: other))”."
         case .otherApp: "Another app already has \(name), so pick another one."
+        case .nameless: "The app doesn’t know what that key is called, so pick another one."
         }
     }
     static let openAtLogin = "Open at login"

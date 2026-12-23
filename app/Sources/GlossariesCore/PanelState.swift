@@ -45,6 +45,8 @@ public struct PanelState {
         /// The modifiers are the other ones held, not the key itself.
         case keyDown(UInt16, Modifiers, isRepeat: Bool)
         case keyUp(UInt16)
+        /// The caller hears no keys for a while, so not when you let go either.
+        case keysIgnored
         /// A scroll or a media key such as volume.
         case otherInput
         case clicked
@@ -123,6 +125,9 @@ public struct PanelState {
         case .keyDown(let code, _, _):
             // Fn also sends a Globe key of its own.
             if !(key.code == 63 && code == 179) { isAlone = false }
+        case .keysIgnored:
+            isAlone = false
+            if mode == .hold, isDictating { setDictating(false) }
         case .otherInput:
             isAlone = false
         case .clicked:

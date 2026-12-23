@@ -40,7 +40,8 @@ final class AppModel {
         }
     }
     @ObservationIgnored private(set) lazy var keys = Keys(
-        defaults: defaults, onDictationKey: { [weak self] in self?.resetState() }, onShortcut: { [weak self] in self?.perform($0) })
+        defaults: defaults, onChoosing: { [weak self] in self?.handle(.keysIgnored) },
+        onDictationKey: { [weak self] in self?.resetState() }, onShortcut: { [weak self] in self?.perform($0) })
     var mode: PanelState.Mode { didSet { defaults.set(mode.rawValue, forKey: "mode"); resetState() } }
 
     /// The panel shows it straight away.
@@ -150,6 +151,9 @@ final class AppModel {
             if wasOpen, !isMessage, let next = page.moved(by: shortcut == .next ? 1 : -1, in: row.map(\.id)) { turn(to: next) }
         }
     }
+
+    /// Where the panel opens, with a glossary or with a message.
+    var panelPlace: CGRect? { panel.place(isMessage: true).flatMap { panel.place(isMessage: false)?.union($0) } }
 
     func settingsClosed() {
         keys.cancel()

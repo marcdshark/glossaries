@@ -9,6 +9,7 @@ private let space: UInt16 = 49
 private let right: UInt16 = 124
 private let f5: UInt16 = 96
 private let k: UInt16 = 40
+private let microphone: UInt16 = 176
 
 @Suite struct RecordingAKey {
     /// Presses these after each other and lets go of them in the other order. Gives the first answer.
@@ -81,11 +82,22 @@ private let k: UInt16 = 40
         #expect(press([(fn, []), (179, .fn)], in: &recorder) == .recorded(Keystroke(code: fn)))
     }
 
+    /// Command and Tab to look something up in another app is not choosing a dictation key.
+    @Test func losingTheKeyboardOnlyCountsForAShortcut() {
+        for (use, expected) in [(KeyUse.dictation, nil), (.shortcut(.search), Keystroke(code: 48, modifiers: .command))] {
+            var recorder = KeyRecorder(for: use)
+            #expect(recorder.foundOnLosingKeyboard == nil)
+            _ = recorder.handle(.keyDown(48, .command, isRepeat: false))
+            #expect(recorder.foundOnLosingKeyboard == expected)
+        }
+    }
+
     /// macOS marks these as if Fn were held.
     @Test func arrowsAndFunctionKeysLeaveOutFn() {
         var recorder = KeyRecorder(for: .shortcut(.next))
         #expect(press([(right, [.fn, .control, .option])], in: &recorder) == .recorded(Keystroke(code: right, modifiers: [.control, .option])))
         #expect(press([(f5, .fn)], in: &recorder) == .recorded(Keystroke(code: f5)))
+        #expect(press([(microphone, .fn)], in: &recorder) == .recorded(Keystroke(code: microphone)))
         #expect(press([(k, [.fn, .control])], in: &recorder) == .recorded(Keystroke(code: k, modifiers: [.fn, .control])))
     }
 }
@@ -93,9 +105,16 @@ private let k: UInt16 = 40
 @Suite struct RefusingAKey {
     private let rules = KeyRules(
         dictation: Keystroke(code: f5), shortcuts: [.search: Keystroke(code: k, modifiers: [.control, .option])],
-        mac: [Keystroke(code: right, modifiers: .control), Keystroke(code: 103), Keystroke(code: k, modifiers: [.fn, .control])])
+        mac: [
+            Keystroke(code: right, modifiers: .control), Keystroke(code: 103), Keystroke(code: microphone),
+            Keystroke(code: space, modifiers: .control), Keystroke(code: space, modifiers: .command), Keystroke(code: k, modifiers: [.fn, .control]),
+        ])
 
-    @Test(arguments: [Keystroke(code: fn), Keystroke(code: 96), Keystroke(code: space, modifiers: .option), Keystroke(code: k, modifiers: .command)])
+    /// Also when macOS has something for it, such as the microphone key.
+    @Test(arguments: [
+        Keystroke(code: fn), Keystroke(code: 96), Keystroke(code: microphone), Keystroke(code: space, modifiers: .option),
+        Keystroke(code: space, modifiers: .control), Keystroke(code: k, modifiers: .command),
+    ])
     func theDictationKeyIsTheOneOfYourDictationApp(key: Keystroke) {
         #expect(rules.trouble(with: key, for: .dictation) == nil)
     }
@@ -104,6 +123,12 @@ private let k: UInt16 = 40
         #expect(rules.trouble(with: Keystroke(code: k), for: .dictation) == .typing)
         #expect(rules.trouble(with: Keystroke(code: k, modifiers: .shift), for: .dictation) == .typing)
         #expect(rules.trouble(with: Keystroke(code: right), for: .dictation) == .typing)
+    }
+
+    /// Pressed to go somewhere else, not to choose it.
+    @Test func theDictationKeyIsNotHowYouLeave() {
+        #expect(rules.trouble(with: Keystroke(code: space, modifiers: .command), for: .dictation) == .mac)
+        #expect(rules.trouble(with: Keystroke(code: right, modifiers: .control), for: .dictation) == .mac)
     }
 
     @Test func twoThingsCannotHaveTheSameKey() {
@@ -124,19 +149,20 @@ private let k: UInt16 = 40
         #expect(rules.trouble(with: Keystroke(code: right, modifiers: .control), for: .shortcut(.next)) == .mac)
         #expect(rules.trouble(with: Keystroke(code: 103), for: .shortcut(.next)) == .mac)
         // With Fn it is another one.
-        #expect(rules.trouble(with: Keystroke(code: k, modifiers: .control), for: .shortcut(.next)) == nil)
+        let withFn = KeyRules(dictation: Keystroke(code: fn), shortcuts: [:], mac: [Keystroke(code: k, modifiers: [.fn, .control, .option])])
+        #expect(withFn.trouble(with: Keystroke(code: k, modifiers: [.control, .option]), for: .shortcut(.next)) == nil)
     }
 
     @Test func aShortcutNeverTakesAKeyYouTypeWith() {
         for modifiers: Modifiers in [[], .shift, .fn] {
             #expect(rules.trouble(with: Keystroke(code: k, modifiers: modifiers), for: .shortcut(.next)) == .typing)
         }
-        // Copy and paste, a symbol, a word to the right.
-        for modifiers: Modifiers in [.command, [.command, .shift], .option, [.option, .shift]] {
+        // Copy and paste, a symbol, a word to the right, stopping something in a terminal.
+        for modifiers: Modifiers in [.command, [.command, .shift], .option, [.option, .shift], .control, [.control, .shift], [.control, .fn]] {
             #expect(rules.trouble(with: Keystroke(code: 2, modifiers: modifiers), for: .shortcut(.next)) == .apps)
-            #expect(rules.trouble(with: Keystroke(code: right, modifiers: modifiers), for: .shortcut(.next)) == .apps)
+            #expect(rules.trouble(with: Keystroke(code: 126, modifiers: modifiers), for: .shortcut(.next)) == .apps)
         }
-        for modifiers: Modifiers in [.control, [.option, .command], [.control, .option], [.control, .option, .command, .shift]] {
+        for modifiers: Modifiers in [[.option, .command], [.control, .option], [.control, .option, .command, .shift]] {
             #expect(rules.trouble(with: Keystroke(code: 2, modifiers: modifiers), for: .shortcut(.next)) == nil)
         }
         #expect(rules.trouble(with: Keystroke(code: 97), for: .shortcut(.next)) == nil)

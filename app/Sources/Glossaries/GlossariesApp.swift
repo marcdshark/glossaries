@@ -51,12 +51,17 @@ private final class AppDelegate: NSObject, NSApplicationDelegate, NSOpenSavePane
     }
 
     private func giveBack() {
-        guard NSApp.isActive, let yours, yours != .current else { return }
+        guard NSApp.isActive else { return }
+        // If you quit that app, the one that has the menu bar now.
+        let next = [yours, NSWorkspace.shared.menuBarOwningApplication].compactMap { $0 }.first { !$0.isTerminated && $0 != .current }
+        guard let yours = next else { return NSApp.deactivate() }
         NSApp.yieldActivation(to: yours)
         yours.activate(from: .current, options: [])
     }
 
     func chooseFolder() {
+        // The settings may also be open behind the app you are in.
+        let isInSettings = settings.isKey
         let chooser = NSOpenPanel()
         chooser.canChooseDirectories = true
         chooser.canChooseFiles = false
@@ -68,7 +73,7 @@ private final class AppDelegate: NSObject, NSApplicationDelegate, NSOpenSavePane
         NSApp.activate()
         if chooser.runModal() == .OK, let folder = chooser.url { model.folder = folder }
         isChoosing = false
-        if !settings.isOpen { giveBack() }
+        if !isInSettings { giveBack() }
     }
 
     /// macOS shows the sentence, and you can choose another one.

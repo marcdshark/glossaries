@@ -133,10 +133,10 @@ One sentence and one button each: folder missing, folder empty, a download that 
 
 ## Settings
 
-One small window, from the menu of the icon or the last line of the full list. Every change works at once; there is nothing to save. It is a normal window, so it takes the keyboard. When you close it, you are back in the app you came from.
+One small window, from the menu of the icon or the last line of the full list. Every change works at once; there is nothing to save. It is a normal window, so it takes the keyboard. When you close it, you are back in the app you came from. It opens next to the panel, so you can see both. On a small screen it may cover part of the panel, and if it does not fit, it scrolls.
 
 - **Glossaries folder:** which one it is and how many glossaries are in it, "Show in Finder" and "Choose Folder…". Choosing a folder only reads it. "Get Latest Glossaries" is here too, if the app made the folder.
-- **Dictation key:** click it and press the key you want. It counts when you let go. Esc or "Cancel" leaves it as it was. The panel does not react to any key meanwhile. A key you type with, such as K by itself, is refused. Below it: hold or press.
+- **Dictation key:** click it and press the key you want. It counts when you let go. Esc or "Cancel" leaves it as it was. The panel does not react to any key meanwhile. If you go to another app meanwhile, it also stays as it was. A key you type with, such as K by itself, is refused. So are ⌘W, ⌘Q, and what macOS uses with ⌘ or an arrow, such as ⌘Space, because those take you somewhere else. Below it: hold or press.
 - **Text size:** small, normal, large or largest. The panel shows it straight away, and goes again with the settings if it was closed. Only your glossaries get bigger, not the line at the top or the messages. The blocks get wider too, so there may be fewer next to each other.
 - **Shortcuts:** none until you choose one, the same way as the dictation key.
   - Show or hide your notes: the same as a click on the menu bar icon.
@@ -144,7 +144,7 @@ One small window, from the menu of the icon or the last line of the full list. E
   - Previous and next glossary: along the line at the top. If the panel is closed, the first press opens it.
 - **Open at login:** shows what macOS really does, also if you changed it in System Settings. If you switched it off there, only you can switch it on there, and there is a button that takes you to it.
 
-A shortcut is refused, with the reason, if macOS uses it, if it is your dictation key or another shortcut, or if you need it in your apps: a key by itself, or with only ⌘ or only ⌥ (⇧ does not count). Function keys are fine by themselves. The app cannot always tell that another app uses it. Then both do something, and you pick a different one.
+A shortcut is refused, with the reason, if macOS uses it, if it is your dictation key or another shortcut, or if you need it in your apps: a key by itself, or with only one of ⌃, ⌥ and ⌘ (⇧ does not count), because ⌃C stops something in a terminal. So it takes two of them, or a function key by itself. The app cannot always tell that another app uses it. Then both do something, and you pick a different one.
 
 ## How the panel knows you are dictating
 
