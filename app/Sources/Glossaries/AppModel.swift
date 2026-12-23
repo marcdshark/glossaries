@@ -62,8 +62,8 @@ final class AppModel {
     }
     /// The recent glossaries, without the ones whose file is gone.
     var row: [Glossary] { recents.row.compactMap(glossary) }
-    /// Where that page came from: 1 is the right, -1 the left.
-    private(set) var side = 1.0
+    /// Where that page came from: 1 is the right, -1 the left. Not observed, so a page that is on its way out never turns around.
+    @ObservationIgnored private(set) var side = 1.0
     /// How far your fingers went sideways, while it is not yet enough to switch.
     private(set) var pull = 0.0
 
@@ -75,7 +75,7 @@ final class AppModel {
     private(set) var results: [Finder.Match] = []
     /// The place of the one Return picks.
     private(set) var selected = 0
-    var selectedResult: Finder.Match? { results.indices.contains(selected) ? results[selected] : nil }
+    var selectedResult: Finder.Match? { showsResults && results.indices.contains(selected) ? results[selected] : nil }
     /// What you picked last, so its term can be shown and marked.
     private(set) var picked: Finder.Match?
     /// While you typed nothing yet, you keep seeing what you were reading.
@@ -164,7 +164,8 @@ final class AppModel {
 
     func pick(_ match: Finder.Match) { turn(to: .glossary(match.glossary.id), picked: match) }
 
-    private func find() { (results, selected) = (finder.find(query, most: Tuning.results), 0) }
+    /// With nothing typed, what it found last stays, because that is still dissolving.
+    private func find() { if showsResults { (results, selected) = (finder.find(query, most: Tuning.results), 0) } }
 
     func swiped(_ answer: Swipe.Answer) {
         switch answer {
@@ -325,7 +326,7 @@ final class AppModel {
         // Before anything else, so the keyboard is back before you say a word.
         if isSearching != state.isSearching {
             isSearching = state.isSearching
-            if isSearching { (query, picked) = ("", nil) }
+            if isSearching { (query, picked, pull) = ("", nil, 0) }
             panel.setSearching(isSearching)
         }
         if state.isDictating, isAllowed, isSettingUp, !glossaries.isEmpty { isSettingUp = false }
@@ -354,6 +355,7 @@ final class AppModel {
         // The window comes first, so the view is there to be seen changing.
         panel.setShown(new != .hidden)
         if edge != nil, new != .solid || isMessage { edge = nil }
+        if pull != 0, isMessage { pull = 0 }
         guard new != appearance else { return }
         let isOpening = appearance == .hidden
         appearance = new

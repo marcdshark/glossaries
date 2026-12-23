@@ -106,10 +106,12 @@ extension View {
 
 /// For what comes and goes.
 struct Dissolve: Transition {
-    var drift = CGVector(dx: 0, dy: -1)
+    /// Asked anew as it leaves. By then the way out may be another than when it came.
+    var drift: @MainActor () -> CGVector = { CGVector(dx: 0, dy: -1) }
     var wait = 0.0
 
     func body(content: Content, phase: TransitionPhase) -> some View {
+        let drift = drift()
         // From one side in, and out on the other.
         let way = phase == .didDisappear ? -drift.dx : drift.dx
         content.dissolved(!phase.isIdentity, drift: CGVector(dx: way, dy: drift.dy), wait: wait)
@@ -119,7 +121,9 @@ struct Dissolve: Transition {
 extension AnyTransition {
     static var mist: AnyTransition { mist() }
 
-    static func mist(_ drift: CGVector = CGVector(dx: 0, dy: -1), wait: Double = 0) -> AnyTransition {
+    static func mist(_ drift: CGVector, wait: Double = 0) -> AnyTransition { mist(wait: wait) { drift } }
+
+    static func mist(wait: Double = 0, drift: @escaping @MainActor () -> CGVector = { CGVector(dx: 0, dy: -1) }) -> AnyTransition {
         let dissolve = AnyTransition(Dissolve(drift: drift, wait: wait))
         return .asymmetric(insertion: dissolve.animation(.words.delay(wait)), removal: dissolve.animation(.leave))
     }

@@ -11,7 +11,8 @@ struct PanelView: View {
             sheet(isOpen: !model.isMessage) { PagesView(model: model) }
                 .frame(maxWidth: model.room?.width ?? .infinity, maxHeight: model.room?.height ?? .infinity)
             sheet(isOpen: model.isMessage) { message }
-                .frame(width: Tuning.messageSize.width, height: Tuning.messageSize.height)
+                // At most, or it would push a smaller glossary out of the window.
+                .frame(maxWidth: Tuning.messageSize.width, maxHeight: Tuning.messageSize.height)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
         .gesture(

@@ -87,7 +87,9 @@ final class Panel: NSPanel {
     static let untilGone = Duration.seconds(Tuning.panel.leave * 1.5)
 
     func setSearching(_ searching: Bool) {
-        if searching { search.open(on: self) } else { search.close() }
+        guard searching else { return search.close() }
+        forgetSwipe()
+        search.open(on: self)
     }
 
     /// With room for what makes way, for as long as that dissolves.
@@ -138,8 +140,10 @@ final class Panel: NSPanel {
     override func sendEvent(_ event: NSEvent) {
         switch event.type {
         case .leftMouseDown where trim != nil:
+            let mouse = convertPoint(toScreen: event.locationInWindow)
             trimNow()
-            sendEvent(event)
+            // The window just got smaller, so the same place on the screen is somewhere else in it.
+            sendEvent(event.moved(to: convertPoint(fromScreen: mouse)))
         case .leftMouseDown where takeEdge(at: convertPoint(toScreen: event.locationInWindow)): break
         case .leftMouseDragged where held != nil: resize()
         case .leftMouseUp where held != nil: letGoOfEdge()
@@ -189,7 +193,7 @@ final class Panel: NSPanel {
         return row
     }
 
-    /// The rest of a gesture does nothing once the panel closed or shows something else.
+    /// The rest of a gesture does nothing once the panel closed, searches or shows something else.
     private func forgetSwipe() {
         swipe = Swipe(distance: Tuning.swipe)
         waiting = nil
@@ -255,6 +259,15 @@ final class Panel: NSPanel {
     private func endDrag() {
         grip = nil
         corner = CGPoint(x: frame.maxX, y: frame.maxY)
+    }
+}
+
+extension NSEvent {
+    /// The same press of the mouse, somewhere else in the window.
+    fileprivate func moved(to place: CGPoint) -> NSEvent {
+        NSEvent.mouseEvent(
+            with: type, location: place, modifierFlags: modifierFlags, timestamp: timestamp, windowNumber: windowNumber,
+            context: nil, eventNumber: eventNumber, clickCount: clickCount, pressure: pressure) ?? self
     }
 }
 
