@@ -60,12 +60,13 @@ private struct Pull: ViewModifier {
 struct TopLine: View {
     private static let height = 28.0
     private static let icon = 16.0
-    /// The icons line up with the terms, and × has its own place on the right.
-    private static let insets = EdgeInsets(top: Tuning.grab, leading: Tuning.edge - NameButton<Text>.side, bottom: 0, trailing: 48)
+    /// The icon itself lines up with the terms, not the point of space around it. × has its own place on the right.
+    private static let insets = EdgeInsets(top: Tuning.aboveLine, leading: Tuning.edge - NameButton<Text>.side - 1, bottom: 0, trailing: Tuning.edge + 24)
 
     /// The names fade over this distance where there are more than fit.
-    private static let fade = 16.0
+    private static let fade = 12.0
     let model: AppModel
+    @State private var width = Double(Tuning.size.width)
     @Environment(\.look) private var look
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -79,6 +80,7 @@ struct TopLine: View {
                     Image(systemName: "magnifyingglass").frame(width: Self.icon).accessibilityLabel(Words.search)
                 }
                 names
+                    .padding(EdgeInsets(top: 0, leading: afterIcons, bottom: 0, trailing: afterIcons / 3))
                     .dissolved(model.isSearching)
                     .overlay(alignment: .leading) { typed.dissolved(!model.isSearching) }
             }
@@ -91,7 +93,11 @@ struct TopLine: View {
         .frame(height: Self.height)
         .padding(Self.insets)
         .opacity(look.quiet)
+        .onGeometryChange(for: Double.self) { $0.size.width } action: { width = $0 }
     }
+
+    /// Less and less in a narrow panel, where the open name needs the room more. A third of it keeps the names away from ×.
+    private var afterIcons: Double { max(0, min(Tuning.afterIcons, (width - Tuning.least.width) / 6)) }
 
     /// What to type, and what you typed as it dissolves. In between, the text lies over this in a window of its own.
     private var typed: some View {
@@ -120,7 +126,7 @@ struct TopLine: View {
     private var names: some View {
         ScrollViewReader { reader in
             ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 2) {
+                HStack(spacing: Tuning.betweenNames) {
                     ForEach(model.row) { glossary in
                         NameButton(isOpen: model.page == .glossary(glossary.id)) {
                             model.turn(to: .glossary(glossary.id))
@@ -179,7 +185,7 @@ private struct ResultsView: View {
                     .modifier(ScrollBarFade(opacity: look.quiet))
                 }
                 .contentMargins(.horizontal, Tuning.edge - ResultRow.side, for: .scrollContent)
-                .contentMargins(.top, SoftEnds.top, for: .scrollContent)
+                .contentMargins(.top, Tuning.belowLine, for: .scrollContent)
                 .contentMargins(.bottom, Tuning.edge, for: .scrollContent)
                 .modifier(SoftEnds())
                 .onChange(of: model.query) {
@@ -214,7 +220,7 @@ private struct ResultRow: View {
         .text(12)
         .lineLimit(1)
         .padding(.horizontal, Self.side)
-        .frame(height: 30 * textScale)
+        .frame(height: Tuning.result * textScale)
         .background(.primary.opacity(isSelected ? 0.12 : isHovered ? 0.06 : 0), in: .rect(cornerRadius: 10))
         .contentShape(.rect)
         // Not a real button, which would keep you from dragging the panel by it.
@@ -249,7 +255,7 @@ private struct ListView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 10) {
+            VStack(alignment: .leading, spacing: Tuning.gap.height) {
                 if !model.isAllowed {
                     NameButton(isOpen: false, action: model.tellBroken) { Text(Words.fixKey).text(13, .medium) }
                         .padding(.leading, -NameButton<Text>.side)
@@ -287,13 +293,13 @@ private struct ListView: View {
             .animation(.shape, value: model.glossaries.map(\.id))
             .animation(.shape, value: model.ours.note)
             .animation(.shape, value: model.isAllowed)
-            .padding(EdgeInsets(top: SoftEnds.top, leading: Tuning.edge, bottom: Tuning.edge, trailing: Tuning.edge))
+            .padding(EdgeInsets(top: Tuning.belowLine, leading: Tuning.edge, bottom: Tuning.edge, trailing: Tuning.edge))
             .modifier(ScrollBarFade(opacity: look.quiet))
         }
         .modifier(SoftEnds())
         .onGeometryChange(for: Bool.self) { [textScale] in
             // A little less than it should be is still enough.
-            $0.size.width - 2 * Tuning.edge < (Self.area + 0.85 * Self.name) * textScale
+            $0.size.width - 2 * Tuning.edge < (Self.area + 0.9 * Self.name) * textScale
         } action: { isNarrow = $0 }
     }
 

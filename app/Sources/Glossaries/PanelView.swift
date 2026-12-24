@@ -8,9 +8,9 @@ struct PanelView: View {
     var body: some View {
         // Two panels in one window, so a message dissolves while the glossary takes shape in its own size.
         ZStack(alignment: .topTrailing) {
-            sheet(isOpen: !model.isMessage) { PagesView(model: model) }
+            sheet(isOpen: !model.isMessage, cross: Self.inLine) { PagesView(model: model) }
                 .frame(maxWidth: model.room?.width ?? .infinity, maxHeight: model.room?.height ?? .infinity)
-            sheet(isOpen: model.isMessage) { message }
+            sheet(isOpen: model.isMessage, cross: Self.inCorner) { message }
                 // At most, or it would push a smaller glossary out of the window.
                 .frame(maxWidth: Tuning.messageSize.width, maxHeight: Tuning.messageSize.height)
         }
@@ -22,7 +22,12 @@ struct PanelView: View {
                 .onEnded { _ in onDrag(true) })
     }
 
-    private func sheet(isOpen: Bool, @ViewBuilder content: () -> some View) -> some View {
+    /// Where × goes: in the middle of the line at the top, with the cross itself on the edge of what is below it, not the space around it.
+    private static let inLine = CGSize(width: Tuning.edge - 9, height: Tuning.aboveLine)
+    /// A message has no such line. There it stays clear of the title.
+    private static let inCorner = CGSize(width: 10, height: 10)
+
+    private func sheet(isOpen: Bool, cross: CGSize, @ViewBuilder content: () -> some View) -> some View {
         content()
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .overlay(alignment: .topTrailing) {
@@ -36,7 +41,8 @@ struct PanelView: View {
                 .buttonStyle(.plain)
                 .modifier(Fading())
                 .accessibilityLabel(Words.close)
-                .padding(10)
+                .padding(.trailing, cross.width)
+                .padding(.top, cross.height)
             }
             .overlay { EdgeGlow(edge: model.edge) }
             .modifier(Ghostly(appearance: isOpen ? appearance : .hidden))
@@ -120,14 +126,14 @@ struct GlossaryView: View {
                 }
             }
             .animation(.shape, value: glossary.terms)
-            .padding(EdgeInsets(top: SoftEnds.top, leading: Tuning.edge, bottom: Tuning.edge, trailing: Tuning.edge))
+            .padding(EdgeInsets(top: Tuning.belowLine, leading: Tuning.edge, bottom: Tuning.edge, trailing: Tuning.edge))
             .modifier(ScrollBarFade(opacity: look.quiet))
         }
         .modifier(SoftEnds())
     }
 
     private func block(_ term: Term, at index: Int) -> some View {
-        VStack(alignment: .leading, spacing: 1) {
+        VStack(alignment: .leading, spacing: Tuning.explanation) {
             Text(term.name)
                 .text(18, .bold)
                 .modifier(StaysInGhost(reach: Tuning.frostReach))
@@ -203,14 +209,11 @@ struct StaysInGhost: ViewModifier {
 
 /// What scrolls out of sight fades instead of being cut through. As small as the empty space, so at rest nothing fades.
 struct SoftEnds: ViewModifier {
-    /// Between the row of names and what is below it.
-    static let top = 10.0
-
     func body(content: Content) -> some View {
         content
             .mask {
                 VStack(spacing: 0) {
-                    LinearGradient(colors: [.clear, .black], startPoint: .top, endPoint: .bottom).frame(height: Self.top)
+                    LinearGradient(colors: [.clear, .black], startPoint: .top, endPoint: .bottom).frame(height: Tuning.belowLine)
                     Color.black
                     LinearGradient(colors: [.black, .clear], startPoint: .top, endPoint: .bottom).frame(height: Tuning.edge)
                 }

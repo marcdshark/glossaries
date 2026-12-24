@@ -5,21 +5,35 @@ import SwiftUI
 enum Tuning {
     // MARK: How big and where, in points. This is how it starts; the size and place you give it win.
 
-    static let size = CGSize(width: 700, height: 322)
+    static let size = CGSize(width: 700, height: 380)
     /// From the top and the right of the screen.
     static let margin = 20.0
     /// The width of one term with its explanation. The panel shows as many next to each other as fit.
-    static let block = 240.0
-    /// Between two blocks, sideways and down.
-    static let gap = CGSize(width: 28, height: 16)
-    /// Between the blocks and the edge of the panel.
-    static let edge = 24.0
-    /// The smallest you can make it: one column and three rows.
+    static let block = 232.0
+    /// The smallest you can make it: one column and a few rows.
     static let least = CGSize(width: block + 2 * edge, height: 260)
     /// How far inside the panel an edge can be held to resize it. A corner reaches twice as far.
     static let grab = 10.0
     /// For a message instead of a glossary. It sits in the same corner.
-    static let messageSize = CGSize(width: 440, height: 270)
+    static let messageSize = CGSize(width: 440, height: 290)
+
+    // MARK: Room to breathe, in points. Little within a group and more between groups, so space alone shows what belongs together.
+
+    /// Between what is in the panel and its edge. The icons, the terms, the areas, the results and × all line up with it.
+    static let edge = 28.0
+    /// Above the line at the top. At least as much as `grab`, or a click there would take the edge.
+    static let aboveLine = 16.0
+    /// Between the line at the top and what is below it.
+    static let belowLine = 24.0
+    /// In that line: between the two icons and the recent names, and between two names. A narrow panel has less room after the icons.
+    static let afterIcons = 28.0
+    static let betweenNames = 8.0
+    /// Between a term and its explanation.
+    static let explanation = 3.0
+    /// Between two blocks, sideways and down. In the full list, also down between two areas.
+    static let gap = CGSize(width: 36, height: 22)
+    /// How high one result of search is.
+    static let result = 32.0
 
     // MARK: Text size, which you choose in the settings
 

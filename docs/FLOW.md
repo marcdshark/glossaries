@@ -54,7 +54,7 @@ It also comes and goes like a ghost, and so does everything that changes inside 
 
 How see-through and how fast are tuned by eye in the running app.
 
-**What a glossary looks like:** every term with its explanation, without clicking. Terms are large and bold, explanations small and quiet, so the eye runs down the terms and reads an explanation only when unsure. The panel is wide rather than tall: terms sit in a grid, each in its own block, as many next to each other as fit. It starts at about 700 x 322 points on every screen, enough for the first eight terms or so; the rest is a scroll away, or make the panel bigger. The file's order is kept, row by row, because the most used terms come first.
+**What a glossary looks like:** every term with its explanation, without clicking. Terms are large and bold, explanations small and quiet, so the eye runs down the terms and reads an explanation only when unsure. The panel is wide rather than tall: terms sit in a grid, each in its own block, as many next to each other as fit. It starts at about 700 x 380 points on every screen, enough for the first eight terms or so; the rest is a scroll away, or make the panel bigger. The file's order is kept, row by row, because the most used terms come first.
 
 **If dictation ends without the key,** the panel stays open. The key always switches the panel on or off, and a small × closes it, so one click puts it back in step.
 
@@ -64,7 +64,7 @@ Switching must take as few clicks as possible, and the app you are dictating to 
 
 - **One click:** the line at the top holds up to eight glossaries you used recently, with the open one marked. It fills itself. A new one comes first; one that is already there stays where it is, so nothing moves under your mouse. When there are more than fit, the open one moves to the middle, and you scroll the line itself, with two fingers sideways or a mouse wheel, to reach the rest. In a narrow panel it also comes back into view when you change the width, or after a message.
 - **No click:** swipe sideways with two fingers anywhere below that line to move one along it. (With only a few names, on the line works too.) One swipe is one step, however far. The full list comes before the first.
-- **Everything else:** the small grid icon in front opens the full list, grouped by area. Click a glossary to open it, or the icon again to go back to what you were reading. All names have the same size, and a long one takes two lines. With big text in a narrow panel, the areas stand above their names.
+- **Everything else:** the small grid icon in front opens the full list, grouped by area. Click a glossary to open it, or the icon again to go back to what you were reading. All names have the same size, and a long one takes two lines. In the narrowest panel, and with big text in a narrow one, the areas stand above their names.
 
 The terms move along a little with your fingers, then they dissolve and the next glossary takes shape. In a ghost the line fades away. In the full list the names of the glossaries behave like terms: they stay in place, faded but still readable, while the areas fade away.
 

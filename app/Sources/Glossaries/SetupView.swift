@@ -16,7 +16,8 @@ struct SetupView: View {
                 NameButton(isOpen: false, action: model.previousStep) {
                     Image(systemName: "chevron.left").font(.system(size: 12, weight: .bold)).accessibilityLabel(Words.back)
                 }
-                .padding(10)
+                // As high as ×.
+                .padding(EdgeInsets(top: 12, leading: 10, bottom: 0, trailing: 0))
                 .transition(.mist)
             }
         }
